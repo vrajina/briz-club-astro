@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "../components/InnerPageHero.astro";
+import { getGallery, getSiteSettings } from "../lib/directus";
+import { buildBreadcrumbSchema } from "../lib/seo";
+
+const [settings, gallery] = await Promise.all([getSiteSettings(), getGallery()]);
+
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: "Фотогалерея", url: "/photogallery" }
+];
+---
+
+<BaseLayout
+  title="Фотогалерея базы отдыха «Бриз» — Барнхаусы, баня, чан и Волга"
+  description="Реальные фотографии коттеджей Барн-Хаус 70 и Барн-хаус 130, территории в сосновом лесу, бани, сибирского чана и берега Волги в разные сезоны."
+  canonicalPath="/photogallery"
+  ogImage="/assets/images/aerial-winter.jpg"
+  activeNav="photogallery"
+  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs)]}
+>
+  <InnerPageHero
+    title="Фотогалерея базы «Бриз»"
+    subtitle="Интерьеры барнхаусов, сосновый лес, банный чан и&nbsp;первая линия Волги в&nbsp;разные сезоны"
+    imageSrc="/assets/images/aerial-winter.jpg"
+    imageAlt="Панорама базы отдыха Бриз на берегу Волги"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="page-section">
+    <div class="container">
+      <div class="filter-tabs" data-filter-group=".js-gallery-tile" style="margin-bottom:28px;">
+        <button type="button" class="filter-tab is-active" data-filter="all">Все фото ({gallery.length})</button>
+        <button type="button" class="filter-tab" data-filter="barn-70">Барн&nbsp;70</button>
+        <button type="button" class="filter-tab" data-filter="barn-130">Барн&nbsp;130</button>
+        <button type="button" class="filter-tab" data-filter="banya">Баня и&nbsp;чан</button>
+        <button type="button" class="filter-tab" data-filter="territory">Территория</button>
+        <button type="button" class="filter-tab" data-filter="winter">Зима</button>
+        <button type="button" class="filter-tab" data-filter="summer">Лето</button>
+      </div>
+
+      <div class="photo-grid-3">
+        {gallery.map((item) => (
+          <figure
+            class="photo-tile js-gallery-tile"
+            data-category={item.category}
+            data-lightbox-src={item.src}
+            data-lightbox-caption={item.title}
+            style="margin:0;"
+          >
+            <img src={item.src} alt={item.alt} loading="lazy" width="600" height="450" />
+            <figcaption class="photo-tile__caption">{item.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="info-card info-card--sand" style="margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;">
+        <div>
+          <span class="eyebrow">Глазами наших гостей</span>
+          <h2 style="margin:4px 0 6px;font-size:22px;font-weight:500;">Ещё больше живых фотографий на&nbsp;Яндекс&nbsp;Картах</h2>
+          <p style="margin:0;color:var(--text-muted);">Смотрите реальные фотоотчёты и&nbsp;отзывы гостей в&nbsp;нашей официальной карточке организации.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a
+            href={`https://yandex.ru/maps/org/briz/${settings.yandex_org_id}/gallery/`}
+            target="_blank"
+            rel="noopener"
+            class="btn btn--outline"
+          >
+            Фото на&nbsp;Яндекс&nbsp;Картах →
+          </a>
+          <a href="/booking" class="btn btn--primary">Выбрать даты</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

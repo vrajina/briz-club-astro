@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "../components/InnerPageHero.astro";
+import BookingStrip from "../components/BookingStrip.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import { getFaq, getServices, getSiteSettings } from "../lib/directus";
+import { buildBreadcrumbSchema, buildFaqSchema } from "../lib/seo";
+
+const [settings, spaServices, faq] = await Promise.all([
+  getSiteSettings(),
+  getServices("spa"),
+  getFaq("banya-i-chan")
+]);
+
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: "Баня, чан и купель", url: "/banya-i-chan" }
+];
+---
+
+<BaseLayout
+  title="Русская баня и сибирский чан на дровах под Самарой — База отдыха «Бриз»"
+  description="Парение в сибирском банном чане на дровах, русская баня с панорамным окном в сосновый лес и подогреваемая купель на берегу Волги в Курумоче."
+  canonicalPath="/banya-i-chan"
+  ogImage="/assets/images/banya-chan.jpg"
+  activeNav="banya-i-chan"
+  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs), buildFaqSchema(faq)]}
+>
+  <InnerPageHero
+    title="Русская баня, сибирский чан и&nbsp;купель"
+    subtitle="Тёплое парение на&nbsp;берёзовых дровах под открытым небом среди сосен на&nbsp;берегу Волги"
+    imageSrc="/assets/images/banya-chan.jpg"
+    imageAlt="Сибирский банный чан на дровах в сосновом лесу базы Бриз"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="inner-booking-wrap">
+    <div class="container">
+      <BookingStrip buttonLabel="Выбрать даты проживания" />
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Банный комплекс «Бриз»</span>
+          <h2 class="section-title">Форматы парения и&nbsp;стоимость</h2>
+        </div>
+      </div>
+
+      <div class="services-list">
+        {spaServices.map((service) => (
+          <article class="service-row">
+            <div class="service-row__thumb">
+              <img src={service.image} alt={service.alt} loading="lazy" />
+            </div>
+            <div class="service-row__body">
+              <h3 class="service-row__title">{service.title}</h3>
+              <p class="service-row__desc">{service.description}</p>
+              <div class="service-row__bottom">
+                <span class="service-row__price">{service.price_label}</span>
+                <a href={`tel:${settings.phone_raw}`} class="btn btn--outline btn--sm">Заказать</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock title="Вопросы о бане и чане" items={faq} />
+</BaseLayout>

@@ -1,0 +1,58 @@
+---
+export interface Props {
+  roomTypeId?: string;
+  buttonLabel?: string;
+  id?: string;
+  defaultArrival?: string;
+  defaultDeparture?: string;
+  showHouseSelect?: boolean;
+}
+
+const {
+  roomTypeId = "",
+  buttonLabel = "Проверить наличие",
+  id = "",
+  defaultArrival = "",
+  defaultDeparture = "",
+  showHouseSelect = true
+} = Astro.props;
+---
+
+<div class="booking-bar" id={id || undefined}>
+  <form class="booking-form js-booking-redirect-form" action="/booking" method="get">
+    <label class="booking-field">
+      <span class="booking-field__label">Заезд</span>
+      <input type="date" name="arrival" class="booking-field__control" value={defaultArrival} required />
+    </label>
+    <label class="booking-field">
+      <span class="booking-field__label">Выезд</span>
+      <input type="date" name="departure" class="booking-field__control" value={defaultDeparture} required />
+    </label>
+    <label class="booking-field">
+      <span class="booking-field__label">Гости</span>
+      <select name="adults" class="booking-field__control">
+        <option value="1">1&nbsp;гость</option>
+        <option value="2" selected>2&nbsp;гостя</option>
+        <option value="3">3&nbsp;гостя</option>
+        <option value="4">4&nbsp;гостя</option>
+        <option value="5">5&nbsp;гостей</option>
+        <option value="6">6&nbsp;гостей</option>
+        <option value="7">7&nbsp;гостей</option>
+        <option value="8">8&nbsp;гостей</option>
+      </select>
+    </label>
+    {showHouseSelect ? (
+      <label class="booking-field">
+        <span class="booking-field__label">Коттедж</span>
+        <select name="room-type" class="booking-field__control">
+          <option value="" selected={!roomTypeId}>Подобрать под&nbsp;гостей</option>
+          <option value="254819" selected={roomTypeId === "254819"}>Барн&nbsp;70 (до&nbsp;5&nbsp;мест)</option>
+          <option value="254820" selected={roomTypeId === "254820"}>Барн&nbsp;130 (до&nbsp;8&nbsp;мест)</option>
+        </select>
+      </label>
+    ) : (
+      roomTypeId && <input type="hidden" name="room-type" value={roomTypeId} />
+    )}
+    <button type="submit" class="btn btn--primary booking-submit">{buttonLabel}</button>
+  </form>
+</div>

@@ -1,0 +1,478 @@
+(function () {
+  "use strict";
+
+  var METRIKA_ID = Number(document.documentElement.getAttribute("data-ym-id") || "0");
+  var YANDEX_ORG_ID = document.documentElement.getAttribute("data-yandex-org") || "227400604591";
+
+  var TERRITORY_OBJECTS = {
+    "1": {
+      badge: "Объект №\u00A01",
+      title: "Въезд, КПП и\u00A0парковка",
+      desc: "Круглогодичный асфальтовый подъезд до\u00A0ворот базы, охраняемая бесплатная парковка для\u00A0гостей.",
+      ctaText: "Как добраться",
+      ctaHref: "/contacts"
+    },
+    "2": {
+      badge: "Объект №\u00A02",
+      title: "Коттеджи «Барн-хаус», 130",
+      desc: "Пять двухэтажных домов (130\u00A0м², 6+2\u00A0места) с\u00A0дровяным камином, 3\u00A0спальнями, 2\u00A0санузлами и\u00A0мангальной зоной.",
+      ctaText: "Перейти к\u00A0Барн\u00A0130",
+      ctaHref: "/barn-130"
+    },
+    "3": {
+      badge: "Объект №\u00A03",
+      title: "Коттеджи «Барн-Хаус», 70",
+      desc: "Восемь тёплых барнхаусов (70\u00A0м², 4+1\u00A0места) со\u00A0спальней, мансардой, панорамной гостиной и\u00A0террасой.",
+      ctaText: "Перейти к\u00A0Барн\u00A070",
+      ctaHref: "/barn-70"
+    },
+    "4": {
+      badge: "Объект №\u00A04",
+      title: "Русская баня с\u00A0панорамным окном",
+      desc: "Отдельный сруб на\u00A0берёзовых дровах, комната отдыха, дубовые и\u00A0берёзовые веники, травяной чай.",
+      ctaText: "О\u00A0бане и\u00A0чане",
+      ctaHref: "/banya-i-chan"
+    },
+    "5": {
+      badge: "Объект №\u00A05",
+      title: "Сибирский банный чан",
+      desc: "Горячее парение под\u00A0открытым небом среди сосен с\u00A0пихтовыми ветками и\u00A0цитрусами.",
+      ctaText: "Заказать чан",
+      ctaHref: "/banya-i-chan"
+    },
+    "6": {
+      badge: "Объект №\u00A06",
+      title: "Набережная и\u00A0берег Волги",
+      desc: "Первая береговая линия тихой волжской протоки с\u00A0видом на\u00A0хвойный лес и\u00A0закаты.",
+      ctaText: "Смотреть фото",
+      ctaHref: "/photogallery"
+    },
+    "7": {
+      badge: "Объект №\u00A07",
+      title: "Пирс и\u00A0старт SUP-прогулок",
+      desc: "Удобный выход на\u00A0спокойную воду для\u00A0SUP-бордов, каяков и\u00A0утренней рыбалки.",
+      ctaText: "Услуги и\u00A0прокат",
+      ctaHref: "/services"
+    },
+    "8": {
+      badge: "Объект №\u00A08",
+      title: "Причал для\u00A0лодок и\u00A0катеров",
+      desc: "Оборудованный подход со\u00A0стороны волжской протоки для\u00A0водных прогулок.",
+      ctaText: "Контакты базы",
+      ctaHref: "/contacts"
+    },
+    "9": {
+      badge: "Объект №\u00A09",
+      title: "Сосновый лес и\u00A0лыжня",
+      desc: "Прогулочные лесные тропы и\u00A0зимняя лыжня прямо от\u00A0территории базы отдыха.",
+      ctaText: "Зимний прокат",
+      ctaHref: "/services"
+    }
+  };
+
+  function reachGoal(goalName, params) {
+    try {
+      if (METRIKA_ID && typeof window.ym === "function") {
+        window.ym(METRIKA_ID, "reachGoal", goalName, params || {});
+      }
+    } catch (e) {}
+  }
+
+  (function captureUtm() {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "yclid", "fbclid"];
+      var stored = {};
+      var hasAny = false;
+      keys.forEach(function (k) {
+        var v = sp.get(k);
+        if (v) { stored[k] = v; hasAny = true; }
+      });
+      if (hasAny) sessionStorage.setItem("briz_utm", JSON.stringify(stored));
+    } catch (e) {}
+  })();
+
+  function formatDateISO(date) {
+    var y = date.getFullYear();
+    var m = String(date.getMonth() + 1).padStart(2, "0");
+    var d = String(date.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + d;
+  }
+
+  function getDefaultDates() {
+    var now = new Date();
+    var day = now.getDay();
+    var daysUntilFri = (5 - day + 7) % 7;
+    if (daysUntilFri === 0) daysUntilFri = 7;
+    var checkin = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilFri);
+    var checkout = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate() + 2);
+    return { arrival: formatDateISO(checkin), departure: formatDateISO(checkout) };
+  }
+
+  function initBookingForms() {
+    var defaults = getDefaultDates();
+    document.querySelectorAll(".js-booking-redirect-form").forEach(function (form) {
+      var arrivalInput = form.querySelector('input[name="arrival"]');
+      var departureInput = form.querySelector('input[name="departure"]');
+      var adultsSelect = form.querySelector('select[name="adults"]');
+      var roomSelect = form.querySelector('[name="room-type"]');
+
+      if (arrivalInput && !arrivalInput.value) arrivalInput.value = defaults.arrival;
+      if (departureInput && !departureInput.value) departureInput.value = defaults.departure;
+
+      [arrivalInput, departureInput].forEach(function (inp) {
+        if (!inp) return;
+        inp.addEventListener("click", function () {
+          if (typeof inp.showPicker === "function") {
+            try { inp.showPicker(); } catch (e) {}
+          }
+        });
+      });
+
+      if (arrivalInput && departureInput) {
+        arrivalInput.addEventListener("change", function () {
+          if (arrivalInput.value && departureInput.value && departureInput.value <= arrivalInput.value) {
+            var d = new Date(arrivalInput.value + "T12:00:00");
+            d.setDate(d.getDate() + 2);
+            departureInput.value = formatDateISO(d);
+          }
+        });
+      }
+
+      if (adultsSelect && roomSelect && roomSelect.tagName === "SELECT") {
+        adultsSelect.addEventListener("change", function () {
+          if (Number(adultsSelect.value) > 5) {
+            roomSelect.value = "254820";
+          }
+        });
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var params = new URLSearchParams();
+        if (arrivalInput && arrivalInput.value) params.set("arrival", arrivalInput.value);
+        if (departureInput && departureInput.value) params.set("departure", departureInput.value);
+        if (adultsSelect && adultsSelect.value) params.set("adults", adultsSelect.value);
+        if (roomSelect && roomSelect.value) params.set("room-type", roomSelect.value);
+
+        reachGoal("dates_search");
+        reachGoal("booking_open");
+        window.location.href = "/booking?" + params.toString();
+      });
+    });
+  }
+
+  // Адаптивное фоновое видео на главной (с добавлением is-ready для плавного проявления)
+  function initHeroVideo() {
+    var video = document.getElementById("heroVideo");
+    if (!video) return;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    function markReady() {
+      video.classList.add("is-ready");
+    }
+
+    video.addEventListener("playing", markReady);
+    video.addEventListener("canplay", markReady);
+
+    function loadSource() {
+      var isMobile = window.innerWidth <= 767;
+      var target = isMobile ? "mobile" : "desktop";
+      if (video.getAttribute("data-variant") === target) return;
+      video.setAttribute("data-variant", target);
+      video.classList.remove("is-ready");
+      var base = isMobile ? "/assets/videos/hero-mobile" : "/assets/videos/hero-desktop";
+      video.innerHTML =
+        '<source src="' + base + '.webm?v=2" type="video/webm">' +
+        '<source src="' + base + '.mp4?v=2" type="video/mp4">';
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.load();
+      var p = video.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    }
+
+    loadSource();
+    window.addEventListener("resize", loadSource, { passive: true });
+  }
+
+  function initYandexReviews() {
+    var slot = document.getElementById("yandexReviewsSlot");
+    if (!slot || slot.querySelector("iframe")) return;
+    slot.innerHTML =
+      '<iframe class="yandex-live-iframe" title="Отзывы гостей на Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/' +
+      encodeURIComponent(YANDEX_ORG_ID) +
+      '?comments"></iframe>';
+  }
+
+  function initHeaderAndScroll() {
+    var header = document.getElementById("siteHeader");
+    var bookingBar = document.getElementById("heroBookingBar");
+    var bookingSlot = document.getElementById("heroBookingSlot");
+    var dockSpacer = document.getElementById("bookingDockSpacer");
+    var mobileJump = document.getElementById("mobileJumpBooking");
+    var mobileBooking = document.getElementById("mobile-booking");
+
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (header) header.classList.toggle("is-scrolled", y > 60);
+
+      if (bookingBar && bookingSlot && dockSpacer && window.innerWidth >= 1024) {
+        var slotRect = bookingSlot.getBoundingClientRect();
+        var dockRect = dockSpacer.getBoundingClientRect();
+        var barH = bookingBar.offsetHeight || 86;
+
+        if (slotRect.bottom < 0) {
+          if (dockRect.top <= window.innerHeight - barH - 20) {
+            bookingBar.classList.remove("is-pinned");
+            bookingBar.classList.add("is-docked");
+          } else {
+            bookingBar.classList.remove("is-docked");
+            bookingBar.classList.add("is-pinned");
+          }
+        } else {
+          bookingBar.classList.remove("is-pinned", "is-docked");
+        }
+      } else if (bookingBar) {
+        bookingBar.classList.remove("is-pinned", "is-docked");
+      }
+
+      if (mobileJump && mobileBooking && window.innerWidth < 1024) {
+        var mbRect = mobileBooking.getBoundingClientRect();
+        mobileJump.classList.toggle("is-visible", mbRect.bottom < -40);
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    onScroll();
+
+    var burgerBtn = document.getElementById("burgerBtn");
+    var drawer = document.getElementById("mobileDrawer");
+    var closeBtn = document.getElementById("drawerCloseBtn");
+
+    function setDrawer(open) {
+      if (!drawer) return;
+      drawer.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", open ? "false" : "true");
+      if (burgerBtn) burgerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    if (burgerBtn) burgerBtn.addEventListener("click", function () { setDrawer(true); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { setDrawer(false); });
+    if (drawer) {
+      drawer.addEventListener("click", function (e) { if (e.target === drawer) setDrawer(false); });
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { setDrawer(false); });
+      });
+    }
+  }
+
+  // Слайдеры карточек домов (1-в-1 с оригиналом: пары фото на десктопе, свайп на мобиле)
+  function initSliders() {
+    document.querySelectorAll("[data-slider]").forEach(function (slider) {
+      var track = slider.querySelector(".house-slider__track");
+      var slides = slider.querySelectorAll(".house-slider__slide");
+      var imgs = slider.querySelectorAll(".house-slider__slide img");
+      var prevBtn = slider.querySelector(".house-slider__nav--prev");
+      var nextBtn = slider.querySelector(".house-slider__nav--next");
+      var dotsWrap = slider.querySelector(".house-slider__dots");
+      var counter = slider.querySelector("[data-slider-counter]");
+      if (!track || !slides.length) return;
+
+      var index = 0;
+
+      if (dotsWrap) {
+        dotsWrap.innerHTML = "";
+        slides.forEach(function (_, i) {
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "house-slider__dot" + (i === 0 ? " is-active" : "");
+          dot.setAttribute("aria-label", "Слайд " + (i + 1));
+          dot.addEventListener("click", function () { index = i; update(); });
+          dotsWrap.appendChild(dot);
+        });
+      }
+
+      function update() {
+        if (window.innerWidth >= 768) {
+          track.style.transform = "translateX(-" + (index * 100) + "%)";
+          if (counter) counter.textContent = (index * 2 + 1) + "\u00A0/\u00A0" + imgs.length;
+        } else {
+          track.style.transform = "";
+        }
+        if (dotsWrap) {
+          dotsWrap.querySelectorAll(".house-slider__dot").forEach(function (d, i) {
+            d.classList.toggle("is-active", i === index);
+          });
+        }
+      }
+
+      if (prevBtn) prevBtn.addEventListener("click", function () { index = (index - 1 + slides.length) % slides.length; update(); });
+      if (nextBtn) nextBtn.addEventListener("click", function () { index = (index + 1) % slides.length; update(); });
+      window.addEventListener("resize", update, { passive: true });
+      update();
+    });
+  }
+
+  // Интерактивная карта территории 1-9
+  function initTerritoryMap() {
+    var pins = document.querySelectorAll(".map-pin");
+    var legendBtns = document.querySelectorAll("#territoryLegend button[data-pin]");
+    var badgeEl = document.getElementById("territoryDetailBadge");
+    var titleEl = document.getElementById("territoryDetailTitle");
+    var descEl = document.getElementById("territoryDetailDesc");
+    var btnEl = document.getElementById("territoryDetailBtn");
+    var toggleBtn = document.getElementById("territoryToggleBtn");
+    var panel = document.getElementById("territoryPanel");
+    if (!pins.length) return;
+
+    function selectPin(id) {
+      var data = TERRITORY_OBJECTS[id];
+      if (!data) return;
+      pins.forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-pin") === id); });
+      legendBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-pin") === id); });
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (btnEl) {
+        btnEl.textContent = data.ctaText;
+        btnEl.setAttribute("href", data.ctaHref);
+      }
+    }
+
+    pins.forEach(function (p) {
+      p.addEventListener("click", function () { selectPin(p.getAttribute("data-pin")); });
+    });
+    legendBtns.forEach(function (b) {
+      b.addEventListener("click", function () { selectPin(b.getAttribute("data-pin")); });
+    });
+
+    if (toggleBtn && panel) {
+      toggleBtn.addEventListener("click", function () {
+        var collapsed = panel.classList.toggle("is-collapsed");
+        toggleBtn.textContent = collapsed ? "Развернуть список" : "Свернуть список";
+      });
+    }
+  }
+
+  // Шоппинг-теги в Bento-галерее
+  function initShopTags() {
+    document.querySelectorAll(".shop-tag").forEach(function (tag) {
+      var dot = tag.querySelector(".shop-tag__dot");
+      if (!dot) return;
+      dot.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = tag.classList.contains("is-open");
+        document.querySelectorAll(".shop-tag.is-open").forEach(function (t) { t.classList.remove("is-open"); });
+        if (!isOpen) tag.classList.add("is-open");
+      });
+    });
+    document.addEventListener("click", function () {
+      document.querySelectorAll(".shop-tag.is-open").forEach(function (t) { t.classList.remove("is-open"); });
+    });
+  }
+
+  function initFilters() {
+    document.querySelectorAll("[data-filter-group]").forEach(function (group) {
+      var targetSel = group.getAttribute("data-filter-group");
+      var items = document.querySelectorAll(targetSel);
+      var buttons = group.querySelectorAll("[data-filter]");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var val = btn.getAttribute("data-filter");
+          buttons.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          items.forEach(function (item) {
+            var cat = item.getAttribute("data-category") || "all";
+            item.style.display = (val === "all" || cat === val) ? "" : "none";
+          });
+        });
+      });
+    });
+  }
+
+  function initLightbox() {
+    var modal = document.getElementById("lightboxModal");
+    var imgEl = document.getElementById("lightboxImg");
+    var capEl = document.getElementById("lightboxCaption");
+    var closeBtn = document.getElementById("lightboxClose");
+    if (!modal || !imgEl) return;
+
+    function open(src, caption) {
+      imgEl.src = src;
+      imgEl.alt = caption || "";
+      if (capEl) capEl.textContent = caption || "";
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function close() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-lightbox-src]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        if (e.target && e.target.closest && e.target.closest(".shop-tag")) return;
+        open(el.getAttribute("data-lightbox-src"), el.getAttribute("data-lightbox-caption") || "");
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+
+  function initGoalsAndHelpers() {
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+      a.addEventListener("click", function () { reachGoal("phone_click"); });
+    });
+    document.querySelectorAll('a[href*="t.me/"]').forEach(function (a) {
+      a.addEventListener("click", function () { reachGoal("tg_click"); });
+    });
+    document.querySelectorAll('a[href*="vk.com/"]').forEach(function (a) {
+      a.addEventListener("click", function () { reachGoal("vk_click"); });
+    });
+    document.querySelectorAll('a[href^="/booking"]').forEach(function (a) {
+      a.addEventListener("click", function () { reachGoal("booking_open"); });
+    });
+
+    var copyBtn = document.getElementById("copyCoordsBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var coords = copyBtn.getAttribute("data-coords") || "53.4718, 50.0384";
+        if (navigator.clipboard) navigator.clipboard.writeText(coords).catch(function () {});
+        var old = copyBtn.textContent;
+        copyBtn.textContent = "Координаты скопированы ✓";
+        reachGoal("coords_copy");
+        setTimeout(function () { copyBtn.textContent = old; }, 2200);
+      });
+    }
+
+    if (window.location.hash === "#popupzero-70") {
+      var el70 = document.getElementById("barn-70");
+      if (el70) el70.scrollIntoView({ behavior: "smooth" });
+    } else if (window.location.hash === "#popupzero-130") {
+      var el130 = document.getElementById("barn-130");
+      if (el130) el130.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initBookingForms();
+    initHeroVideo();
+    initYandexReviews();
+    initHeaderAndScroll();
+    initSliders();
+    initTerritoryMap();
+    initShopTags();
+    initFilters();
+    initLightbox();
+    initGoalsAndHelpers();
+  });
+})();

@@ -11,4 +11,7 @@ Thumbs.db
 !.env.example
 .vercel/
 node_modules/
+dist/
+.astro/
+*_optimized.mp4
 

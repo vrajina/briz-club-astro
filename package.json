@@ -1,0 +1,16 @@
+{
+  "name": "briz-club",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "node ./dist/server/entry.mjs",
+    "cms:seed": "node ./cms/seed.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.1.0",
+    "astro": "^5.7.0"
+  }
+}

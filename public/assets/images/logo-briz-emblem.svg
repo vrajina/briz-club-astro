@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 118" fill="none" aria-hidden="true">
+  <!-- Три стилизованные крыши-горы барнхаусов (пропорции оригинального знака «Бриз») -->
+  <path d="M35 76L86 24L112 51L103 60L86 42L53 76H35Z" fill="currentColor"/>
+  <path d="M97 72L156 10L202 58L192 67L156 29L114 72H97Z" fill="currentColor"/>
+  <path d="M167 79L206 38L244 77H226L206 56L185 79H167Z" fill="currentColor"/>
+  <!-- Плавная волна Волги -->
+  <path d="M12 103C46 80 102 74 150 88C184 98 214 101 245 87C222 106 188 109 146 98C98 85 50 92 18 112C14 114 9 107 12 103Z" fill="currentColor"/>
+</svg>

@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "../components/InnerPageHero.astro";
+import { getSiteSettings } from "../lib/directus";
+import { buildBreadcrumbSchema } from "../lib/seo";
+
+const settings = await getSiteSettings();
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: "Кафе «Бриз»", url: "/cafebriz" }
+];
+---
+
+<BaseLayout
+  title="Кафе «Бриз» и домашние завтраки — База отдыха «Бриз» на Волге"
+  description="Домашние завтраки, включённые в проживание, мангальные зоны у каждого барнхауса и уютное кафе на территории базы отдыха «Бриз» в Курумоче."
+  canonicalPath="/cafebriz"
+  ogImage="/assets/images/house-kitchen.jpg"
+  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs)]}
+>
+  <InnerPageHero
+    title="Кафе «Бриз» и&nbsp;завтраки"
+    subtitle="Домашние завтраки в&nbsp;стоимости проживания, уютная кухня в&nbsp;каждом доме и&nbsp;планы по&nbsp;открытию камерного ресторана у&nbsp;Волги"
+    imageSrc="/assets/images/house-kitchen.jpg"
+    imageAlt="Кухня и завтраки на базе отдыха Бриз"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="page-section" id="menu">
+    <div class="container">
+      <div class="split-2col">
+        <div>
+          <span class="eyebrow">Питание на&nbsp;базе</span>
+          <h2 class="section-title" style="margin-bottom:16px;">Завтраки и&nbsp;уютные ужины</h2>
+          <p style="line-height:1.68;color:var(--text-main);margin:0 0 16px;">
+            В&nbsp;стоимость проживания в&nbsp;«Барн-Хаус», 70 и&nbsp;«Барн-хаус», 130 уже включён вкусный домашний завтрак. А&nbsp;для обедов и&nbsp;вечерних посиделок в&nbsp;каждом коттедже есть полноценная кухня и&nbsp;собственная мангальная зона с&nbsp;дровами и&nbsp;углём.
+          </p>
+          <p style="line-height:1.68;color:var(--text-muted);margin:0;">
+            Мы развиваем гастрономическое направление базы&nbsp;— актуальное сезонное меню и&nbsp;специальные предложения к&nbsp;праздникам легко уточнить у&nbsp;администратора при заезде.
+          </p>
+        </div>
+
+        <aside class="info-card info-card--sand">
+          <span class="eyebrow">Что доступно гостям</span>
+          <ul class="check-list">
+            <li>Домашние завтраки, включённые в&nbsp;тариф проживания</li>
+            <li>Индивидуальная мангальная зона у&nbsp;каждого барнхауса</li>
+            <li>Берёзовые дрова, уголь, решётки и&nbsp;розжиг у&nbsp;администратора</li>
+            <li>Полный комплект посуды и&nbsp;техники на&nbsp;кухне в&nbsp;каждом доме</li>
+          </ul>
+          <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="/booking" class="btn btn--primary">Забронировать дом</a>
+            <a href={`tel:${settings.phone_raw}`} class="btn btn--outline">{settings.phone}</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

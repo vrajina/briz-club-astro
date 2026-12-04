@@ -1,0 +1,202 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "../components/InnerPageHero.astro";
+import BookingStrip from "../components/BookingStrip.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import { getFaq, getSiteSettings } from "../lib/directus";
+import { buildBreadcrumbSchema, buildFaqSchema, buildNewYearEventSchema } from "../lib/seo";
+
+const [settings, faq] = await Promise.all([getSiteSettings(), getFaq("new-year")]);
+
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: "Новый год 2027", url: "/new-year" }
+];
+
+const schemas = [
+  buildBreadcrumbSchema(settings.site_url, breadcrumbs),
+  buildNewYearEventSchema(settings),
+  buildFaqSchema(faq)
+];
+---
+
+<BaseLayout
+  title="Новый год 2027 и январские каникулы — База отдыха «Бриз» на Волге"
+  description="Встреча Нового года 2027 (31 декабря — 3 января) и рождественские каникулы (3–8 января) в тёплых барнхаусах на берегу Волги под Самарой. Камин, баня, сибирский чан и онлайн-бронирование."
+  canonicalPath="/new-year"
+  activeNav="new-year"
+  schemas={schemas}
+>
+  <!-- Эталонный шаблон внутренней шапки (референс Forsthofgut): 40-50% экрана, видео ny-hero.mp4, эмблема с волной и крышами по центру, заголовок + крошки внизу поверх градиента -->
+  <InnerPageHero
+    title="Новый год 2027 и&nbsp;январские каникулы"
+    subtitle="Камерная зимняя сказка в&nbsp;30&nbsp;минутах от&nbsp;Самары&nbsp;— без&nbsp;шумных банкетов, среди заснеженных сосен на&nbsp;берегу Волги"
+    imageSrc="/assets/images/hero-winter.jpg"
+    imageAlt="Новогодняя подсветка коттеджей Бриз в зимнем лесу"
+    videoSrc="/assets/videos/ny-hero.mp4"
+    badge="🎄 31 декабря — 8 января"
+    variant="ny"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <!-- Плашка быстрого перехода к проверке свободных домов на новогодние даты -->
+  <section class="inner-booking-wrap">
+    <div class="container">
+      <BookingStrip
+        defaultArrival="2026-12-31"
+        defaultDeparture="2027-01-03"
+        buttonLabel="Проверить даты НГ"
+      />
+    </div>
+  </section>
+
+  <!-- ПРОГРАММА ПРАЗДНИЧНЫХ ДНЕЙ (1-в-1 с new-year.html) -->
+  <section class="section" id="program">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Сценарий каникул</span>
+          <h2 class="section-title">Как проходят новогодние дни на&nbsp;базе</h2>
+        </div>
+        <p class="section-subtitle">
+          Мы&nbsp;сохраняем главный формат «Бриза»&nbsp;— тишину, уют собственного дома и&nbsp;живое общение в&nbsp;своей компании.
+        </p>
+      </div>
+
+      <div class="program-grid">
+        <article class="program-card">
+          <span class="program-card__date">31&nbsp;декабря · Заезд с&nbsp;14:00</span>
+          <h3 class="program-card__title">Заселение и&nbsp;огни у&nbsp;дома</h3>
+          <p class="program-card__text">Живая наряженная ель возле крыльца, праздничная иллюминация всей территории, тёплый дом с&nbsp;камином (в&nbsp;Барн&nbsp;130) и&nbsp;подготовленная мангальная зона с&nbsp;шампурами и&nbsp;решёткой.</p>
+        </article>
+
+        <article class="program-card">
+          <span class="program-card__date">1&nbsp;января · Неспешное утро</span>
+          <h3 class="program-card__title">Завтрак и&nbsp;сибирский чан</h3>
+          <p class="program-card__text">Утренний завтрак уже включён в&nbsp;проживание. После прогулки по&nbsp;берегу Волги&nbsp;— парение в&nbsp;горячем чане на&nbsp;дровах с&nbsp;пихтовыми ветками и&nbsp;цитрусами под&nbsp;открытым небом.</p>
+        </article>
+
+        <article class="program-card">
+          <span class="program-card__date">2&nbsp;января · Активный день</span>
+          <h3 class="program-card__title">Лыжи, баня и&nbsp;ужин на&nbsp;углях</h3>
+          <p class="program-card__text">Прогулка по&nbsp;сосновому лесу на&nbsp;беговых лыжах, русская баня с&nbsp;панорамным окном и&nbsp;дубовыми вениками, вечером&nbsp;— настольные игры в&nbsp;гостиной.</p>
+        </article>
+
+        <article class="program-card">
+          <span class="program-card__date">3–8&nbsp;января · Рождество</span>
+          <h3 class="program-card__title">Спокойные каникулы</h3>
+          <p class="program-card__text">Заезды от&nbsp;2&nbsp;суток для&nbsp;тех, кто хочет встретить Рождество на&nbsp;природе, выспаться в&nbsp;тишине хвойного леса и&nbsp;перезагрузиться перед новым рабочим годом.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВАРИАНТЫ РАЗМЕЩЕНИЯ НА НГ (1-в-1 с new-year.html) -->
+  <section class="section section--sand" id="packages">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Праздничный календарь</span>
+          <h2 class="section-title">Варианты размещения на&nbsp;Новый год</h2>
+        </div>
+        <p class="section-subtitle">
+          Актуальная стоимость в&nbsp;модуле Контур.Отеля на&nbsp;праздничный период. Проживание и&nbsp;завтраки уже включены в&nbsp;тариф.
+        </p>
+      </div>
+
+      <div class="houses-grid">
+        <article class="house-card">
+          <div class="house-slider" data-slider>
+            <div class="house-slider__track">
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-exterior-5.jpg" alt="Барн 70 зимой среди сосен" loading="lazy" />
+                <img src="/assets/images/house-bedroom-1.jpg" alt="Спальня на первом этаже Барн 70" loading="lazy" />
+              </div>
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-mezzanine.jpg" alt="Мансардный второй этаж Барн 70" loading="lazy" />
+                <img src="/assets/images/house-kitchen.jpg" alt="Кухня и сервировка в Барн 70" loading="lazy" />
+              </div>
+            </div>
+            <button type="button" class="house-slider__nav house-slider__nav--prev" aria-label="Предыдущие фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="house-slider__nav house-slider__nav--next" aria-label="Следующие фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <div class="house-slider__dots"></div>
+            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;4</span>
+          </div>
+
+          <div class="house-card__body">
+            <div class="house-card__header">
+              <h3 class="house-card__title">«Барн-Хаус», 70</h3>
+              <span class="house-card__count">до&nbsp;5&nbsp;гостей</span>
+            </div>
+            <p class="house-card__meta">70&nbsp;м² · 2&nbsp;спальни и&nbsp;кухня-гостиная · 8&nbsp;домов на&nbsp;базе</p>
+            <p class="house-card__summary">
+              Наряженная ель у&nbsp;террасы, личная мангальная зона, панорамные окна в&nbsp;зимний сосновый лес и&nbsp;утренний завтрак на&nbsp;всех гостей.
+            </p>
+
+            <div class="house-card__footer">
+              <div class="house-price">
+                <strong>38&nbsp;500&nbsp;₽</strong>
+                <span>за&nbsp;ночь 31&nbsp;дек · завтрак включён</span>
+              </div>
+              <div class="house-card__btns">
+                <a href="/barn-70" class="text-link">Подробнее</a>
+                <a href="/booking?room-type=254819&arrival=2026-12-31&departure=2027-01-03" class="btn btn--primary btn--sm">Выбрать Барн&nbsp;70</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="house-card">
+          <div class="house-slider" data-slider>
+            <div class="house-slider__track">
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-living-top.jpg" alt="Двусветная гостиная Барн 130" loading="lazy" />
+                <img src="/assets/images/real-terrace.jpg" alt="Терраса коттеджа среди сосен" loading="lazy" />
+              </div>
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-bedroom-loft.jpg" alt="Спальня второго этажа" loading="lazy" />
+                <img src="/assets/images/house-pergola.jpg" alt="Крытая пергола для барбекю" loading="lazy" />
+              </div>
+            </div>
+            <button type="button" class="house-slider__nav house-slider__nav--prev" aria-label="Предыдущие фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="house-slider__nav house-slider__nav--next" aria-label="Следующие фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <div class="house-slider__dots"></div>
+            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;4</span>
+          </div>
+
+          <div class="house-card__body">
+            <div class="house-card__header">
+              <h3 class="house-card__title">«Барн-хаус», 130</h3>
+              <span class="house-card__count">до&nbsp;8&nbsp;гостей</span>
+            </div>
+            <p class="house-card__meta">130&nbsp;м² · камин, 3&nbsp;спальни и&nbsp;2&nbsp;санузла · 5&nbsp;домов на&nbsp;базе</p>
+            <p class="house-card__summary">
+              Живой дровяной камин в&nbsp;двусветной гостиной, большая ёлка, крытая пергола для&nbsp;ужина на&nbsp;углях и&nbsp;просторные спальни.
+            </p>
+
+            <div class="house-card__footer">
+              <div class="house-price">
+                <strong>55&nbsp;000&nbsp;₽</strong>
+                <span>за&nbsp;ночь 31&nbsp;дек · завтрак включён</span>
+              </div>
+              <div class="house-card__btns">
+                <a href="/barn-130" class="text-link">Подробнее</a>
+                <a href="/booking?room-type=254820&arrival=2026-12-31&departure=2027-01-03" class="btn btn--primary btn--sm">Выбрать Барн&nbsp;130</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock title="Частые вопросы про Новый год 2027" items={faq} />
+</BaseLayout>

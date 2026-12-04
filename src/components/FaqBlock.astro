@@ -1,0 +1,36 @@
+---
+import type { FaqItem } from "../data/fallback";
+
+export interface Props {
+  title?: string;
+  items: FaqItem[];
+}
+
+const { title = "Частые вопросы гостей", items } = Astro.props;
+---
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div>
+        <span class="section-eyebrow">Перед поездкой</span>
+        <h2 class="section-title" style="margin-bottom:12px;">{title}</h2>
+        <p class="section-subtitle">
+          Не&nbsp;нашли свой вопрос? Напишите нам в&nbsp;Telegram или позвоните администратору.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        {items.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>
+              <span>{item.question}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__body">{item.answer}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

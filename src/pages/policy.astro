@@ -1,0 +1,6 @@
+---
+import LegalPageView from "../components/LegalPageView.astro";
+import { getLegalDoc, getSiteSettings } from "../lib/directus";
+const [settings, doc] = await Promise.all([getSiteSettings(), getLegalDoc("policy")]);
+---
+<LegalPageView doc={doc} settings={settings} />

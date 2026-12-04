@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "./InnerPageHero.astro";
+import BookingStrip from "./BookingStrip.astro";
+import FaqBlock from "./FaqBlock.astro";
+import type { FaqItem, HouseItem, SiteSettings } from "../data/fallback";
+import { buildBreadcrumbSchema, buildFaqSchema, buildHouseOfferSchema } from "../lib/seo";
+
+export interface Props {
+  house: HouseItem;
+  otherHouse?: HouseItem;
+  settings: SiteSettings;
+  faq: FaqItem[];
+}
+
+const { house, otherHouse, settings, faq } = Astro.props;
+
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: house.short_name, url: `/${house.slug}` }
+];
+
+const schemas = [
+  buildBreadcrumbSchema(settings.site_url, breadcrumbs),
+  buildHouseOfferSchema(settings, house),
+  buildFaqSchema(faq)
+];
+---
+
+<BaseLayout
+  title={house.seo.title}
+  description={house.seo.description}
+  canonicalPath={`/${house.slug}`}
+  ogImage={house.photos[0]?.src}
+  activeNav={house.slug}
+  schemas={schemas}
+>
+  <InnerPageHero
+    title={house.seo.h1}
+    subtitle={house.seo.hero_subtitle}
+    imageSrc={house.photos[0]?.src || "/assets/images/hero-winter.jpg"}
+    imageAlt={house.photos[0]?.alt || house.name}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="inner-booking-wrap">
+    <div class="container">
+      <BookingStrip roomTypeId={house.kontur_room_type_id} buttonLabel={`Забронировать ${house.short_name}`} />
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="split-2col">
+        <div>
+          <span class="eyebrow">{house.badge}</span>
+          <h2 class="section-title" style="margin-bottom:16px;">О коттедже</h2>
+          <p style="font-size:16px;line-height:1.68;color:var(--text-main);margin:0 0 18px;">{house.description}</p>
+          <p style="font-size:15px;line-height:1.65;color:var(--text-muted);margin:0;">{house.summary}</p>
+
+          <h3 style="margin:28px 0 10px;font-size:20px;font-weight:500;">Оснащение и&nbsp;комфорт</h3>
+          <ul class="check-list">
+            {house.amenities.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <aside class="info-card info-card--sand">
+          <span class="eyebrow">Ключевые параметры</span>
+          <div style="font-size:28px;font-weight:600;color:var(--bg-dark);margin:6px 0 14px;">
+            от&nbsp;{house.price_from.toLocaleString("ru-RU")}&nbsp;₽ <span style="font-size:15px;font-weight:400;color:var(--text-muted);">/ сутки</span>
+          </div>
+          <ul class="check-list">
+            {house.highlights.map((item) => <li>{item}</li>)}
+          </ul>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px;">
+            <a href={`/booking?room-type=${house.kontur_room_type_id}`} class="btn btn--primary" style="width:100%;">
+              Выбрать даты в&nbsp;Контур.Отеле
+            </a>
+            <a href={`tel:${settings.phone_raw}`} class="btn btn--outline" style="width:100%;">
+              Позвонить: {settings.phone}
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section page-section--sand">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Интерьер и&nbsp;терраса</span>
+        <h2 class="section-title">Фотографии {house.name}</h2>
+      </div>
+      <div class="photo-grid-3">
+        {house.photos.map((photo) => (
+          <div class="photo-tile" data-lightbox-src={photo.src} data-lightbox-caption={photo.alt}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" width="600" height="450" />
+            <div class="photo-tile__caption">{photo.alt}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section page-section--tight">
+    <div class="container">
+      <h2 class="section-title" style="font-size:26px;">Смотрите также</h2>
+      <div class="related-links-grid">
+        {otherHouse && (
+          <a href={`/${otherHouse.slug}`} class="related-card">
+            <div>
+              <h3 class="related-card__title">{otherHouse.name}</h3>
+              <p class="related-card__desc">{otherHouse.badge} · от&nbsp;{otherHouse.price_from.toLocaleString("ru-RU")}&nbsp;₽/сутки</p>
+            </div>
+            <span class="related-card__cta">Смотреть коттедж →</span>
+          </a>
+        )}
+        <a href="/banya-i-chan" class="related-card">
+          <div>
+            <h3 class="related-card__title">Баня, сибирский чан и&nbsp;купель</h3>
+            <p class="related-card__desc">Парение на&nbsp;берёзовых дровах под открытым небом среди сосен.</p>
+          </div>
+          <span class="related-card__cta">Подробнее →</span>
+        </a>
+        <a href="/new-year" class="related-card">
+          <div>
+            <h3 class="related-card__title">Новый год 2027 и&nbsp;каникулы</h3>
+            <p class="related-card__desc">Праздничный заезд 31&nbsp;декабря&nbsp;— 3&nbsp;января и&nbsp;каникулы 3–8&nbsp;января.</p>
+          </div>
+          <span class="related-card__cta">Смотреть программу →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FaqBlock items={faq} />
+</BaseLayout>

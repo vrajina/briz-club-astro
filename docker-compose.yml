@@ -1,0 +1,83 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-briz_cms}
+      POSTGRES_USER: ${POSTGRES_USER:-briz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-briz_dev_password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-briz} -d ${POSTGRES_DB:-briz_cms}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  directus:
+    image: directus/directus:11
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SECRET: ${DIRECTUS_SECRET:-replace-with-random-secret-key}
+      DB_CLIENT: pg
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ${POSTGRES_DB:-briz_cms}
+      DB_USER: ${POSTGRES_USER:-briz}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-briz_dev_password}
+      ADMIN_EMAIL: ${DIRECTUS_ADMIN_EMAIL:-info@briz.club}
+      ADMIN_PASSWORD: ${DIRECTUS_ADMIN_PASSWORD:-briz_admin_change_me}
+      PUBLIC_URL: ${DIRECTUS_PUBLIC_URL:-https://briz.club/admin}
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "true"
+      WEBSOCKETS_ENABLED: "false"
+      TELEMETRY: "false"
+    volumes:
+      - directus_uploads:/directus/uploads
+      - directus_extensions:/directus/extensions
+    ports:
+      - "127.0.0.1:8055:8055"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - directus
+    environment:
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://briz.club}
+      SITE_EMAIL: ${SITE_EMAIL:-info@briz.club}
+      DIRECTUS_INTERNAL_URL: http://directus:8055
+      DIRECTUS_PUBLIC_URL: ${DIRECTUS_PUBLIC_URL:-https://briz.club/admin}
+      DIRECTUS_STATIC_TOKEN: ${DIRECTUS_STATIC_TOKEN:-}
+      KONTUR_HOTEL_ID: ${KONTUR_HOTEL_ID:-1292}
+      KONTUR_WIDGET_TOKEN: ${KONTUR_WIDGET_TOKEN:-}
+      PUBLIC_KONTUR_WIDGET_SCRIPT: ${PUBLIC_KONTUR_WIDGET_SCRIPT:-}
+      PUBLIC_YANDEX_METRIKA_ID: ${PUBLIC_YANDEX_METRIKA_ID:-93154641}
+    ports:
+      - "127.0.0.1:4321:4321"
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+      - directus
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - certbot_www:/var/www/certbot:ro
+      - certbot_conf:/etc/letsencrypt:ro
+
+volumes:
+  pgdata:
+  directus_uploads:
+  directus_extensions:
+  certbot_www:
+  certbot_conf:

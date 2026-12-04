@@ -1,0 +1,435 @@
+/* ============================================================================
+   Стили единого шаблона внутренних страниц briz.club (референс Forsthofgut)
+   Высота шапки: 40-50% экрана, по центру эмблема (волна и крыши-горы),
+   внизу заголовок + хлебные крошки поверх мягкого полупрозрачного градиента.
+   ============================================================================ */
+
+.inner-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 46svh, 510px);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.inner-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.inner-hero__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.inner-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+/* Мягкий полупрозрачный градиент сверху (под шапку) и снизу (под заголовок и крошки) */
+.inner-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 26, 20, 0.52) 0%,
+    rgba(16, 26, 20, 0.14) 36%,
+    rgba(16, 26, 20, 0.24) 60%,
+    rgba(14, 22, 17, 0.80) 100%
+  );
+}
+
+.inner-hero--ny .inner-hero__overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(28, 14, 18, 0.56) 0%,
+    rgba(20, 16, 18, 0.14) 38%,
+    rgba(26, 13, 17, 0.34) 64%,
+    rgba(32, 12, 18, 0.84) 100%
+  );
+}
+
+/* Центральная эмблема «Бриз» (только волна и крыши-горы) в стиле Forsthofgut */
+.inner-hero__emblem {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  color: rgba(255, 255, 255, 0.94);
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.inner-hero__emblem svg {
+  width: clamp(92px, 11vw, 132px);
+  height: auto;
+  display: block;
+}
+
+.inner-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(92, 31, 40, 0.82);
+  border: 1px solid rgba(228, 193, 151, 0.45);
+  color: #f6e2c7;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+/* Нижняя плашка с заголовком и хлебными крошками */
+.inner-hero__bottom {
+  position: relative;
+  z-index: 4;
+  padding: 0 0 32px;
+}
+
+.inner-hero__bottom-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.inner-hero__title {
+  margin: 0;
+  font-size: clamp(28px, 3.8vw, 48px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
+  max-width: 900px;
+}
+
+.inner-hero__subtitle {
+  margin: 0;
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 720px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Хлебные крошки */
+.breadcrumbs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumbs a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.breadcrumbs a:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+.breadcrumbs__sep {
+  opacity: 0.55;
+  user-select: none;
+}
+
+.breadcrumbs__current {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ============================================================================
+   Внутренние блоки: плашка бронирования на внутренних, карточки, /booking
+   ============================================================================ */
+
+.inner-booking-wrap {
+  background: var(--bg-sand);
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(56, 87, 64, 0.12);
+}
+
+.inner-booking-wrap .booking-bar {
+  position: relative;
+  transform: none;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.page-section {
+  padding: 72px 0 88px;
+}
+
+.page-section--sand {
+  background: var(--bg-sand);
+}
+
+.page-section--tight {
+  padding: 48px 0 64px;
+}
+
+.split-2col {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.info-card {
+  background: #ffffff;
+  border: 2px solid #8f9e95;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.info-card--sand {
+  background: var(--bg-sand);
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 24px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--brand-green);
+  font-weight: 600;
+}
+
+.photo-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.photo-tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #e6e2d8;
+  cursor: pointer;
+  border: 1px solid rgba(56, 87, 64, 0.14);
+}
+
+.photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.photo-tile:hover img {
+  transform: scale(1.04);
+}
+
+.photo-tile__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(to top, rgba(16, 26, 20, 0.78), transparent);
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* Выделенная страница /booking */
+.booking-page-card {
+  background: #ffffff;
+  border: 2px solid #8f9e95;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 12px 32px rgba(27, 44, 34, 0.06);
+}
+
+.booking-params-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.booking-param-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-sand);
+  border: 1px solid rgba(56, 87, 64, 0.22);
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.kontur-widget-frame {
+  min-height: 440px;
+  border-radius: 12px;
+  background: #faf8f3;
+  border: 1px dashed rgba(56, 87, 64, 0.32);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+/* Юридические страницы */
+.legal-article {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid rgba(56, 87, 64, 0.16);
+  border-radius: 14px;
+  padding: 36px 40px;
+}
+
+.legal-article h2 {
+  margin: 28px 0 12px;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--bg-dark);
+}
+
+.legal-article h2:first-of-type {
+  margin-top: 0;
+}
+
+.legal-article p {
+  margin: 0 0 12px;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+/* Перелинковка внизу внутренних страниц */
+.related-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid #8f9e95;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.related-card:hover {
+  border-color: var(--brand-green);
+  transform: translateY(-2px);
+}
+
+.related-card__title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--bg-dark);
+}
+
+.related-card__desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.related-card__cta {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--brand-green);
+}
+
+@media (max-width: 960px) {
+  .split-2col {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .photo-grid-3,
+  .related-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .inner-hero {
+    height: clamp(320px, 45svh, 430px);
+    min-height: 320px;
+  }
+  .inner-hero__emblem {
+    top: 41%;
+  }
+  .inner-hero__bottom {
+    padding: 0 0 22px;
+  }
+  .photo-grid-3,
+  .related-links-grid {
+    grid-template-columns: 1fr;
+  }
+  .legal-article,
+  .booking-page-card,
+  .info-card {
+    padding: 22px 18px;
+  }
+}

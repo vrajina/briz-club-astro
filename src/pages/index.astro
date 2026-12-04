@@ -1,0 +1,663 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BookingStrip from "../components/BookingStrip.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import { getFaq, getSiteSettings } from "../lib/directus";
+import { buildFaqSchema, buildResortSchema } from "../lib/seo";
+
+const [settings, faq] = await Promise.all([getSiteSettings(), getFaq("/")]);
+const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
+---
+
+<BaseLayout
+  title="База отдыха «Бриз» — тёплые барнхаусы на берегу Волги под Самарой"
+  description="Загородный отдых в сосновом лесу на берегу Волги (30 минут от Самары). Барн-Хаус 70 (до 5 мест) и Барн-хаус 130 (до 8 мест) с завтраком, баней, сибирским чаном и мангальной зоной."
+  canonicalPath="/"
+  bodyClass="page-v2"
+  schemas={schemas}
+>
+  <!-- 2. ГЛАВНЫЙ БАННЕР — 1-в-1 с утверждённым index.html (видео + центральный герб + плашка бронирования) -->
+  <section class="hero" id="heroSection">
+    <div class="hero__bg">
+      <img src="/assets/images/hero-winter.jpg" alt="Зимние барнхаусы базы отдыха Бриз на берегу Волги" fetchpriority="high" />
+      <video
+        class="hero__video"
+        id="heroVideo"
+        poster="/assets/images/hero-winter.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      ></video>
+      <div class="hero__overlay"></div>
+    </div>
+
+    <div class="container hero__content">
+      <div class="hero__center-brand">
+        <img src="/assets/images/logo-briz-white.png" alt="База отдыха Бриз" class="hero__center-logo" />
+        <span class="hero__center-divider" aria-hidden="true"></span>
+        <span class="hero__center-caption">База отдыха на&nbsp;Волге</span>
+      </div>
+
+      <div class="hero__top-row">
+        <div class="hero__text">
+          <h1 class="hero__title">Мгновения, которые останутся с&nbsp;тобой</h1>
+          <p class="hero__subhead">Выбери своё…</p>
+        </div>
+        <div class="hero__rating-badge">
+          <iframe
+            src={`https://yandex.ru/sprav/widget/rating-badge/${settings.yandex_org_id}?type=rating`}
+            width="150"
+            height="50"
+            frameborder="0"
+            title="Рейтинг базы отдыха Бриз на Яндекс Картах"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="hero-booking-wrap" id="heroBookingSlot">
+        <BookingStrip id="heroBookingBar" buttonLabel="Проверить наличие" />
+      </div>
+    </div>
+  </section>
+
+  <!-- На мобайле форма бронирования сразу ПОД главным баннером -->
+  <section class="mobile-booking-section" id="mobile-booking" aria-label="Поиск и бронирование на мобильном">
+    <div class="container">
+      <BookingStrip buttonLabel="Проверить наличие" />
+    </div>
+  </section>
+
+  <!-- 3. СЕЗОННОЕ ПРЕДЛОЖЕНИЕ: НОВЫЙ ГОД 2027 -->
+  {settings.seasonal_banner_enabled && (
+    <section class="ny-banner-section" id="new-year">
+      <div class="container">
+        <div class="ny-card">
+          <div>
+            <span class="ny-card__eyebrow">Зимние каникулы 2026/2027</span>
+            <h2 class="ny-card__title">Новый год и&nbsp;январские каникулы в&nbsp;сосновом лесу у&nbsp;Волги</h2>
+            <p class="ny-card__desc">
+              Наряженная ель у&nbsp;крыльца, тёплый дом с&nbsp;камином, сибирский чан под&nbsp;звёздами и&nbsp;тихий отдых в&nbsp;своей компании без&nbsp;шумных банкетов.
+            </p>
+            <div class="ny-card__cta-row">
+              <a href="/new-year" class="btn btn--wood">Программа и&nbsp;размещение →</a>
+              <a href="/booking?arrival=2026-12-31&departure=2027-01-03" class="btn btn--ghost-light">Проверить свободные даты</a>
+            </div>
+          </div>
+
+          <div class="ny-dates-list">
+            <div class="ny-date-row">
+              <div class="ny-date-row__period">
+                <strong>Новогодняя ночь · 31&nbsp;дек&nbsp;— 3&nbsp;янв</strong>
+                <span>Барн&nbsp;70 (до&nbsp;5&nbsp;мест) · Барн&nbsp;130 (до&nbsp;8&nbsp;мест)</span>
+              </div>
+              <div class="ny-date-row__price">
+                <strong>от&nbsp;38&nbsp;500&nbsp;₽</strong>
+                <span>за&nbsp;ночь 31&nbsp;дек · завтрак включён</span>
+              </div>
+            </div>
+            <div class="ny-date-row">
+              <div class="ny-date-row__period">
+                <strong>Рождественские каникулы · 3–8&nbsp;янв</strong>
+                <span>Сибирский чан, баня, лыжня прямо от&nbsp;базы</span>
+              </div>
+              <div class="ny-date-row__price">
+                <strong>от&nbsp;16&nbsp;500&nbsp;₽</strong>
+                <span>/ ночь · от&nbsp;2&nbsp;суток</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 4. ДОМИКИ В 2 КОЛОНКИ (1-в-1 с index.html, Подробнее -> /barn-70 / /barn-130, Выбрать даты -> /booking) -->
+  <section class="section" id="houses">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Проживание на&nbsp;базе</span>
+          <h2 class="section-title">Два формата барнхаусов</h2>
+        </div>
+        <p class="section-subtitle">
+          Тёплые барнхаусы в&nbsp;сосновом лесу на&nbsp;берегу Волги&nbsp;— в&nbsp;30&nbsp;минутах от&nbsp;Самары. В&nbsp;тариф включён завтрак, а&nbsp;у&nbsp;каждого дома есть индивидуальная мангальная зона с&nbsp;комплектом шампуров и&nbsp;решётки.
+        </p>
+      </div>
+
+      <div class="houses-grid">
+        <!-- КАРТОЧКА 1: БАРН ХАУС-70 -->
+        <article class="house-card" id="barn-70" data-house-card="barn70">
+          <div class="house-slider" data-slider>
+            <div class="house-slider__track">
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-exterior-5.jpg" alt="Фасад коттеджа Барн среди сосен" data-lightbox-src="/assets/images/house-exterior-5.jpg" data-lightbox-caption="«Барн-Хаус», 70 — фасад среди сосен" loading="lazy" />
+                <img src="/assets/images/house-living-window.jpg" alt="Гостиная с панорамным остеклением и выходом на террасу" data-lightbox-src="/assets/images/house-living-window.jpg" data-lightbox-caption="«Барн-Хаус», 70 — гостиная с панорамным окном" loading="lazy" />
+              </div>
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-bedroom-1.jpg" alt="Спальня с двуспальной кроватью на 1 этаже" data-lightbox-src="/assets/images/house-bedroom-1.jpg" data-lightbox-caption="«Барн-Хаус», 70 — спальня на 1 этаже" loading="lazy" />
+                <img src="/assets/images/house-mezzanine.jpg" alt="Спальный мансардный этаж с доп. местом" data-lightbox-src="/assets/images/house-mezzanine.jpg" data-lightbox-caption="«Барн-Хаус», 70 — мансарда 2 этажа" loading="lazy" />
+              </div>
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-kitchen.jpg" alt="Кухня со всей бытовой техникой и посудой" data-lightbox-src="/assets/images/house-kitchen.jpg" data-lightbox-caption="«Барн-Хаус», 70 — кухня" loading="lazy" />
+                <img src="/assets/images/house-bathroom.jpg" alt="Санузел с душем и полотенцами" data-lightbox-src="/assets/images/house-bathroom.jpg" data-lightbox-caption="«Барн-Хаус», 70 — санузел" loading="lazy" />
+              </div>
+            </div>
+            <button type="button" class="house-slider__nav house-slider__nav--prev" aria-label="Предыдущие фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="house-slider__nav house-slider__nav--next" aria-label="Следующие фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <div class="house-slider__dots"></div>
+            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;6</span>
+          </div>
+
+          <div class="house-card__body">
+            <div class="house-card__header">
+              <h3 class="house-card__title">«Барн-Хаус», 70</h3>
+              <span class="house-card__count">до&nbsp;5&nbsp;гостей</span>
+            </div>
+            <p class="house-card__meta">70&nbsp;м² (75&nbsp;м²) · 2&nbsp;спальни и&nbsp;кухня-гостиная · 8&nbsp;домов на&nbsp;базе</p>
+            <p class="house-card__summary">
+              Уютный двухэтажный барнхаус для&nbsp;семьи или&nbsp;небольшой компании: спальня на&nbsp;1&nbsp;этаже, светлая мансарда на&nbsp;2&nbsp;этаже, панорамный вид на&nbsp;реку и&nbsp;личная мангальная зона.
+            </p>
+            <ul class="house-specs-inline">
+              <li>Стиральная машина</li>
+              <li>Кухня с&nbsp;плитой и&nbsp;СВЧ</li>
+              <li>Терраса и&nbsp;гриль</li>
+            </ul>
+
+            <div class="house-card__footer">
+              <div class="house-price">
+                <strong>от&nbsp;8&nbsp;000&nbsp;₽</strong>
+                <span>/ ночь · с&nbsp;завтраком</span>
+              </div>
+              <div class="house-card__btns">
+                <a href="/barn-70" class="text-link">Подробнее</a>
+                <a href="/booking?room-type=254819" class="btn btn--primary btn--sm">Выбрать даты</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- КАРТОЧКА 2: БАРН ХАУС-130 -->
+        <article class="house-card" id="barn-130" data-house-card="barn130">
+          <div class="house-slider" data-slider>
+            <div class="house-slider__track">
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-living-top.jpg" alt="Двусветная гостиная с панорамными окнами сверху" data-lightbox-src="/assets/images/house-living-top.jpg" data-lightbox-caption="«Барн-хаус», 130 — двусветная гостиная с камином" loading="lazy" />
+                <img src="/assets/images/real-terrace.jpg" alt="Терраса коттеджа с деревянным креслом среди сосен" data-lightbox-src="/assets/images/real-terrace.jpg" data-lightbox-caption="«Барн-хаус», 130 — терраса среди сосен" loading="lazy" />
+              </div>
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-bedroom-loft.jpg" alt="Спальня второго этажа с гардеробом" data-lightbox-src="/assets/images/house-bedroom-loft.jpg" data-lightbox-caption="«Барн-хаус», 130 — спальня 2 этажа" loading="lazy" />
+                <img src="/assets/images/house-second-floor.jpg" alt="Галерея второго этажа с видом на треугольный витраж" data-lightbox-src="/assets/images/house-second-floor.jpg" data-lightbox-caption="«Барн-хаус», 130 — второй свет" loading="lazy" />
+              </div>
+              <div class="house-slider__slide">
+                <img src="/assets/images/house-pergola.jpg" alt="Крытая индивидуальная беседка-пергола с мангалом" data-lightbox-src="/assets/images/house-pergola.jpg" data-lightbox-caption="«Барн-хаус», 130 — крытая пергола с мангалом" loading="lazy" />
+                <img src="/assets/images/house-kitchen.jpg" alt="Кухня со всей техникой и посудой" data-lightbox-src="/assets/images/house-kitchen.jpg" data-lightbox-caption="«Барн-хаус», 130 — кухня" loading="lazy" />
+              </div>
+            </div>
+            <button type="button" class="house-slider__nav house-slider__nav--prev" aria-label="Предыдущие фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="house-slider__nav house-slider__nav--next" aria-label="Следующие фото">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <div class="house-slider__dots"></div>
+            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;6</span>
+          </div>
+
+          <div class="house-card__body">
+            <div class="house-card__header">
+              <h3 class="house-card__title">«Барн-хаус», 130</h3>
+              <span class="house-card__count">до&nbsp;8&nbsp;гостей</span>
+            </div>
+            <p class="house-card__meta">130&nbsp;м² · 3&nbsp;спальни и&nbsp;гостиная с&nbsp;камином · 5&nbsp;домов на&nbsp;базе</p>
+            <p class="house-card__summary">
+              Просторный дом с&nbsp;двусветной гостиной, живым дровяным камином, двумя санузлами и&nbsp;тремя отдельными спальнями для&nbsp;комфортного отдыха большой компании.
+            </p>
+            <ul class="house-specs-inline">
+              <li>Дровяной камин</li>
+              <li>2&nbsp;санузла и&nbsp;халаты</li>
+              <li>Терраса и&nbsp;пергола</li>
+            </ul>
+
+            <div class="house-card__footer">
+              <div class="house-price">
+                <strong>от&nbsp;11&nbsp;500&nbsp;₽</strong>
+                <span>/ ночь · с&nbsp;завтраком</span>
+              </div>
+              <div class="house-card__btns">
+                <a href="/barn-130" class="text-link">Подробнее</a>
+                <a href="/booking?room-type=254820" class="btn btn--primary btn--sm">Выбрать даты</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ПОЛНОШИРИННАЯ ФОТОГАЛЕРЕЯ С ШОППИНГ-ТЕГАМИ И ЛАЙТБОКСОМ -->
+  <section class="section section--sand" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Фотогалерея</span>
+          <h2 class="section-title">Лес, Волга и&nbsp;тёплый свет</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <p class="section-subtitle">Нажмите на&nbsp;любой кадр, чтобы рассмотреть детали коттеджей и&nbsp;зимнего берега ближе или перейти сразу к&nbsp;нужной зоне.</p>
+          <a href="/photogallery" class="btn btn--outline btn--sm">Вся фотогалерея →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-fullbleed">
+      <div class="bento-gallery">
+        <div class="bento-item bento-item--tall" data-lightbox-src="/assets/images/hero-winter.jpg" data-lightbox-caption="Территория и барнхаусы в сумерках">
+          <img src="/assets/images/hero-winter.jpg" alt="Вечерние барнхаусы Бриза в огнях" loading="lazy" />
+          <span class="bento-item__caption">Территория и&nbsp;барнхаусы в&nbsp;сумерках</span>
+          <div class="shop-tag shop-tag--left" style="left:18%;top:56%;">
+            <button type="button" class="shop-tag__dot" aria-label="Подробнее про Барн 130">+</button>
+            <div class="shop-tag__popover">
+              <span class="shop-tag__title">«Барн-хаус», 130</span>
+              <span class="shop-tag__meta">Камин, 3&nbsp;спальни, 6+2&nbsp;гостей · от&nbsp;11&nbsp;500&nbsp;₽</span>
+              <a href="/barn-130" class="shop-tag__cta">К&nbsp;дому →</a>
+            </div>
+          </div>
+          <div class="shop-tag" style="left:51%;top:80%;">
+            <button type="button" class="shop-tag__dot" aria-label="Подробнее про беседку и мангал">+</button>
+            <div class="shop-tag__popover">
+              <span class="shop-tag__title">Гриль-пергола у&nbsp;дома</span>
+              <span class="shop-tag__meta">Шампуры и&nbsp;решётка у&nbsp;каждого коттеджа</span>
+              <a href="/services" class="shop-tag__cta">К&nbsp;услугам →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item" data-lightbox-src="/assets/images/house-living-top.jpg" data-lightbox-caption="Гостиная и второй свет">
+          <img src="/assets/images/house-living-top.jpg" alt="Двусветная гостиная барнхауса Бриз" loading="lazy" />
+          <span class="bento-item__caption">Гостиная и&nbsp;второй свет</span>
+          <div class="shop-tag" style="left:52%;top:64%;">
+            <button type="button" class="shop-tag__dot" aria-label="Подробнее про гостиную Барн 130">+</button>
+            <div class="shop-tag__popover">
+              <span class="shop-tag__title">Просторная гостиная</span>
+              <span class="shop-tag__meta">Панорамные окна с&nbsp;видом на&nbsp;реку и&nbsp;лес</span>
+              <a href="/barn-130" class="shop-tag__cta">Смотреть Барн&nbsp;130 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item" data-lightbox-src="/assets/images/banya-chan.jpg" data-lightbox-caption="Сибирский чан на дровах">
+          <img src="/assets/images/banya-chan.jpg" alt="Сибирский банный чан на дровах" loading="lazy" />
+          <span class="bento-item__caption">Сибирский чан на&nbsp;дровах</span>
+          <div class="shop-tag" style="left:48%;top:54%;">
+            <button type="button" class="shop-tag__dot" aria-label="Подробнее про банный чан">+</button>
+            <div class="shop-tag__popover">
+              <span class="shop-tag__title">Сибирский банный чан</span>
+              <span class="shop-tag__meta">Запарка с&nbsp;пихтой и&nbsp;цитрусами · 5&nbsp;000&nbsp;₽ / сеанс</span>
+              <a href="/banya-i-chan" class="shop-tag__cta">Баня и&nbsp;чан →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item bento-item--tall" data-lightbox-src="/assets/images/house-exterior-5.jpg" data-lightbox-caption="Коттедж среди сосен">
+          <img src="/assets/images/house-exterior-5.jpg" alt="Реальный фасад коттеджа среди сосен" loading="lazy" />
+          <span class="bento-item__caption">Коттедж среди сосен</span>
+          <div class="shop-tag shop-tag__popover--down" style="left:50%;top:48%;">
+            <button type="button" class="shop-tag__dot" aria-label="Подробнее про Барн 70">+</button>
+            <div class="shop-tag__popover">
+              <span class="shop-tag__title">«Барн-Хаус», 70</span>
+              <span class="shop-tag__meta">4+1&nbsp;места, 2&nbsp;спальни · от&nbsp;8&nbsp;000&nbsp;₽ / ночь</span>
+              <a href="/barn-70" class="shop-tag__cta">К&nbsp;Барн&nbsp;70 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-item" data-lightbox-src="/assets/images/house-pergola.jpg" data-lightbox-caption="Индивидуальная пергола">
+          <img src="/assets/images/house-pergola.jpg" alt="Индивидуальная крытая пергола со столом и мангалом" loading="lazy" />
+          <span class="bento-item__caption">Индивидуальная пергола</span>
+        </div>
+
+        <div class="bento-item" data-lightbox-src="/assets/images/winter-active.jpg" data-lightbox-caption="Баня и зимний прокат">
+          <img src="/assets/images/winter-active.jpg" alt="Русская баня и прокат лыж и коньков" loading="lazy" />
+          <span class="bento-item__caption">Баня и&nbsp;зимний прокат</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ПОЛНОШИРИННЫЙ ПЛАН УЧАСТКА + ПЛАВАЮЩАЯ ПЛАШКА С ЛЕГЕНДОЙ -->
+  <section class="section section--map" id="map">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Навигация по&nbsp;базе</span>
+          <h2 class="section-title">План-схема базы «Бриз»</h2>
+        </div>
+        <p class="section-subtitle">
+          Иллюстративная схема территории: нажимайте на&nbsp;номера, чтобы посмотреть расположение коттеджей, бани и&nbsp;выходов к&nbsp;Волге.
+        </p>
+      </div>
+    </div>
+
+    <div class="territory-fullbleed">
+      <div class="territory-canvas" id="territoryCanvas">
+        <img src="/assets/images/territory-map.jpg" alt="Иллюстрированная карта территории базы отдыха Бриз на берегу Волги" loading="lazy" />
+        <button type="button" class="map-pin" data-pin="1" style="left:55%;top:15%;">1</button>
+        <button type="button" class="map-pin is-active" data-pin="2" style="left:58%;top:43%;">2</button>
+        <button type="button" class="map-pin" data-pin="3" style="left:31%;top:28%;">3</button>
+        <button type="button" class="map-pin" data-pin="4" style="left:17%;top:38%;">4</button>
+        <button type="button" class="map-pin" data-pin="5" style="left:24%;top:45%;">5</button>
+        <button type="button" class="map-pin" data-pin="6" style="left:67%;top:67%;">6</button>
+        <button type="button" class="map-pin" data-pin="7" style="left:10%;top:71%;">7</button>
+        <button type="button" class="map-pin" data-pin="8" style="left:81%;top:83%;">8</button>
+        <button type="button" class="map-pin" data-pin="9" style="left:43%;top:11%;">9</button>
+      </div>
+
+      <aside class="territory-floating-card" id="territoryPanel" aria-label="Легенда карты территории">
+        <div class="territory-panel__head">
+          <span class="territory-panel__title">Объекты на&nbsp;карте</span>
+          <button type="button" class="territory-toggle-btn" id="territoryToggleBtn">Свернуть список</button>
+        </div>
+
+        <div class="territory-detail" id="territoryDetail">
+          <span class="territory-detail__badge" id="territoryDetailBadge">Объект №&nbsp;2</span>
+          <h3 class="territory-detail__title" id="territoryDetailTitle">Коттеджи «Барн-хаус», 130</h3>
+          <p class="territory-detail__desc" id="territoryDetailDesc">Пять двухэтажных домов (130&nbsp;м², 6+2&nbsp;места) с&nbsp;дровяным камином, 3&nbsp;спальнями, 2&nbsp;санузлами и&nbsp;мангальной зоной.</p>
+          <a href="/barn-130" class="btn btn--primary btn--sm" id="territoryDetailBtn">Перейти к&nbsp;Барн&nbsp;130</a>
+        </div>
+
+        <ul class="territory-legend" id="territoryLegend">
+          <li><button type="button" data-pin="1"><span class="territory-legend__num">1</span><span>Въезд и&nbsp;парковка</span></button></li>
+          <li><button type="button" class="is-active" data-pin="2"><span class="territory-legend__num">2</span><span>Барн&nbsp;130 (5&nbsp;домов)</span></button></li>
+          <li><button type="button" data-pin="3"><span class="territory-legend__num">3</span><span>Барн&nbsp;70 (8&nbsp;домов)</span></button></li>
+          <li><button type="button" data-pin="4"><span class="territory-legend__num">4</span><span>Русская баня</span></button></li>
+          <li><button type="button" data-pin="5"><span class="territory-legend__num">5</span><span>Банный чан</span></button></li>
+          <li><button type="button" data-pin="6"><span class="territory-legend__num">6</span><span>Набережная Волги</span></button></li>
+          <li><button type="button" data-pin="7"><span class="territory-legend__num">7</span><span>Пирс и&nbsp;старт SUP</span></button></li>
+          <li><button type="button" data-pin="8"><span class="territory-legend__num">8</span><span>Причал для&nbsp;катеров</span></button></li>
+          <li><button type="button" data-pin="9"><span class="territory-legend__num">9</span><span>Лес и&nbsp;лыжня</span></button></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 7. УСЛУГИ И ПРОКАТ (1-в-1 с index.html) -->
+  <section class="section section--sand" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Досуг и&nbsp;сервис</span>
+          <h2 class="section-title">Услуги и&nbsp;прокат</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Категории услуг" data-filter-group="#servicesList .service-row">
+          <button type="button" class="filter-tab is-active" data-filter="all">Все услуги</button>
+          <button type="button" class="filter-tab" data-filter="spa">Баня и&nbsp;чан</button>
+          <button type="button" class="filter-tab" data-filter="winter">Зимний прокат</button>
+          <button type="button" class="filter-tab" data-filter="summer">Вода и&nbsp;лето</button>
+        </div>
+      </div>
+
+      <div class="services-list" id="servicesList">
+        <article class="service-row" data-category="spa">
+          <div class="service-row__thumb">
+            <img src="/assets/images/banya-chan.jpg" alt="Сибирский банный чан на дровах" loading="lazy" />
+          </div>
+          <div class="service-row__body">
+            <h3 class="service-row__title">Сибирский банный чан на&nbsp;дровах</h3>
+            <p class="service-row__desc">Парение под&nbsp;открытым небом среди сосен. Подготовим воду 40&nbsp;°C, добавим пихтовые ветки и&nbsp;цитрусы.</p>
+            <div class="service-row__bottom">
+              <span class="service-row__price">5&nbsp;000&nbsp;₽ / сеанс</span>
+              <a href="/banya-i-chan" class="btn btn--outline btn--sm">Подробнее</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-row" data-category="spa">
+          <div class="service-row__thumb">
+            <img src="/assets/images/service-banya.jpg" alt="Интерьер русской бани на дровах с дубовыми вениками" loading="lazy" />
+          </div>
+          <div class="service-row__body">
+            <h3 class="service-row__title">Русская баня с&nbsp;панорамным окном</h3>
+            <p class="service-row__desc">Отдельный сруб на&nbsp;дровах, комната отдыха, травяной самовар, берёзовые и&nbsp;дубовые веники. От&nbsp;2&nbsp;часов.</p>
+            <div class="service-row__bottom">
+              <span class="service-row__price">от&nbsp;3&nbsp;000&nbsp;₽ / 2&nbsp;ч</span>
+              <a href="/banya-i-chan" class="btn btn--outline btn--sm">Подробнее</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-row" data-category="spa">
+          <div class="service-row__thumb">
+            <img src="/assets/images/service-kupel.jpg" alt="Подогреваемая деревянная купель на террасе вечером" loading="lazy" />
+          </div>
+          <div class="service-row__body">
+            <h3 class="service-row__title">Подогреваемая купель у&nbsp;террасы</h3>
+            <p class="service-row__desc">Тёплая купель к&nbsp;вашему вечернему отдыху&nbsp;— идеально после прогулки по&nbsp;морозному берегу.</p>
+            <div class="service-row__bottom">
+              <span class="service-row__price">4&nbsp;500&nbsp;₽ / вечер</span>
+              <a href="/banya-i-chan" class="btn btn--outline btn--sm">Подробнее</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-row" data-category="winter">
+          <div class="service-row__thumb">
+            <img src="/assets/images/winter-active.jpg" alt="Стойка с беговыми лыжами и коньками в сосновом лесу" loading="lazy" />
+          </div>
+          <div class="service-row__body">
+            <h3 class="service-row__title">Прокат лыж, коньков и&nbsp;тюбингов</h3>
+            <p class="service-row__desc">Готовая лесная трасса прямо от&nbsp;территории базы, детские и&nbsp;взрослые размеры ботинок.</p>
+            <div class="service-row__bottom">
+              <span class="service-row__price">от&nbsp;350&nbsp;₽ / час</span>
+              <a href="/services" class="btn btn--outline btn--sm">Все услуги</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-row" data-category="winter">
+          <div class="service-row__thumb">
+            <img src="/assets/images/service-bbq.jpg" alt="Мангальная зона у перголы с углями и дровами" loading="lazy" />
+          </div>
+          <div class="service-row__body">
+            <h3 class="service-row__title">Дрова, уголь, решётки и&nbsp;розжиг</h3>
+            <p class="service-row__desc">Всё для&nbsp;ужина на&nbsp;огне у&nbsp;вашего коттеджа и&nbsp;поддержания живого огня в&nbsp;камине весь вечер.</p>
+            <div class="service-row__bottom">
+              <span class="service-row__price">от&nbsp;900&nbsp;₽ / набор</span>
+              <a href="/services" class="btn btn--outline btn--sm">Все услуги</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-row" data-category="summer">
+          <div class="service-row__thumb">
+            <img src="/assets/images/service-sup.jpg" alt="SUP-борды и каяк у деревянного пирса на Волге" loading="lazy" />
+          </div>
+          <div class="service-row__body">
+            <h3 class="service-row__title">SUP-борды, каяки, лодки и&nbsp;велосипеды</h3>
+            <p class="service-row__desc">Выход на&nbsp;тихую волжскую протоку с&nbsp;собственного пирса, спасжилеты и&nbsp;маршруты вдоль Жигулёвских гор.</p>
+            <div class="service-row__bottom">
+              <span class="service-row__price">от&nbsp;500&nbsp;₽ / час</span>
+              <a href="/services" class="btn btn--outline btn--sm">Все услуги</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ПОЛНОШИРИННАЯ ФИЛОСОФИЯ -->
+  <section class="philosophy-fullbleed" id="philosophy">
+    <div class="philosophy-fullbleed__bg">
+      <img src="/assets/images/philosophy-volga-wide.jpg" alt="Зимние сумерки на берегу Волги в районе Жигулёвских гор" loading="lazy" />
+      <div class="philosophy-fullbleed__scrim"></div>
+    </div>
+
+    <div class="container">
+      <div class="philosophy-card">
+        <span class="section-eyebrow" style="display:block;">Философия «Бриза»</span>
+        <h2 class="section-title" style="margin-bottom:14px;">Тишина, которая возвращает к&nbsp;себе</h2>
+        <p class="philosophy-quote">
+          «Мы&nbsp;создали это место так, чтобы дизайн домов не&nbsp;спорил с&nbsp;лесом и&nbsp;водой&nbsp;— взгляд отдыхает, а&nbsp;за&nbsp;панорамным стеклом остаётся только Волга».
+        </p>
+        <p class="philosophy-text">
+          В&nbsp;получасе от&nbsp;Самары нет шумных банкетных залов и&nbsp;суеты: только 13&nbsp;отдельных коттеджей среди сосен, тёплый свет, камин, настольные игры и&nbsp;неспешные вечера с&nbsp;близкими.
+        </p>
+
+        <div class="philosophy-pillars">
+          <div>
+            <strong>30&nbsp;минут</strong>
+            <span>от&nbsp;Самары</span>
+          </div>
+          <div>
+            <strong>1-я линия</strong>
+            <span>выход к&nbsp;Волге</span>
+          </div>
+          <div>
+            <strong>13&nbsp;домов</strong>
+            <span>камерный лес</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ОТЗЫВЫ С ЯНДЕКС КАРТ -->
+  <section class="section section--sand" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Мнения гостей</span>
+          <h2 class="section-title">Отзывы на&nbsp;Яндекс&nbsp;Картах</h2>
+        </div>
+        <a href={`https://yandex.ru/maps/org/briz/${settings.yandex_org_id}/reviews/`} target="_blank" rel="noopener" class="btn btn--outline btn--sm">
+          Открыть карточку на&nbsp;Яндексе ↗
+        </a>
+      </div>
+
+      <div class="yandex-reviews-layout">
+        <div class="yandex-score-card">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom:14px;">Рейтинг 5,0 · Яндекс&nbsp;Карты</span>
+            <div class="yandex-score-top">
+              <div class="yandex-score-num">5,0</div>
+              <div>
+                <div class="yandex-stars" aria-label="Рейтинг 5 из 5">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div class="yandex-score-caption">Проверенные оценки гостей базы</div>
+              </div>
+            </div>
+
+            <ul class="review-highlights">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Идеальная чистота, тёплые полы и&nbsp;продуманная кухня в&nbsp;каждом доме</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Горячий сибирский чан на&nbsp;дровах и&nbsp;тихая ухоженная территория у&nbsp;Волги</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Всего 30&nbsp;минут от&nbsp;Самары по&nbsp;асфальту до&nbsp;ворот базы</span>
+              </li>
+            </ul>
+
+            <span class="yandex-award">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Награда Яндекса «Хорошее место»</span>
+            </span>
+          </div>
+
+          <div>
+            <a href={`https://yandex.ru/maps/org/briz/${settings.yandex_org_id}/reviews/`} target="_blank" rel="noopener" class="btn btn--primary" style="width:100%;">Все отзывы на&nbsp;Яндекс&nbsp;Картах ↗</a>
+          </div>
+        </div>
+
+        <div class="yandex-live-slot" id="yandexReviewsSlot">
+          <div class="yandex-fallback-card">
+            <p>Живая лента отзывов подгружается с&nbsp;Яндекс&nbsp;Карт…</p>
+            <a href={`https://yandex.ru/maps/org/briz/${settings.yandex_org_id}/reviews/`} target="_blank" rel="noopener" class="btn btn--outline btn--sm">Открыть отзывы на&nbsp;Яндекс&nbsp;Картах ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ЧАСТЫЕ ВОПРОСЫ ГОСТЕЙ (FAQ) -->
+  <FaqBlock items={faq} />
+
+  <!-- 11. КОНТАКТЫ И КАРТА ПРОЕЗДА -->
+  <section class="section section--sand" id="contacts">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Контакты и&nbsp;маршрут</span>
+          <h2 class="section-title">Как нас найти</h2>
+        </div>
+      </div>
+
+      <div class="contacts-split">
+        <div class="contacts-panel">
+          <div>
+            <span class="contacts-panel__eyebrow">Связь с&nbsp;базой отдыха «Бриз»</span>
+            <a href={`tel:${settings.phone_raw}`} class="contacts-panel__phone">{settings.phone}</a>
+            <a href={`mailto:${settings.email}`} class="contacts-panel__email">{settings.email}</a>
+          </div>
+
+          <div class="contacts-panel__meta">
+            <div>
+              <strong>Адрес</strong>
+              {settings.address} (~30&nbsp;мин от&nbsp;Самары)
+            </div>
+            <div>
+              <strong>Режим работы</strong>
+              Администрация: {settings.work_hours} · Заезд {settings.checkin_time}, выезд {settings.checkout_time}
+            </div>
+            <div>
+              <strong>Координаты для&nbsp;навигатора</strong>
+              <button type="button" class="copy-coords-btn" id="copyCoordsBtn" data-coords={`${settings.geo_lat}, ${settings.geo_lng}`}>{settings.geo_lat}, {settings.geo_lng} · скопировать</button> · круглогодичный асфальтовый подъезд до&nbsp;ворот КПП
+            </div>
+          </div>
+
+          <div class="contacts-panel__actions">
+            <a href={settings.vk_url} target="_blank" rel="noopener" class="circle-social-btn" aria-label="ВКонтакте">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+            </a>
+            <a href={settings.telegram_url} target="_blank" rel="noopener" class="circle-social-btn" aria-label="Telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5L2 12.5l7 2.5L19 7l-7 10 5 3.5L21 5z"/></svg>
+            </a>
+            <a href={`https://yandex.ru/maps/org/briz/${settings.yandex_org_id}/`} target="_blank" rel="noopener" class="btn btn--ghost-light btn--sm">
+              Построить маршрут ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="contacts-map">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?lang=ru_RU&scroll=false&source=constructor-api&um=constructor:3cad548a2a7f3e4b8db018edd3466b98a7a3ca09ea1d0a29dd3833ef556d3029"
+            title="Карта проезда на базу отдыха Бриз"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="booking-dock-spacer" id="bookingDockSpacer" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <a href="#mobile-booking" class="mobile-jump-btn" id="mobileJumpBooking">
+    <span>Выбрать даты</span>
+    <span aria-hidden="true">↑</span>
+  </a>
+</BaseLayout>

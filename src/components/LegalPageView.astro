@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "./InnerPageHero.astro";
+import type { LegalDoc, SiteSettings } from "../data/fallback";
+import { buildBreadcrumbSchema } from "../lib/seo";
+
+export interface Props {
+  doc: LegalDoc;
+  settings: SiteSettings;
+}
+
+const { doc, settings } = Astro.props;
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: doc.h1, url: `/${doc.slug}` }
+];
+---
+
+<BaseLayout
+  title={doc.title}
+  description={doc.description}
+  canonicalPath={`/${doc.slug}`}
+  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs)]}
+>
+  <InnerPageHero
+    title={doc.h1}
+    subtitle={`Редакция от ${doc.updated_at} · ${settings.legal_entity}`}
+    imageSrc="/assets/images/philosophy-volga-wide.jpg"
+    imageAlt={doc.h1}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="page-section page-section--sand">
+    <div class="container">
+      <article class="legal-article">
+        {doc.sections.map((section) => (
+          <>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((p) => <p>{p}</p>)}
+          </>
+        ))}
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "../components/InnerPageHero.astro";
+import BookingStrip from "../components/BookingStrip.astro";
+import { getServices, getSiteSettings } from "../lib/directus";
+import { buildBreadcrumbSchema } from "../lib/seo";
+
+const [settings, services] = await Promise.all([getSiteSettings(), getServices()]);
+
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: "Услуги и прокат", url: "/services" }
+];
+---
+
+<BaseLayout
+  title="Услуги и сезонный прокат — База отдыха «Бриз» на Волге"
+  description="Русская баня, сибирский чан, купель, прокат лыж, тюбингов, SUP-бордов, каяков и велосипедов, мангальные зоны на базе отдыха «Бриз» под Самарой."
+  canonicalPath="/services"
+  ogImage="/assets/images/winter-active.jpg"
+  activeNav="services"
+  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs)]}
+>
+  <InnerPageHero
+    title="Услуги и&nbsp;сезонный прокат"
+    subtitle="Активный и&nbsp;спокойный отдых круглый год: от&nbsp;бани и&nbsp;лыжни зимой до&nbsp;SUP-бордов на&nbsp;Волге летом"
+    imageSrc="/assets/images/winter-active.jpg"
+    imageAlt="Услуги и прокат на базе отдыха Бриз"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="inner-booking-wrap">
+    <div class="container">
+      <BookingStrip buttonLabel="Проверить свободные дома" />
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Досуг и&nbsp;сервис</span>
+          <h2 class="section-title">Услуги и&nbsp;прокат</h2>
+        </div>
+        <div class="filter-tabs" data-filter-group=".js-service-item">
+          <button type="button" class="filter-tab is-active" data-filter="all">Все услуги</button>
+          <button type="button" class="filter-tab" data-filter="spa">Баня и&nbsp;SPA</button>
+          <button type="button" class="filter-tab" data-filter="winter">Зима</button>
+          <button type="button" class="filter-tab" data-filter="summer">Лето</button>
+        </div>
+      </div>
+
+      <div class="services-list">
+        {services.map((service) => (
+          <article class="service-row js-service-item" data-category={service.category}>
+            <div class="service-row__thumb">
+              <img src={service.image} alt={service.alt} loading="lazy" />
+            </div>
+            <div class="service-row__body">
+              <h3 class="service-row__title">{service.title}</h3>
+              <p class="service-row__desc">{service.description}</p>
+              <div class="service-row__bottom">
+                <span class="service-row__price">{service.price_label}</span>
+                <a href={`tel:${settings.phone_raw}`} class="btn btn--outline btn--sm">Уточнить</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

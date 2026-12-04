@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "../components/InnerPageHero.astro";
+import { getSiteSettings } from "../lib/directus";
+import { buildBreadcrumbSchema, buildResortSchema } from "../lib/seo";
+
+const settings = await getSiteSettings();
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: "Контакты и проезд", url: "/contacts" }
+];
+---
+
+<BaseLayout
+  title="Контакты и схема проезда — База отдыха «Бриз» (Курумоч, Самара)"
+  description="Адрес, координаты 53.4718, 50.0384, схема проезда от Самары и аэропорта Курумоч, телефон +7 (937) 201-44-44, почта info@briz.club и реквизиты ООО «Лагуна»."
+  canonicalPath="/contacts"
+  ogImage="/assets/images/philosophy-volga-wide.jpg"
+  activeNav="contacts"
+  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs), buildResortSchema(settings)]}
+>
+  <InnerPageHero
+    title="Контакты и&nbsp;как добраться"
+    subtitle="30&nbsp;минут от&nbsp;Самары по&nbsp;ровной асфальтовой дороге · с.п.&nbsp;Курумоч, 1-я&nbsp;линия Волги"
+    imageSrc="/assets/images/philosophy-volga-wide.jpg"
+    imageAlt="Берег Волги рядом с базой отдыха Бриз"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="contacts-split">
+        <div class="contacts-panel">
+          <div>
+            <span class="contacts-panel__eyebrow">Связь с&nbsp;базой отдыха «Бриз»</span>
+            <a href={`tel:${settings.phone_raw}`} class="contacts-panel__phone">{settings.phone}</a>
+            <a href={`mailto:${settings.email}`} class="contacts-panel__email">{settings.email}</a>
+          </div>
+
+          <div class="contacts-panel__meta">
+            <div>
+              <strong>Адрес</strong>
+              {settings.address} (~30&nbsp;мин от&nbsp;Самары)
+            </div>
+            <div>
+              <strong>Режим работы</strong>
+              Администрация: {settings.work_hours} · Заезд {settings.checkin_time}, выезд {settings.checkout_time}
+            </div>
+            <div>
+              <strong>Координаты для&nbsp;навигатора</strong>
+              <button type="button" class="copy-coords-btn" id="copyCoordsBtn" data-coords={`${settings.geo_lat}, ${settings.geo_lng}`}>{settings.geo_lat}, {settings.geo_lng} · скопировать</button> · круглогодичный асфальтовый подъезд до&nbsp;ворот КПП
+            </div>
+            <div>
+              <strong>Реквизиты</strong>
+              {settings.legal_entity}, ИНН&nbsp;{settings.legal_inn}, ОГРН&nbsp;{settings.legal_ogrn}, {settings.legal_address}
+            </div>
+          </div>
+
+          <div class="contacts-panel__actions">
+            <a href={settings.vk_url} target="_blank" rel="noopener" class="circle-social-btn" aria-label="ВКонтакте">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+            </a>
+            <a href={settings.telegram_url} target="_blank" rel="noopener" class="circle-social-btn" aria-label="Telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5L2 12.5l7 2.5L19 7l-7 10 5 3.5L21 5z"/></svg>
+            </a>
+            <a href={`https://yandex.ru/maps/org/briz/${settings.yandex_org_id}/`} target="_blank" rel="noopener" class="btn btn--ghost-light btn--sm">
+              Построить маршрут ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="contacts-map">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?lang=ru_RU&scroll=false&source=constructor-api&um=constructor:3cad548a2a7f3e4b8db018edd3466b98a7a3ca09ea1d0a29dd3833ef556d3029"
+            title="Карта проезда на базу отдыха Бриз"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

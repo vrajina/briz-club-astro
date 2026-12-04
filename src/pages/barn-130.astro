@@ -1,0 +1,15 @@
+---
+import HousePageView from "../components/HousePageView.astro";
+import { getFaq, getHouses, getSiteSettings } from "../lib/directus";
+
+const [settings, houses, faq] = await Promise.all([
+  getSiteSettings(),
+  getHouses(),
+  getFaq("/")
+]);
+
+const house = houses.find((h) => h.slug === "barn-130") || houses[1];
+const otherHouse = houses.find((h) => h.slug === "barn-70");
+---
+
+<HousePageView house={house} otherHouse={otherHouse} settings={settings} faq={faq} />
