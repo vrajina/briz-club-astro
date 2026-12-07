@@ -27,7 +27,7 @@ const schemas = [
   activeNav="new-year"
   schemas={schemas}
 >
-  <!-- Эталонный шаблон внутренней шапки (референс Forsthofgut): 40-50% экрана, видео ny-hero.mp4, эмблема с волной и крышами по центру, заголовок + крошки внизу поверх градиента -->
+  <!-- Эталонный шаблон внутренней шапки: фоновое видео на всю высоту блока, плашка бронирования поверх видео -->
   <InnerPageHero
     title="Новый год 2027 и&nbsp;январские каникулы"
     subtitle="Камерная зимняя сказка в&nbsp;30&nbsp;минутах от&nbsp;Самары&nbsp;— без&nbsp;шумных банкетов, среди заснеженных сосен на&nbsp;берегу Волги"
@@ -37,21 +37,16 @@ const schemas = [
     badge="🎄 31 декабря — 8 января"
     variant="ny"
     breadcrumbs={breadcrumbs}
-  />
+  >
+    <BookingStrip
+      defaultArrival="2026-12-31"
+      defaultDeparture="2027-01-03"
+      buttonLabel="Проверить даты НГ"
+    />
+  </InnerPageHero>
 
-  <!-- Плашка быстрого перехода к проверке свободных домов на новогодние даты -->
-  <section class="inner-booking-wrap">
-    <div class="container">
-      <BookingStrip
-        defaultArrival="2026-12-31"
-        defaultDeparture="2027-01-03"
-        buttonLabel="Проверить даты НГ"
-      />
-    </div>
-  </section>
-
-  <!-- ПРОГРАММА ПРАЗДНИЧНЫХ ДНЕЙ (1-в-1 с new-year.html) -->
-  <section class="section" id="program">
+  <!-- ПРОГРАММА ПРАЗДНИЧНЫХ ДНЕЙ -->
+  <section class="section ny-program-section" id="program">
     <div class="container">
       <div class="section-head">
         <div>
@@ -91,8 +86,8 @@ const schemas = [
     </div>
   </section>
 
-  <!-- ВАРИАНТЫ РАЗМЕЩЕНИЯ НА НГ (1-в-1 с new-year.html) -->
-  <section class="section section--sand" id="packages">
+  <!-- ВАРИАНТЫ РАЗМЕЩЕНИЯ НА НГ (винно-бордовая + золотая гамма с деликатным новогодним паттерном) -->
+  <section class="section ny-packages-section" id="packages">
     <div class="container">
       <div class="section-head">
         <div>

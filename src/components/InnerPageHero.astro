@@ -22,9 +22,10 @@ const {
   variant = "default",
   breadcrumbs
 } = Astro.props;
+const hasSlot = Astro.slots.has("default");
 ---
 
-<section class={`inner-hero${variant === "ny" ? " inner-hero--ny" : ""}`}>
+<section class={`inner-hero${variant === "ny" ? " inner-hero--ny" : ""}${hasSlot ? " inner-hero--with-slot" : ""}`}>
   <div class="inner-hero__bg">
     <img
       src={imageSrc}
@@ -84,6 +85,12 @@ const {
           })}
         </ol>
       </nav>
+
+      {hasSlot && (
+        <div class="inner-hero__slot">
+          <slot />
+        </div>
+      )}
     </div>
   </div>
 </section>
