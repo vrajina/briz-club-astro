@@ -5,7 +5,7 @@ import type { LegalDoc, SiteSettings } from "../data/fallback";
 import { buildBreadcrumbSchema } from "../lib/seo";
 
 export interface Props {
-  doc: LegalDoc;
+  doc: LegalDoc & { content_html?: string };
   settings: SiteSettings;
 }
 
@@ -33,12 +33,16 @@ const breadcrumbs = [
   <section class="page-section page-section--sand">
     <div class="container">
       <article class="legal-article">
-        {doc.sections.map((section) => (
-          <>
-            <h2>{section.heading}</h2>
-            {section.paragraphs.map((p) => <p>{p}</p>)}
-          </>
-        ))}
+        {doc.content_html ? (
+          <Fragment set:html={doc.content_html} />
+        ) : (
+          doc.sections.map((section) => (
+            <>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((p) => <p>{p}</p>)}
+            </>
+          ))
+        )}
       </article>
     </div>
   </section>
