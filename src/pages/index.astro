@@ -358,16 +358,24 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
 
     <div class="territory-fullbleed">
       <div class="territory-canvas" id="territoryCanvas">
-        <img src="/assets/images/territory-map.jpg" alt="Иллюстрированная карта территории базы отдыха Бриз на берегу Волги" loading="lazy" />
-        <button type="button" class="map-pin" data-pin="1" style="left:55%;top:15%;">1</button>
-        <button type="button" class="map-pin is-active" data-pin="2" style="left:58%;top:43%;">2</button>
-        <button type="button" class="map-pin" data-pin="3" style="left:31%;top:28%;">3</button>
-        <button type="button" class="map-pin" data-pin="4" style="left:17%;top:38%;">4</button>
-        <button type="button" class="map-pin" data-pin="5" style="left:24%;top:45%;">5</button>
-        <button type="button" class="map-pin" data-pin="6" style="left:67%;top:67%;">6</button>
-        <button type="button" class="map-pin" data-pin="7" style="left:10%;top:71%;">7</button>
-        <button type="button" class="map-pin" data-pin="8" style="left:81%;top:83%;">8</button>
-        <button type="button" class="map-pin" data-pin="9" style="left:43%;top:11%;">9</button>
+        <img src="/assets/images/territory-map.jpg?v=2" alt="Иллюстрированная карта территории базы отдыха Бриз на берегу Волги" loading="lazy" />
+        <button type="button" class="map-pin" data-pin="1" style="left:27.6%;top:7.5%;" title="Въездная группа «Бриз»" aria-label="1 — Въездная группа «Бриз»">1</button>
+        <button type="button" class="map-pin" data-pin="2" style="left:23.2%;top:15.2%;" title="Парковка" aria-label="2 — Парковка">2</button>
+        <button type="button" class="map-pin" data-pin="3" style="left:32.4%;top:19.8%;" title="Ресепшн и кафе" aria-label="3 — Ресепшн и кафе">3</button>
+        <button type="button" class="map-pin" data-pin="4" style="left:48.0%;top:32.0%;" title="Малые барнхаусы 70 м² (8 домов)" aria-label="4 — Малые барнхаусы 70 м²">4</button>
+        <button type="button" class="map-pin is-active" data-pin="5" style="left:79.8%;top:70.5%;" title="Большие барнхаусы 130 м² (5 домов)" aria-label="5 — Большие барнхаусы 130 м²">5</button>
+        <button type="button" class="map-pin" data-pin="6" style="left:47.2%;top:51.2%;" title="Баня и сибирский чан" aria-label="6 — Баня и сибирский чан">6</button>
+        <button type="button" class="map-pin" data-pin="7" style="left:47.4%;top:58.6%;" title="Спуск к реке и пирс" aria-label="7 — Спуск к реке и пирс">7</button>
+        <button type="button" class="map-pin" data-pin="8" style="left:28.4%;top:24.8%;" title="Детская площадка" aria-label="8 — Детская площадка">8</button>
+        <button type="button" class="map-pin" data-pin="9" style="left:33.4%;top:30.2%;" title="Летний бассейн" aria-label="9 — Летний бассейн">9</button>
+        <button type="button" class="map-pin" data-pin="10" style="left:21.8%;top:26.8%;" title="Переход к озеру и прогулочной зоне" aria-label="10 — Переход к озеру и прогулочной зоне">10</button>
+        <button type="button" class="map-pin" data-pin="11" style="left:14.0%;top:22.8%;" title="Подвесной мостик у озера" aria-label="11 — Подвесной мостик у озера">11</button>
+        <button type="button" class="map-pin" data-pin="12" style="left:9.8%;top:13.8%;" title="Природное озеро" aria-label="12 — Природное озеро">12</button>
+        <button type="button" class="map-pin" data-pin="13" style="left:5.8%;top:21.6%;" title="Шатёр «Звезда»" aria-label="13 — Шатёр «Звезда»">13</button>
+        <button type="button" class="map-pin" data-pin="14" style="left:9.9%;top:39.2%;" title="Костровая зона" aria-label="14 — Костровая зона">14</button>
+        <button type="button" class="map-pin" data-pin="15" style="left:25.4%;top:58.0%;" title="Каток / волейбольная площадка" aria-label="15 — Каток / волейбольная площадка">15</button>
+        <button type="button" class="map-pin" data-pin="16" style="left:11.5%;top:69.5%;" title="Прогулочные тропы и лес" aria-label="16 — Прогулочные тропы и лес">16</button>
+        <button type="button" class="map-pin" data-pin="17" style="left:82.4%;top:92.8%;" title="Причал для лодок и катеров" aria-label="17 — Причал для лодок и катеров">17</button>
       </div>
 
       <aside class="territory-floating-card" id="territoryPanel" aria-label="Легенда карты территории">
@@ -377,22 +385,30 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
         </div>
 
         <div class="territory-detail" id="territoryDetail">
-          <span class="territory-detail__badge" id="territoryDetailBadge">Объект №&nbsp;2</span>
+          <span class="territory-detail__badge" id="territoryDetailBadge">Объект №&nbsp;5</span>
           <h3 class="territory-detail__title" id="territoryDetailTitle">Коттеджи «Барн-хаус», 130</h3>
-          <p class="territory-detail__desc" id="territoryDetailDesc">Пять двухэтажных домов (130&nbsp;м², 6+2&nbsp;места) с&nbsp;дровяным камином, 3&nbsp;спальнями, 2&nbsp;санузлами и&nbsp;мангальной зоной.</p>
+          <p class="territory-detail__desc" id="territoryDetailDesc">Пять двухэтажных домов (130&nbsp;м², 6+2&nbsp;места) с&nbsp;дровяным камином, 3&nbsp;спальнями, 2&nbsp;санузлами, перголой и&nbsp;мангальной зоной.</p>
           <a href="/barn-130" class="btn btn--primary btn--sm" id="territoryDetailBtn">Перейти к&nbsp;Барн&nbsp;130</a>
         </div>
 
         <ul class="territory-legend" id="territoryLegend">
-          <li><button type="button" data-pin="1"><span class="territory-legend__num">1</span><span>Въезд и&nbsp;парковка</span></button></li>
-          <li><button type="button" class="is-active" data-pin="2"><span class="territory-legend__num">2</span><span>Барн&nbsp;130 (5&nbsp;домов)</span></button></li>
-          <li><button type="button" data-pin="3"><span class="territory-legend__num">3</span><span>Барн&nbsp;70 (8&nbsp;домов)</span></button></li>
-          <li><button type="button" data-pin="4"><span class="territory-legend__num">4</span><span>Русская баня</span></button></li>
-          <li><button type="button" data-pin="5"><span class="territory-legend__num">5</span><span>Банный чан</span></button></li>
-          <li><button type="button" data-pin="6"><span class="territory-legend__num">6</span><span>Набережная Волги</span></button></li>
-          <li><button type="button" data-pin="7"><span class="territory-legend__num">7</span><span>Пирс и&nbsp;старт SUP</span></button></li>
-          <li><button type="button" data-pin="8"><span class="territory-legend__num">8</span><span>Причал для&nbsp;катеров</span></button></li>
-          <li><button type="button" data-pin="9"><span class="territory-legend__num">9</span><span>Лес и&nbsp;лыжня</span></button></li>
+          <li><button type="button" data-pin="1"><span class="territory-legend__num">1</span><span>Въездная группа «Бриз»</span></button></li>
+          <li><button type="button" data-pin="2"><span class="territory-legend__num">2</span><span>Парковка</span></button></li>
+          <li><button type="button" data-pin="3"><span class="territory-legend__num">3</span><span>Ресепшн и&nbsp;кафе</span></button></li>
+          <li><button type="button" data-pin="4"><span class="territory-legend__num">4</span><span>Малые барнхаусы 70&nbsp;м² (8&nbsp;домов)</span></button></li>
+          <li><button type="button" class="is-active" data-pin="5"><span class="territory-legend__num">5</span><span>Большие барнхаусы 130&nbsp;м² (5&nbsp;домов)</span></button></li>
+          <li><button type="button" data-pin="6"><span class="territory-legend__num">6</span><span>Баня и&nbsp;сибирский чан</span></button></li>
+          <li><button type="button" data-pin="7"><span class="territory-legend__num">7</span><span>Спуск к&nbsp;реке и&nbsp;пирс</span></button></li>
+          <li><button type="button" data-pin="8"><span class="territory-legend__num">8</span><span>Детская площадка</span></button></li>
+          <li><button type="button" data-pin="9"><span class="territory-legend__num">9</span><span>Летний бассейн</span></button></li>
+          <li><button type="button" data-pin="10"><span class="territory-legend__num">10</span><span>Переход к&nbsp;озеру и&nbsp;парку</span></button></li>
+          <li><button type="button" data-pin="11"><span class="territory-legend__num">11</span><span>Подвесной мостик у&nbsp;озера</span></button></li>
+          <li><button type="button" data-pin="12"><span class="territory-legend__num">12</span><span>Природное озеро</span></button></li>
+          <li><button type="button" data-pin="13"><span class="territory-legend__num">13</span><span>Шатёр «Звезда»</span></button></li>
+          <li><button type="button" data-pin="14"><span class="territory-legend__num">14</span><span>Костровая зона</span></button></li>
+          <li><button type="button" data-pin="15"><span class="territory-legend__num">15</span><span>Каток / волейбольная площадка</span></button></li>
+          <li><button type="button" data-pin="16"><span class="territory-legend__num">16</span><span>Прогулочные тропы и&nbsp;лес</span></button></li>
+          <li><button type="button" data-pin="17"><span class="territory-legend__num">17</span><span>Причал для&nbsp;лодок и&nbsp;катеров</span></button></li>
         </ul>
       </aside>
     </div>

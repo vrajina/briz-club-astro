@@ -1561,14 +1561,15 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 .map-pin {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: var(--radius-pill);
   border: 2px solid #ffffff;
   background: var(--brand-green);
   color: #ffffff;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1588,21 +1589,21 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 
 .territory-floating-card {
   position: absolute;
-  top: 24px;
-  right: max(24px, calc((100vw - var(--container-max)) / 2 + 32px));
-  width: 356px;
-  max-height: calc(100% - 48px);
+  top: 20px;
+  right: max(20px, calc((100vw - var(--container-max)) / 2 + 24px));
+  width: 344px;
+  max-height: min(62%, 510px);
   z-index: 8;
-  background: rgba(255, 255, 255, 0.98);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
-  padding: 18px;
+  padding: 16px;
   box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .territory-panel__head {
@@ -1671,8 +1672,10 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3px;
+  gap: 2px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 87, 64, 0.28) transparent;
   padding-right: 4px;
 }
 
@@ -1684,13 +1687,13 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 9px;
+  gap: 8px;
+  padding: 5px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
   text-align: left;
-  font-size: 0.84375rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--text-main);
   cursor: pointer;

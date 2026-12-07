@@ -7,66 +7,122 @@
   var TERRITORY_OBJECTS = {
     "1": {
       badge: "Объект №\u00A01",
-      title: "Въезд, КПП и\u00A0парковка",
-      desc: "Круглогодичный асфальтовый подъезд до\u00A0ворот базы, охраняемая бесплатная парковка для\u00A0гостей.",
+      title: "Въездная группа «Бриз»",
+      desc: "Главные ворота базы с\u00A0круглогодичным асфальтовым подъездом от\u00A0Самары (около 30\u00A0минут в\u00A0пути).",
       ctaText: "Как добраться",
       ctaHref: "/contacts"
     },
     "2": {
       badge: "Объект №\u00A02",
-      title: "Коттеджи «Барн-хаус», 130",
-      desc: "Пять двухэтажных домов (130\u00A0м², 6+2\u00A0места) с\u00A0дровяным камином, 3\u00A0спальнями, 2\u00A0санузлами и\u00A0мангальной зоной.",
-      ctaText: "Перейти к\u00A0Барн\u00A0130",
-      ctaHref: "/barn-130"
+      title: "Парковка для\u00A0гостей",
+      desc: "Бесплатная охраняемая парковка сразу за\u00A0воротами 1-й\u00A0очереди и\u00A0отдельная парковка у\u00A0больших барнхаусов.",
+      ctaText: "Схема проезда",
+      ctaHref: "/contacts"
     },
     "3": {
       badge: "Объект №\u00A03",
-      title: "Коттеджи «Барн-Хаус», 70",
-      desc: "Восемь тёплых барнхаусов (70\u00A0м², 4+1\u00A0места) со\u00A0спальней, мансардой, панорамной гостиной и\u00A0террасой.",
-      ctaText: "Перейти к\u00A0Барн\u00A070",
-      ctaHref: "/barn-70"
+      title: "Ресепшн и\u00A0кафе",
+      desc: "Администрация базы работает ежедневно с\u00A009:00\u00A0до\u00A021:00: заселение, выдача инвентаря и\u00A0уютное кафе с\u00A0завтраками.",
+      ctaText: "Контакты базы",
+      ctaHref: "/contacts"
     },
     "4": {
       badge: "Объект №\u00A04",
-      title: "Русская баня с\u00A0панорамным окном",
-      desc: "Отдельный сруб на\u00A0берёзовых дровах, комната отдыха, дубовые и\u00A0берёзовые веники, травяной чай.",
-      ctaText: "О\u00A0бане и\u00A0чане",
-      ctaHref: "/banya-i-chan"
+      title: "Коттеджи «Барн-Хаус», 70",
+      desc: "Восемь тёплых барнхаусов (70\u00A0м², 4+1\u00A0места) в\u00A0одну линию вдоль береговой тропы с\u00A0панорамной гостиной и\u00A0террасой.",
+      ctaText: "Перейти к\u00A0Барн\u00A070",
+      ctaHref: "/barn-70"
     },
     "5": {
       badge: "Объект №\u00A05",
-      title: "Сибирский банный чан",
-      desc: "Горячее парение под\u00A0открытым небом среди сосен с\u00A0пихтовыми ветками и\u00A0цитрусами.",
-      ctaText: "Заказать чан",
-      ctaHref: "/banya-i-chan"
+      title: "Коттеджи «Барн-хаус», 130",
+      desc: "Пять двухэтажных домов (130\u00A0м², 6+2\u00A0места) с\u00A0дровяным камином, 3\u00A0спальнями, 2\u00A0санузлами, перголой и\u00A0мангальной зоной.",
+      ctaText: "Перейти к\u00A0Барн\u00A0130",
+      ctaHref: "/barn-130"
     },
     "6": {
       badge: "Объект №\u00A06",
-      title: "Набережная и\u00A0берег Волги",
-      desc: "Первая береговая линия тихой волжской протоки с\u00A0видом на\u00A0хвойный лес и\u00A0закаты.",
-      ctaText: "Смотреть фото",
-      ctaHref: "/photogallery"
+      title: "Баня и\u00A0сибирский чан",
+      desc: "Горячее парение под\u00A0открытым небом на\u00A0берегу протоки: русская баня на\u00A0дровах и\u00A0чан с\u00A0пихтой и\u00A0цитрусами.",
+      ctaText: "О\u00A0бане и\u00A0чане",
+      ctaHref: "/banya-i-chan"
     },
     "7": {
       badge: "Объект №\u00A07",
-      title: "Пирс и\u00A0старт SUP-прогулок",
-      desc: "Удобный выход на\u00A0спокойную воду для\u00A0SUP-бордов, каяков и\u00A0утренней рыбалки.",
+      title: "Спуск к\u00A0реке и\u00A0пирс",
+      desc: "Оборудованный спуск к\u00A0тихой волжской протоке и\u00A0деревянный пирс для\u00A0старта SUP-бордов и\u00A0утренней рыбалки.",
       ctaText: "Услуги и\u00A0прокат",
       ctaHref: "/services"
     },
     "8": {
       badge: "Объект №\u00A08",
-      title: "Причал для\u00A0лодок и\u00A0катеров",
-      desc: "Оборудованный подход со\u00A0стороны волжской протоки для\u00A0водных прогулок.",
-      ctaText: "Контакты базы",
-      ctaHref: "/contacts"
+      title: "Детская площадка",
+      desc: "Игровые зоны для\u00A0детей в\u00A0обеих очередях базы — рядом с\u00A0ресепшном и\u00A0на\u00A0территории больших барнхаусов.",
+      ctaText: "Смотреть фото",
+      ctaHref: "/photogallery"
     },
     "9": {
       badge: "Объект №\u00A09",
-      title: "Сосновый лес и\u00A0лыжня",
-      desc: "Прогулочные лесные тропы и\u00A0зимняя лыжня прямо от\u00A0территории базы отдыха.",
+      title: "Летний бассейн",
+      desc: "Открытый летний бассейн с\u00A0зоной отдыха и\u00A0шезлонгами на\u00A0берегу протоки.",
+      ctaText: "Услуги и\u00A0прокат",
+      ctaHref: "/services"
+    },
+    "10": {
+      badge: "Объект №\u00A010",
+      title: "Переход к\u00A0озеру и\u00A0парку",
+      desc: "Прогулочная дорожка по\u00A0плотине, соединяющая жилую территорию с\u00A0озером и\u00A0новой прогулочной зоной.",
+      ctaText: "Смотреть фото",
+      ctaHref: "/photogallery"
+    },
+    "11": {
+      badge: "Объект №\u00A011",
+      title: "Подвесной мостик у\u00A0озера",
+      desc: "Живописный деревянный подвесной мостик через залив природного озера — любимая точка для\u00A0прогулок и\u00A0фото.",
+      ctaText: "Смотреть фото",
+      ctaHref: "/photogallery"
+    },
+    "12": {
+      badge: "Объект №\u00A012",
+      title: "Природное озеро",
+      desc: "Тихое лесное озеро в\u00A0окружении сосен и\u00A0елей в\u00A0паре минут пешком от\u00A0коттеджей.",
+      ctaText: "Смотреть фото",
+      ctaHref: "/photogallery"
+    },
+    "13": {
+      badge: "Объект №\u00A013",
+      title: "Шатёр «Звезда»",
+      desc: "Светлый шатёр на\u00A0берегу озера для\u00A0камерных летних мероприятий, праздников и\u00A0ужинов на\u00A0природе.",
+      ctaText: "Услуги базы",
+      ctaHref: "/services"
+    },
+    "14": {
+      badge: "Объект №\u00A014",
+      title: "Костровая зона",
+      desc: "Оборудованный очаг со\u00A0скамейками по\u00A0кругу на\u00A0тихой поляне у\u00A0озера для\u00A0вечерних посиделок под\u00A0звёздами.",
+      ctaText: "Услуги базы",
+      ctaHref: "/services"
+    },
+    "15": {
+      badge: "Объект №\u00A015",
+      title: "Каток / волейбольная площадка",
+      desc: "Зимой — расчищенный открытый каток с\u00A0прокатом коньков, летом — площадка для\u00A0волейбола и\u00A0игр.",
       ctaText: "Зимний прокат",
       ctaHref: "/services"
+    },
+    "16": {
+      badge: "Объект №\u00A016",
+      title: "Прогулочные тропы и\u00A0лес",
+      desc: "Спокойные прогулочные маршруты по\u00A0новой территории и\u00A0хвойному лесу 81-го\u00A0квартала лесничества.",
+      ctaText: "Зимний прокат",
+      ctaHref: "/services"
+    },
+    "17": {
+      badge: "Объект №\u00A017",
+      title: "Причал для\u00A0лодок и\u00A0катеров",
+      desc: "Оборудованный водный подход и\u00A0причал со\u00A0стороны волжской протоки у\u00A02-й\u00A0очереди коттеджей.",
+      ctaText: "Контакты базы",
+      ctaHref: "/contacts"
     }
   };
 
@@ -364,11 +420,17 @@
     var panel = document.getElementById("territoryPanel");
     if (!pins.length) return;
 
-    function selectPin(id) {
+    function selectPin(id, fromMapPin) {
       var data = TERRITORY_OBJECTS[id];
       if (!data) return;
       pins.forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-pin") === id); });
-      legendBtns.forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-pin") === id); });
+      legendBtns.forEach(function (b) {
+        var active = b.getAttribute("data-pin") === id;
+        b.classList.toggle("is-active", active);
+        if (active && fromMapPin && typeof b.scrollIntoView === "function") {
+          try { b.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); } catch (e) {}
+        }
+      });
       if (badgeEl) badgeEl.textContent = data.badge;
       if (titleEl) titleEl.textContent = data.title;
       if (descEl) descEl.textContent = data.desc;
@@ -379,15 +441,15 @@
     }
 
     pins.forEach(function (p) {
-      p.addEventListener("click", function () { selectPin(p.getAttribute("data-pin")); });
+      p.addEventListener("click", function () { selectPin(p.getAttribute("data-pin"), true); });
     });
     legendBtns.forEach(function (b) {
-      b.addEventListener("click", function () { selectPin(b.getAttribute("data-pin")); });
+      b.addEventListener("click", function () { selectPin(b.getAttribute("data-pin"), false); });
     });
 
     if (toggleBtn && panel) {
       toggleBtn.addEventListener("click", function () {
-        var collapsed = panel.classList.toggle("is-collapsed");
+        var collapsed = panel.classList.toggle("is-legend-collapsed");
         toggleBtn.textContent = collapsed ? "Развернуть список" : "Свернуть список";
       });
     }
