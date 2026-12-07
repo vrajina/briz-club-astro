@@ -35,6 +35,24 @@ if (!dateParam && arrivalParam) {
 const bookonlineHotelId = process.env.PUBLIC_KONTUR_BOOKONLINE_ID || "5d5510f5-d1cc-4ac8-bb20-cb3d457d330a";
 const ymId = Number(settings.yandex_metrika_id || "93154641");
 
+function toRuDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : "";
+}
+
+let prefillCheckinRu = "";
+let prefillCheckoutRu = "";
+if (dateParam) {
+  prefillCheckinRu = toRuDate(dateParam);
+  const nightsNum = Math.max(1, parseInt(nightsParam || "2", 10) || 2);
+  const d = new Date(`${dateParam}T12:00:00`);
+  if (!Number.isNaN(d.getTime())) {
+    d.setDate(d.getDate() + nightsNum);
+    const isoOut = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    prefillCheckoutRu = toRuDate(isoOut);
+  }
+}
+
 const breadcrumbs = [
   { name: "Главная", url: "/" },
   { name: "Онлайн-бронирование", url: "/booking" }
@@ -90,7 +108,48 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <script is:inline define:vars={{ bookonlineHotelId, ymId }}>
+  <script is:inline define:vars={{ bookonlineHotelId, ymId, prefillCheckinRu, prefillCheckoutRu }}>
+    function setReactInputValue(el, val) {
+      if (!el || !val) return false;
+      var proto = Object.getPrototypeOf(el);
+      var desc = Object.getOwnPropertyDescriptor(proto, "value") || Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+      el.focus();
+      if (desc && desc.set) {
+        desc.set.call(el, val);
+      } else {
+        el.value = val;
+      }
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      el.blur();
+      return true;
+    }
+
+    function tryPrefillKonturDates() {
+      if (!prefillCheckinRu || !prefillCheckoutRu) return;
+      var root = document.getElementById("WidgetHorizontalBlockId");
+      if (!root) return;
+
+      var attempts = 0;
+      var timer = setInterval(function () {
+        attempts += 1;
+        var inputs = Array.prototype.slice.call(root.querySelectorAll("input")).filter(function (inp) {
+          var t = (inp.type || "text").toLowerCase();
+          return (t === "text" || t === "tel" || t === "search") && inp.offsetParent !== null;
+        });
+
+        if (inputs.length >= 2) {
+          clearInterval(timer);
+          setReactInputValue(inputs[0], prefillCheckinRu);
+          setTimeout(function () {
+            setReactInputValue(inputs[1], prefillCheckoutRu);
+          }, 120);
+        } else if (attempts >= 30) {
+          clearInterval(timer);
+        }
+      }, 250);
+    }
+
     (function (k, o, t, e, l) {
       l = document.createElement("script");
       l.type = "text/javascript";
@@ -120,6 +179,7 @@ const breadcrumbs = [
           },
           onInit: function () {
             if (loader) loader.style.display = "none";
+            tryPrefillKonturDates();
           },
           onBooking: function (v) {
             try {
