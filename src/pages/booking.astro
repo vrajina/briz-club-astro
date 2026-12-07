@@ -163,13 +163,13 @@ const targetHouseNeedle =
         attempts += 1;
         var trigger = Array.prototype.slice.call(calRoot.querySelectorAll("button, [role='button']")).find(function (el) {
           var txt = (el.textContent || "").trim();
-          return (/барн/i.test(txt) || /ничего не выбрано/i.test(txt)) && txt.length < 40;
+          return /барн/i.test(txt) && txt.length < 40;
         });
 
         if (trigger) {
           clearInterval(timer);
           var currentTxt = (trigger.textContent || "").trim();
-          if (/барн/i.test(currentTxt) && currentTxt.indexOf(targetHouseNeedle) !== -1) return;
+          if (currentTxt.indexOf(targetHouseNeedle) !== -1) return;
           trigger.click();
           var menuAttempts = 0;
           var menuTimer = setInterval(function () {
@@ -180,18 +180,19 @@ const targetHouseNeedle =
             var match = menuItems.find(function (el) {
               if (el === trigger || trigger.contains(el) || el.contains(trigger)) return false;
               if (el.closest("header, nav, footer, .site-header, .site-footer, .mobile-drawer, #WidgetRoomsListId, #WidgetHorizontalBlockId")) return false;
-              if (el.offsetParent === null) return false;
+              var rect = el.getBoundingClientRect();
+              if (rect.width === 0 || rect.height === 0) return false;
               var txt = (el.textContent || "").trim();
               return /барн/i.test(txt) && txt.indexOf(targetHouseNeedle) !== -1 && txt.length < 40;
             });
             if (match) {
               clearInterval(menuTimer);
               match.click();
-            } else if (menuAttempts >= 10) {
+            } else if (menuAttempts >= 12) {
               clearInterval(menuTimer);
             }
           }, 150);
-        } else if (attempts >= 35) {
+        } else if (attempts >= 40) {
           clearInterval(timer);
         }
       }, 250);
