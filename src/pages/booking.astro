@@ -65,14 +65,20 @@ const breadcrumbs = [
           </div>
         )}
 
-        <!-- Официальный модуль онлайн-бронирования -->
-        <div id="hotel-widget-container" class="kontur-widget-frame">
-          <p style="margin:0;font-size:16px;color:var(--text-muted);" id="bookingWidgetLoader">
-            Загружаем свободные даты и&nbsp;актуальные тарифы…
-          </p>
-        </div>
+        <p style="margin:0 0 18px;font-size:15px;color:var(--text-muted);" id="bookingWidgetLoader">
+          Загружаем свободные даты и&nbsp;актуальные тарифы…
+        </p>
 
-        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(56,87,64,0.14);">
+        <!-- 1. Поиск и бронирование номеров — горизонтальный блок -->
+        <div id="WidgetHorizontalBlockId" style="width:100%;margin-bottom:24px;"></div>
+
+        <!-- 2. Календарь доступности на 2 месяца -->
+        <div id="WidgetHorizontalAvailabilityCalendarId" style="width:100%;margin-bottom:28px;"></div>
+
+        <!-- 3. Список номеров и бронирование -->
+        <div id="WidgetRoomsListId" style="width:100%;min-height:240px;"></div>
+
+        <div style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(56,87,64,0.14);">
           <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.5;max-width:620px;">
             Оформляя бронирование, вы&nbsp;подтверждаете согласие с&nbsp;<a href="/offer">публичной офертой</a>, <a href="/rules">правилами проживания</a> и&nbsp;<a href="/policy">политикой обработки персональных данных</a>.
           </p>
@@ -107,6 +113,12 @@ const breadcrumbs = [
         hotelId: bookonlineHotelId,
         version: "2",
         hooks: {
+          onError: function (e) {
+            console.error("HotelWidget onError:", e);
+            if (loader) {
+              loader.textContent = "Онлайн-модуль временно недоступен — вы можете забронировать коттедж по телефону или в Telegram ниже.";
+            }
+          },
           onInit: function () {
             if (loader) loader.style.display = "none";
           },
@@ -119,11 +131,27 @@ const breadcrumbs = [
           }
         }
       });
+
       window.HotelWidget.add({
         type: "bookingForm",
         inline: true,
         appearance: {
-          container: "hotel-widget-container"
+          container: "WidgetHorizontalBlockId"
+        }
+      });
+
+      window.HotelWidget.add({
+        type: "availabilityCalendar",
+        months: 2,
+        appearance: {
+          container: "WidgetHorizontalAvailabilityCalendarId"
+        }
+      });
+
+      window.HotelWidget.add({
+        type: "roomsList",
+        appearance: {
+          container: "WidgetRoomsListId"
         }
       });
     });
