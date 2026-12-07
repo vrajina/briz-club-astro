@@ -30,7 +30,7 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD:-briz_dev_password}
       ADMIN_EMAIL: ${DIRECTUS_ADMIN_EMAIL:-info@briz.club}
       ADMIN_PASSWORD: ${DIRECTUS_ADMIN_PASSWORD:-briz_admin_change_me}
-      PUBLIC_URL: ${DIRECTUS_PUBLIC_URL:-https://briz.club/admin}
+      PUBLIC_URL: ${DIRECTUS_PUBLIC_URL:-https://briz.club}
       CORS_ENABLED: "true"
       CORS_ORIGIN: "true"
       WEBSOCKETS_ENABLED: "false"
