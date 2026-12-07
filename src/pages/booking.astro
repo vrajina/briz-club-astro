@@ -7,14 +7,31 @@ import { buildBreadcrumbSchema } from "../lib/seo";
 const [settings, houses] = await Promise.all([getSiteSettings(), getHouses()]);
 
 const url = Astro.url;
-const roomType = url.searchParams.get("room-type") || "";
-const arrival = url.searchParams.get("arrival") || url.searchParams.get("date") || "";
-const departure = url.searchParams.get("departure") || "";
-const nights = url.searchParams.get("nights") || "";
-const adults = url.searchParams.get("adults") || "2";
+const arrivalParam = url.searchParams.get("arrival") || "";
+const departureParam = url.searchParams.get("departure") || "";
+const dateParam = url.searchParams.get("date") || "";
+const nightsParam = url.searchParams.get("nights") || "";
 const paymentId = url.searchParams.get("paymentId") || "";
 
-const selectedHouse = houses.find((h) => h.kontur_room_type_id === roomType);
+// Если пришли со старыми параметрами arrival/departure — сразу перенаправляем на нативные date + nights для виджета Контура
+if (!dateParam && arrivalParam) {
+  const next = new URL(url.toString());
+  next.searchParams.set("date", arrivalParam);
+  next.searchParams.delete("arrival");
+  if (departureParam) {
+    const d1 = new Date(`${arrivalParam}T12:00:00`);
+    const d2 = new Date(`${departureParam}T12:00:00`);
+    const nights = Math.max(1, Math.round((d2.getTime() - d1.getTime()) / 86400000));
+    if (!Number.isNaN(nights)) {
+      next.searchParams.set("nights", String(nights));
+    }
+    next.searchParams.delete("departure");
+  } else if (!nightsParam) {
+    next.searchParams.set("nights", "2");
+  }
+  return Astro.redirect(`${next.pathname}?${next.searchParams.toString()}`, 302);
+}
+
 const bookonlineHotelId = process.env.PUBLIC_KONTUR_BOOKONLINE_ID || "5d5510f5-d1cc-4ac8-bb20-cb3d457d330a";
 const ymId = Number(settings.yandex_metrika_id || "93154641");
 
@@ -44,24 +61,6 @@ const breadcrumbs = [
         {paymentId && (
           <div style="margin-bottom:20px;padding:16px 20px;border-radius:10px;background:#eef5f0;border:1px solid #385740;color:#1b2c22;">
             <strong>Оплата получена</strong> (номер платежа: <code>{paymentId}</code>). Подтверждение бронирования и&nbsp;чек придут на&nbsp;указанную вами почту. При вопросах звоните администратору: <a href={`tel:${settings.phone_raw}`}>{settings.phone}</a>.
-          </div>
-        )}
-
-        {(selectedHouse || arrival || departure) && (
-          <div class="booking-params-bar">
-            {selectedHouse && (
-              <span class="booking-param-pill"><strong>Коттедж:</strong> {selectedHouse.name}</span>
-            )}
-            {arrival && (
-              <span class="booking-param-pill"><strong>Заезд:</strong> {arrival}</span>
-            )}
-            {departure && (
-              <span class="booking-param-pill"><strong>Выезд:</strong> {departure}</span>
-            )}
-            {nights && (
-              <span class="booking-param-pill"><strong>Ночей:</strong> {nights}</span>
-            )}
-            <span class="booking-param-pill"><strong>Гостей:</strong> {adults}</span>
           </div>
         )}
 

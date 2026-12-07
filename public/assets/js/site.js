@@ -150,8 +150,15 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var params = new URLSearchParams();
-        if (arrivalInput && arrivalInput.value) params.set("arrival", arrivalInput.value);
-        if (departureInput && departureInput.value) params.set("departure", departureInput.value);
+        if (arrivalInput && arrivalInput.value) {
+          params.set("date", arrivalInput.value);
+          if (departureInput && departureInput.value) {
+            var d1 = new Date(arrivalInput.value + "T12:00:00");
+            var d2 = new Date(departureInput.value + "T12:00:00");
+            var nights = Math.max(1, Math.round((d2.getTime() - d1.getTime()) / 86400000));
+            params.set("nights", String(nights));
+          }
+        }
         if (adultsSelect && adultsSelect.value) params.set("adults", adultsSelect.value);
         if (roomSelect && roomSelect.value) params.set("room-type", roomSelect.value);
 
