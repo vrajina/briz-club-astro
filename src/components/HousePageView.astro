@@ -54,9 +54,10 @@ const schemas = [
       <div class="split-2col">
         <div>
           <span class="eyebrow">{house.badge}</span>
-          <h2 class="section-title" style="margin-bottom:16px;">О коттедже</h2>
-          <p style="font-size:16px;line-height:1.68;color:var(--text-main);margin:0 0 18px;">{house.description}</p>
-          <p style="font-size:15px;line-height:1.65;color:var(--text-muted);margin:0;">{house.summary}</p>
+          <h2 class="section-title" style="margin-bottom:16px;">О&nbsp;коттедже</h2>
+          {house.description.split(/\n\n+/).map((paragraph) => (
+            <p style="font-size:16px;line-height:1.68;color:var(--text-main);margin:0 0 16px;">{paragraph}</p>
+          ))}
 
           <h3 style="margin:28px 0 10px;font-size:20px;font-weight:500;">Оснащение и&nbsp;комфорт</h3>
           <ul class="check-list">
