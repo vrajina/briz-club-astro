@@ -2,10 +2,17 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BookingStrip from "../components/BookingStrip.astro";
 import FaqBlock from "../components/FaqBlock.astro";
-import { getFaq, getSiteSettings } from "../lib/directus";
+import { getFaq, getHouses, getServices, getSiteSettings } from "../lib/directus";
 import { buildFaqSchema, buildResortSchema } from "../lib/seo";
 
-const [settings, faq] = await Promise.all([getSiteSettings(), getFaq("/")]);
+const [settings, houses, services, faq] = await Promise.all([
+  getSiteSettings(),
+  getHouses(),
+  getServices(),
+  getFaq("/")
+]);
+const barn70 = houses.find((h) => h.slug === "barn-70") || houses[0];
+const barn130 = houses.find((h) => h.slug === "barn-130") || houses[1];
 const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
 ---
 
@@ -77,12 +84,10 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
         <div class="ny-card">
           <div>
             <span class="ny-card__eyebrow">Зимние каникулы 2026/2027</span>
-            <h2 class="ny-card__title">Новый год и&nbsp;январские каникулы в&nbsp;сосновом лесу у&nbsp;Волги</h2>
-            <p class="ny-card__desc">
-              Наряженная ель у&nbsp;крыльца, тёплый дом с&nbsp;камином, сибирский чан под&nbsp;звёздами и&nbsp;тихий отдых в&nbsp;своей компании без&nbsp;шумных банкетов.
-            </p>
+            <h2 class="ny-card__title">{settings.seasonal_banner_title}</h2>
+            <p class="ny-card__desc">{settings.seasonal_banner_text}</p>
             <div class="ny-card__cta-row">
-              <a href="/new-year" class="btn btn--wood">Программа и&nbsp;размещение →</a>
+              <a href={settings.seasonal_banner_url || "/new-year"} class="btn btn--wood">Программа и&nbsp;размещение →</a>
               <a href="/booking?arrival=2026-12-31&departure=2027-01-03" class="btn btn--ghost-light">Проверить свободные даты</a>
             </div>
           </div>
@@ -157,13 +162,11 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
 
           <div class="house-card__body">
             <div class="house-card__header">
-              <h3 class="house-card__title">«Барн-Хаус», 70</h3>
-              <span class="house-card__count">до&nbsp;5&nbsp;гостей</span>
+              <h3 class="house-card__title">{barn70.name}</h3>
+              <span class="house-card__count">до&nbsp;{barn70.max_guests}&nbsp;гостей</span>
             </div>
-            <p class="house-card__meta">70&nbsp;м² (75&nbsp;м²) · 2&nbsp;спальни и&nbsp;кухня-гостиная · 8&nbsp;домов на&nbsp;базе</p>
-            <p class="house-card__summary">
-              Уютный двухэтажный барнхаус для&nbsp;семьи или&nbsp;небольшой компании: спальня на&nbsp;1&nbsp;этаже, светлая мансарда на&nbsp;2&nbsp;этаже, панорамный вид на&nbsp;реку и&nbsp;личная мангальная зона.
-            </p>
+            <p class="house-card__meta">{barn70.area_m2} · 2&nbsp;спальни и&nbsp;кухня-гостиная · {barn70.count}&nbsp;домов на&nbsp;базе</p>
+            <p class="house-card__summary">{barn70.summary}</p>
             <ul class="house-specs-inline">
               <li>Стиральная машина</li>
               <li>Кухня с&nbsp;плитой и&nbsp;СВЧ</li>
@@ -172,12 +175,12 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
 
             <div class="house-card__footer">
               <div class="house-price">
-                <strong>от&nbsp;8&nbsp;000&nbsp;₽</strong>
+                <strong>от&nbsp;{barn70.price_from.toLocaleString("ru-RU")}&nbsp;₽</strong>
                 <span>/ ночь · с&nbsp;завтраком</span>
               </div>
               <div class="house-card__btns">
-                <a href="/barn-70" class="text-link">Подробнее</a>
-                <a href="/booking?room-type=254819" class="btn btn--primary btn--sm">Выбрать даты</a>
+                <a href={`/${barn70.slug}`} class="text-link">Подробнее</a>
+                <a href={`/booking?room-type=${barn70.kontur_room_type_id}`} class="btn btn--primary btn--sm">Выбрать даты</a>
               </div>
             </div>
           </div>
@@ -212,13 +215,11 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
 
           <div class="house-card__body">
             <div class="house-card__header">
-              <h3 class="house-card__title">«Барн-хаус», 130</h3>
-              <span class="house-card__count">до&nbsp;8&nbsp;гостей</span>
+              <h3 class="house-card__title">{barn130.name}</h3>
+              <span class="house-card__count">до&nbsp;{barn130.max_guests}&nbsp;гостей</span>
             </div>
-            <p class="house-card__meta">130&nbsp;м² · 3&nbsp;спальни и&nbsp;гостиная с&nbsp;камином · 5&nbsp;домов на&nbsp;базе</p>
-            <p class="house-card__summary">
-              Просторный дом с&nbsp;двусветной гостиной, живым дровяным камином, двумя санузлами и&nbsp;тремя отдельными спальнями для&nbsp;комфортного отдыха большой компании.
-            </p>
+            <p class="house-card__meta">{barn130.area_m2} · 3&nbsp;спальни и&nbsp;гостиная с&nbsp;камином · {barn130.count}&nbsp;домов на&nbsp;базе</p>
+            <p class="house-card__summary">{barn130.summary}</p>
             <ul class="house-specs-inline">
               <li>Дровяной камин</li>
               <li>2&nbsp;санузла и&nbsp;халаты</li>
@@ -227,12 +228,12 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
 
             <div class="house-card__footer">
               <div class="house-price">
-                <strong>от&nbsp;11&nbsp;500&nbsp;₽</strong>
+                <strong>от&nbsp;{barn130.price_from.toLocaleString("ru-RU")}&nbsp;₽</strong>
                 <span>/ ночь · с&nbsp;завтраком</span>
               </div>
               <div class="house-card__btns">
-                <a href="/barn-130" class="text-link">Подробнее</a>
-                <a href="/booking?room-type=254820" class="btn btn--primary btn--sm">Выбрать даты</a>
+                <a href={`/${barn130.slug}`} class="text-link">Подробнее</a>
+                <a href={`/booking?room-type=${barn130.kontur_room_type_id}`} class="btn btn--primary btn--sm">Выбрать даты</a>
               </div>
             </div>
           </div>
@@ -404,89 +405,23 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
       </div>
 
       <div class="services-list" id="servicesList">
-        <article class="service-row" data-category="spa">
-          <div class="service-row__thumb">
-            <img src="/assets/images/banya-chan.jpg" alt="Сибирский банный чан на дровах" loading="lazy" />
-          </div>
-          <div class="service-row__body">
-            <h3 class="service-row__title">Сибирский банный чан на&nbsp;дровах</h3>
-            <p class="service-row__desc">Парение под&nbsp;открытым небом среди сосен. Подготовим воду 40&nbsp;°C, добавим пихтовые ветки и&nbsp;цитрусы.</p>
-            <div class="service-row__bottom">
-              <span class="service-row__price">5&nbsp;000&nbsp;₽ / сеанс</span>
-              <a href="/banya-i-chan" class="btn btn--outline btn--sm">Подробнее</a>
+        {services.map((service) => (
+          <article class="service-row" data-category={service.category}>
+            <div class="service-row__thumb">
+              <img src={service.image} alt={service.alt} loading="lazy" />
             </div>
-          </div>
-        </article>
-
-        <article class="service-row" data-category="spa">
-          <div class="service-row__thumb">
-            <img src="/assets/images/service-banya.jpg" alt="Интерьер русской бани на дровах с дубовыми вениками" loading="lazy" />
-          </div>
-          <div class="service-row__body">
-            <h3 class="service-row__title">Русская баня с&nbsp;панорамным окном</h3>
-            <p class="service-row__desc">Отдельный сруб на&nbsp;дровах, комната отдыха, травяной самовар, берёзовые и&nbsp;дубовые веники. От&nbsp;2&nbsp;часов.</p>
-            <div class="service-row__bottom">
-              <span class="service-row__price">от&nbsp;3&nbsp;000&nbsp;₽ / 2&nbsp;ч</span>
-              <a href="/banya-i-chan" class="btn btn--outline btn--sm">Подробнее</a>
+            <div class="service-row__body">
+              <h3 class="service-row__title">{service.title}</h3>
+              <p class="service-row__desc">{service.description}</p>
+              <div class="service-row__bottom">
+                <span class="service-row__price">{service.price_label}</span>
+                <a href={service.category === "spa" ? "/banya-i-chan" : "/services"} class="btn btn--outline btn--sm">
+                  {service.category === "spa" ? "Подробнее" : "Все услуги"}
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
-
-        <article class="service-row" data-category="spa">
-          <div class="service-row__thumb">
-            <img src="/assets/images/service-kupel.jpg" alt="Подогреваемая деревянная купель на террасе вечером" loading="lazy" />
-          </div>
-          <div class="service-row__body">
-            <h3 class="service-row__title">Подогреваемая купель у&nbsp;террасы</h3>
-            <p class="service-row__desc">Тёплая купель к&nbsp;вашему вечернему отдыху&nbsp;— идеально после прогулки по&nbsp;морозному берегу.</p>
-            <div class="service-row__bottom">
-              <span class="service-row__price">4&nbsp;500&nbsp;₽ / вечер</span>
-              <a href="/banya-i-chan" class="btn btn--outline btn--sm">Подробнее</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="service-row" data-category="winter">
-          <div class="service-row__thumb">
-            <img src="/assets/images/winter-active.jpg" alt="Стойка с беговыми лыжами и коньками в сосновом лесу" loading="lazy" />
-          </div>
-          <div class="service-row__body">
-            <h3 class="service-row__title">Прокат лыж, коньков и&nbsp;тюбингов</h3>
-            <p class="service-row__desc">Готовая лесная трасса прямо от&nbsp;территории базы, детские и&nbsp;взрослые размеры ботинок.</p>
-            <div class="service-row__bottom">
-              <span class="service-row__price">от&nbsp;350&nbsp;₽ / час</span>
-              <a href="/services" class="btn btn--outline btn--sm">Все услуги</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="service-row" data-category="winter">
-          <div class="service-row__thumb">
-            <img src="/assets/images/service-bbq.jpg" alt="Мангальная зона у перголы с углями и дровами" loading="lazy" />
-          </div>
-          <div class="service-row__body">
-            <h3 class="service-row__title">Дрова, уголь, решётки и&nbsp;розжиг</h3>
-            <p class="service-row__desc">Всё для&nbsp;ужина на&nbsp;огне у&nbsp;вашего коттеджа и&nbsp;поддержания живого огня в&nbsp;камине весь вечер.</p>
-            <div class="service-row__bottom">
-              <span class="service-row__price">от&nbsp;900&nbsp;₽ / набор</span>
-              <a href="/services" class="btn btn--outline btn--sm">Все услуги</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="service-row" data-category="summer">
-          <div class="service-row__thumb">
-            <img src="/assets/images/service-sup.jpg" alt="SUP-борды и каяк у деревянного пирса на Волге" loading="lazy" />
-          </div>
-          <div class="service-row__body">
-            <h3 class="service-row__title">SUP-борды, каяки, лодки и&nbsp;велосипеды</h3>
-            <p class="service-row__desc">Выход на&nbsp;тихую волжскую протоку с&nbsp;собственного пирса, спасжилеты и&nbsp;маршруты вдоль Жигулёвских гор.</p>
-            <div class="service-row__bottom">
-              <span class="service-row__price">от&nbsp;500&nbsp;₽ / час</span>
-              <a href="/services" class="btn btn--outline btn--sm">Все услуги</a>
-            </div>
-          </div>
-        </article>
+          </article>
+        ))}
       </div>
     </div>
   </section>

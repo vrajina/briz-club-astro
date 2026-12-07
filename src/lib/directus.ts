@@ -91,8 +91,20 @@ export async function getHouseBySlug(slug: string): Promise<HouseItem | undefine
   return houses.find((h) => h.slug === slug);
 }
 
+function resolveMediaUrl(photoId?: string | null, fallbackPath?: string | null, defaultUrl = "/assets/images/hero-winter.jpg"): string {
+  if (photoId && typeof photoId === "string" && photoId.length > 10) {
+    return `/assets/${photoId}?format=webp&quality=82&width=1400`;
+  }
+  if (fallbackPath && typeof fallbackPath === "string") {
+    return fallbackPath.startsWith("/") || fallbackPath.startsWith("http")
+      ? fallbackPath
+      : `/assets/${fallbackPath}`;
+  }
+  return defaultUrl;
+}
+
 export async function getServices(category?: ServiceItem["category"]): Promise<ServiceItem[]> {
-  const remote = await fetchDirectus<Partial<ServiceItem>[]>("/items/services?filter[is_active][_eq]=true&sort=sort");
+  const remote = await fetchDirectus<Array<Partial<ServiceItem> & { photo?: string }>>("/items/services?filter[is_active][_eq]=true&sort=sort");
   const list: ServiceItem[] =
     remote && remote.length > 0
       ? remote.map((item) => {
@@ -105,7 +117,7 @@ export async function getServices(category?: ServiceItem["category"]): Promise<S
             category_label: CATEGORY_LABELS[cat] || base?.category_label || "Услуга",
             price_label: item.price_label || base?.price_label || "",
             description: item.description || base?.description || "",
-            image: item.image || base?.image || "/assets/images/hero-winter.jpg",
+            image: resolveMediaUrl(item.photo, item.image || base?.image),
             alt: item.alt || item.title || base?.alt || ""
           };
         })
@@ -114,17 +126,14 @@ export async function getServices(category?: ServiceItem["category"]): Promise<S
 }
 
 export async function getGallery(): Promise<GalleryItem[]> {
-  const remote = await fetchDirectus<Array<{ title?: string; alt?: string; category?: string; image?: string }>>("/items/gallery?sort=sort");
+  const remote = await fetchDirectus<Array<{ title?: string; alt?: string; category?: string; photo?: string; image?: string }>>("/items/gallery?sort=sort");
   if (!remote || remote.length === 0) return FALLBACK_GALLERY;
   return remote
-    .filter((item) => item.image)
+    .filter((item) => item.photo || item.image)
     .map((item) => {
       const cat = (item.category || "territory") as GalleryItem["category"];
-      const src = item.image!.startsWith("/") || item.image!.startsWith("http")
-        ? item.image!
-        : `/assets/${item.image}`;
       return {
-        src,
+        src: resolveMediaUrl(item.photo, item.image),
         title: item.title || "",
         alt: item.alt || item.title || "База отдыха Бриз",
         category: cat,

@@ -363,10 +363,11 @@ async function main() {
   await ensureCollection(token, "services", { icon: "spa", note: "Баня, чан, прокат и услуги" }, [
     { field: "slug", type: "string", meta: { interface: "input" } },
     { field: "title", type: "string", meta: { interface: "input" } },
-    { field: "category", type: "string", meta: { interface: "input" } },
+    { field: "category", type: "string", meta: { interface: "select-dropdown", options: { choices: [{ text: "Баня и SPA", value: "spa" }, { text: "Зимний прокат", value: "winter" }, { text: "Вода и лето", value: "summer" }, { text: "Круглый год", value: "all" }] } } },
     { field: "price_label", type: "string", meta: { interface: "input" } },
     { field: "description", type: "text", meta: { interface: "input-multiline" } },
-    { field: "image", type: "string", meta: { interface: "input" } },
+    { field: "photo", type: "uuid", meta: { interface: "file-image", special: ["file"], note: "Загрузите фото с ПК (приоритетнее текстового пути ниже)" }, schema: { foreign_key_table: "directus_files", foreign_key_column: "id" } },
+    { field: "image", type: "string", meta: { interface: "input", note: "Резервный путь к статическому файлу (/assets/images/...)" } },
     { field: "sort", type: "integer", meta: { interface: "input" } },
     { field: "is_active", type: "boolean", schema: { default_value: true }, meta: { interface: "boolean" } }
   ]);
@@ -374,8 +375,9 @@ async function main() {
   await ensureCollection(token, "gallery", { icon: "photo_library", note: "Фотогалерея /photogallery" }, [
     { field: "title", type: "string", meta: { interface: "input" } },
     { field: "alt", type: "string", meta: { interface: "input" } },
-    { field: "category", type: "string", meta: { interface: "input" } },
-    { field: "image", type: "string", meta: { interface: "input" } },
+    { field: "category", type: "string", meta: { interface: "select-dropdown", options: { choices: [{ text: "Барн 70", value: "barn-70" }, { text: "Барн 130", value: "barn-130" }, { text: "Баня и чан", value: "banya" }, { text: "Территория", value: "territory" }, { text: "Зима", value: "winter" }, { text: "Лето", value: "summer" }] } } },
+    { field: "photo", type: "uuid", meta: { interface: "file-image", special: ["file"], note: "Загрузите фото с ПК (автоматически конвертируется в WebP)" }, schema: { foreign_key_table: "directus_files", foreign_key_column: "id" } },
+    { field: "image", type: "string", meta: { interface: "input", note: "Резервный путь к статическому файлу (/assets/images/...)" } },
     { field: "sort", type: "integer", meta: { interface: "input" } }
   ]);
 
