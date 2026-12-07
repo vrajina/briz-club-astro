@@ -100,8 +100,18 @@ const targetHouseNeedle =
         <!-- 1. Поиск и бронирование номеров — горизонтальный блок -->
         <div id="WidgetHorizontalBlockId" style="width:100%;margin-bottom:24px;"></div>
 
-        <!-- 2. Календарь доступности на 2 месяца -->
+        <!-- 2. Календарь доступности -->
         <div id="WidgetHorizontalAvailabilityCalendarId" style="width:100%;margin-bottom:28px;"></div>
+
+        <style is:global>
+          #WidgetHorizontalAvailabilityCalendarId,
+          #WidgetHorizontalAvailabilityCalendarId > div,
+          #WidgetHorizontalAvailabilityCalendarId > div > div {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box;
+          }
+        </style>
 
         <!-- 3. Список номеров и бронирование -->
         <div id="WidgetRoomsListId" style="width:100%;min-height:240px;"></div>
@@ -310,9 +320,10 @@ const targetHouseNeedle =
         }
       });
 
+      var calendarMonths = window.innerWidth >= 1100 ? 3 : (window.innerWidth >= 768 ? 2 : 1);
       window.HotelWidget.add({
         type: "availabilityCalendar",
-        months: 2,
+        months: calendarMonths,
         appearance: {
           container: "WidgetHorizontalAvailabilityCalendarId"
         }
