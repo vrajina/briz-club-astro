@@ -163,6 +163,36 @@ const targetHouseNeedle =
       return true;
     }
 
+    function stretchKonturCalendar() {
+      var calRoot = document.getElementById("WidgetHorizontalAvailabilityCalendarId");
+      if (!calRoot) return;
+      var attempts = 0;
+      var timer = setInterval(function () {
+        attempts += 1;
+        var rootWidth = calRoot.getBoundingClientRect().width;
+        if (rootWidth < 700) {
+          if (attempts >= 20) clearInterval(timer);
+          return;
+        }
+        var found = false;
+        var nodes = calRoot.querySelectorAll("div, section");
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var rect = el.getBoundingClientRect();
+          if (rect.width >= 650 && rect.width < rootWidth - 6) {
+            el.style.setProperty("width", "100%", "important");
+            el.style.setProperty("max-width", "100%", "important");
+            found = true;
+          }
+        }
+        if (found && attempts >= 4) {
+          clearInterval(timer);
+        } else if (attempts >= 25) {
+          clearInterval(timer);
+        }
+      }, 250);
+    }
+
     function dispatchClickSequence(el) {
       if (!el) return;
       try {
@@ -298,6 +328,7 @@ const targetHouseNeedle =
           },
           onInit: function () {
             if (loader) loader.style.display = "none";
+            stretchKonturCalendar();
             tryPrefillKonturDates(function () {
               trySelectKonturRoomCategory();
             });
