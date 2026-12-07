@@ -209,6 +209,7 @@
 
   function initHeaderAndScroll() {
     var header = document.getElementById("siteHeader");
+    var heroSection = document.getElementById("heroSection");
     var bookingBar = document.getElementById("heroBookingBar");
     var bookingSlot = document.getElementById("heroBookingSlot");
     var dockSpacer = document.getElementById("bookingDockSpacer");
@@ -219,34 +220,56 @@
       var y = window.scrollY || window.pageYOffset || 0;
       if (header) header.classList.toggle("is-scrolled", y > 60);
 
-      if (bookingBar && bookingSlot && dockSpacer && window.innerWidth >= 1024) {
-        var slotRect = bookingSlot.getBoundingClientRect();
-        var dockRect = dockSpacer.getBoundingClientRect();
-        var barH = bookingBar.offsetHeight || 86;
-
-        if (slotRect.bottom < 0) {
-          if (dockRect.top <= window.innerHeight - barH - 20) {
-            bookingBar.classList.remove("is-pinned");
-            bookingBar.classList.add("is-docked");
-          } else {
-            bookingBar.classList.remove("is-docked");
-            bookingBar.classList.add("is-pinned");
+      if (bookingBar && bookingSlot) {
+        if (window.innerWidth >= 1024) {
+          var barHeight = bookingBar.offsetHeight;
+          if (barHeight > 0) {
+            if (!bookingBar.classList.contains("is-pinned") && !bookingBar.classList.contains("is-docked")) {
+              bookingSlot.style.minHeight = barHeight + "px";
+            }
+            if (dockSpacer) {
+              dockSpacer.style.minHeight = barHeight + "px";
+            }
           }
+
+          var slotRect = bookingSlot.getBoundingClientRect();
+          var pastHeroSlot = slotRect.bottom <= window.innerHeight - 18;
+          var shouldDock = false;
+
+          if (pastHeroSlot && dockSpacer && heroSection) {
+            var dockRect = dockSpacer.getBoundingClientRect();
+            if (dockRect.bottom <= window.innerHeight - 18) {
+              shouldDock = true;
+              var heroRect = heroSection.getBoundingClientRect();
+              bookingBar.style.top = Math.round(dockRect.top - heroRect.top) + "px";
+            }
+          }
+
+          if (!shouldDock) {
+            bookingBar.style.top = "";
+          }
+
+          bookingBar.classList.toggle("is-pinned", pastHeroSlot && !shouldDock);
+          bookingBar.classList.toggle("is-docked", shouldDock);
         } else {
           bookingBar.classList.remove("is-pinned", "is-docked");
+          bookingBar.style.top = "";
+          bookingSlot.style.minHeight = "";
+          if (dockSpacer) dockSpacer.style.minHeight = "";
         }
-      } else if (bookingBar) {
-        bookingBar.classList.remove("is-pinned", "is-docked");
       }
 
       if (mobileJump && mobileBooking && window.innerWidth < 1024) {
         var mbRect = mobileBooking.getBoundingClientRect();
-        mobileJump.classList.toggle("is-visible", mbRect.bottom < -40);
+        mobileJump.classList.toggle("is-visible", mbRect.bottom < 72);
       }
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    document.querySelectorAll(".faq-item").forEach(function (faq) {
+      faq.addEventListener("toggle", onScroll);
+    });
     onScroll();
 
     var burgerBtn = document.getElementById("burgerBtn");
