@@ -112,19 +112,36 @@ const targetHouseNeedle =
   </section>
 
   <script is:inline define:vars={{ bookonlineHotelId, ymId, prefillCheckinRu, prefillCheckoutRu, targetHouseNeedle }}>
-    function setReactInputValue(el, val) {
-      if (!el || !val) return false;
-      var proto = Object.getPrototypeOf(el);
-      var desc = Object.getOwnPropertyDescriptor(proto, "value") || Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+    function fillRetailUiDate(el, ruDate) {
+      if (!el || !ruDate) return false;
       el.focus();
-      if (desc && desc.set) {
-        desc.set.call(el, val);
-      } else {
-        el.value = val;
-      }
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      el.blur();
+      try {
+        var dt = new DataTransfer();
+        dt.setData("text/plain", ruDate);
+        var pasteEvt = new ClipboardEvent("paste", {
+          bubbles: true,
+          cancelable: true,
+          clipboardData: dt
+        });
+        el.dispatchEvent(pasteEvt);
+      } catch (e) {}
+
+      // Резервный посимвольный ввод цифр DDMMYYYY, если paste не заполнил поле
+      setTimeout(function () {
+        var inner = el.querySelector('[data-tid="InputLikeText__input"]');
+        var currentText = (inner ? inner.textContent : el.textContent || "").replace(/\s+/g, "");
+        if (currentText.indexOf(ruDate.slice(0, 5)) === -1) {
+          var digits = ruDate.replace(/\D/g, "");
+          el.focus();
+          for (var i = 0; i < digits.length; i++) {
+            var ch = digits.charAt(i);
+            el.dispatchEvent(new KeyboardEvent("keydown", { key: ch, code: "Digit" + ch, bubbles: true, cancelable: true }));
+            el.dispatchEvent(new KeyboardEvent("keypress", { key: ch, code: "Digit" + ch, bubbles: true, cancelable: true }));
+            el.dispatchEvent(new KeyboardEvent("keyup", { key: ch, code: "Digit" + ch, bubbles: true, cancelable: true }));
+          }
+        }
+        el.blur();
+      }, 80);
       return true;
     }
 
@@ -138,22 +155,25 @@ const targetHouseNeedle =
         attempts += 1;
         var trigger = Array.prototype.slice.call(calRoot.querySelectorAll("button, [role='button']")).find(function (el) {
           var txt = (el.textContent || "").trim();
-          return /барн/i.test(txt) && txt.length < 40;
+          return (/барн/i.test(txt) || /ничего не выбрано/i.test(txt)) && txt.length < 40;
         });
 
         if (trigger) {
           clearInterval(timer);
-          if ((trigger.textContent || "").indexOf(targetHouseNeedle) !== -1) return;
+          var currentTxt = (trigger.textContent || "").trim();
+          if (/барн/i.test(currentTxt) && currentTxt.indexOf(targetHouseNeedle) !== -1) return;
           trigger.click();
           setTimeout(function () {
-            var options = Array.prototype.slice.call(document.querySelectorAll("[role='menuitem'], [role='option'], button, div, span"));
-            var match = options.find(function (el) {
-              if (el === trigger || trigger.contains(el)) return false;
+            var menuItems = Array.prototype.slice.call(
+              document.querySelectorAll('[data-tid="MenuItem__root"], [data-tid="Select__menu"] [role="menuitem"], [role="option"]')
+            );
+            var match = menuItems.find(function (el) {
+              if (el.closest("header, nav, footer")) return false;
               var txt = (el.textContent || "").trim();
               return /барн/i.test(txt) && txt.indexOf(targetHouseNeedle) !== -1 && txt.length < 40 && el.offsetParent !== null;
             });
             if (match) match.click();
-          }, 160);
+          }, 180);
         } else if (attempts >= 35) {
           clearInterval(timer);
         }
@@ -168,18 +188,16 @@ const targetHouseNeedle =
       var attempts = 0;
       var timer = setInterval(function () {
         attempts += 1;
-        var inputs = Array.prototype.slice.call(root.querySelectorAll("input")).filter(function (inp) {
-          var t = (inp.type || "text").toLowerCase();
-          return (t === "text" || t === "tel" || t === "search") && inp.offsetParent !== null;
-        });
+        var startEl = root.querySelector('[data-tid="DateRangePicker__start"]');
+        var endEl = root.querySelector('[data-tid="DateRangePicker__end"]');
 
-        if (inputs.length >= 2) {
+        if (startEl && endEl) {
           clearInterval(timer);
-          setReactInputValue(inputs[0], prefillCheckinRu);
+          fillRetailUiDate(startEl, prefillCheckinRu);
           setTimeout(function () {
-            setReactInputValue(inputs[1], prefillCheckoutRu);
-          }, 120);
-        } else if (attempts >= 30) {
+            fillRetailUiDate(endEl, prefillCheckoutRu);
+          }, 260);
+        } else if (attempts >= 35) {
           clearInterval(timer);
         }
       }, 250);
