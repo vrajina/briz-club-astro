@@ -206,7 +206,8 @@ const targetHouseNeedle =
               var rect = el.getBoundingClientRect();
               if (rect.width === 0 || rect.height === 0) return false;
               var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
-              return /барн/i.test(txt) && txt.indexOf(targetHouseNeedle) !== -1 && txt.length < 150;
+              var head = txt.slice(0, 40);
+              return /барн/i.test(head) && head.indexOf(targetHouseNeedle) !== -1;
             });
             if (match) {
               clearInterval(menuTimer);
