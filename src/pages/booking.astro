@@ -153,13 +153,26 @@ const targetHouseNeedle =
       return true;
     }
 
+    function dispatchClickSequence(el) {
+      if (!el) return;
+      try {
+        el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true }));
+      } catch (e) {}
+      el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+      el.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, cancelable: true }));
+      el.click();
+    }
+
     function trySelectKonturRoomCategory() {
       if (!targetHouseNeedle) return;
       var calRoot = document.getElementById("WidgetHorizontalAvailabilityCalendarId");
       if (!calRoot) return;
 
       var attempts = 0;
+      var clickRetries = 0;
+      var busy = false;
       var timer = setInterval(function () {
+        if (busy) return;
         attempts += 1;
         var trigger = Array.prototype.slice.call(calRoot.querySelectorAll("button, [role='button']")).find(function (el) {
           var txt = (el.textContent || "").trim();
@@ -167,10 +180,18 @@ const targetHouseNeedle =
         });
 
         if (trigger) {
-          clearInterval(timer);
           var currentTxt = (trigger.textContent || "").trim();
-          if (currentTxt.indexOf(targetHouseNeedle) !== -1) return;
-          trigger.click();
+          if (currentTxt.indexOf(targetHouseNeedle) !== -1) {
+            clearInterval(timer);
+            return;
+          }
+          if (clickRetries >= 3) {
+            clearInterval(timer);
+            return;
+          }
+          busy = true;
+          clickRetries += 1;
+          dispatchClickSequence(trigger);
           var menuAttempts = 0;
           var menuTimer = setInterval(function () {
             menuAttempts += 1;
@@ -187,21 +208,31 @@ const targetHouseNeedle =
             });
             if (match) {
               clearInterval(menuTimer);
-              match.click();
-            } else if (menuAttempts >= 12) {
+              dispatchClickSequence(match);
+              setTimeout(function () {
+                busy = false;
+              }, 350);
+            } else if (menuAttempts >= 10) {
               clearInterval(menuTimer);
+              busy = false;
             }
           }, 150);
         } else if (attempts >= 40) {
           clearInterval(timer);
         }
-      }, 250);
+      }, 300);
     }
 
-    function tryPrefillKonturDates() {
-      if (!prefillCheckinRu || !prefillCheckoutRu) return;
+    function tryPrefillKonturDates(onDone) {
+      if (!prefillCheckinRu || !prefillCheckoutRu) {
+        if (typeof onDone === "function") onDone();
+        return;
+      }
       var root = document.getElementById("WidgetHorizontalBlockId");
-      if (!root) return;
+      if (!root) {
+        if (typeof onDone === "function") onDone();
+        return;
+      }
 
       var attempts = 0;
       var timer = setInterval(function () {
@@ -214,9 +245,13 @@ const targetHouseNeedle =
           fillRetailUiDate(startEl, prefillCheckinRu);
           setTimeout(function () {
             fillRetailUiDate(endEl, prefillCheckoutRu);
+            setTimeout(function () {
+              if (typeof onDone === "function") onDone();
+            }, 350);
           }, 260);
         } else if (attempts >= 35) {
           clearInterval(timer);
+          if (typeof onDone === "function") onDone();
         }
       }, 250);
     }
@@ -250,8 +285,9 @@ const targetHouseNeedle =
           },
           onInit: function () {
             if (loader) loader.style.display = "none";
-            tryPrefillKonturDates();
-            trySelectKonturRoomCategory();
+            tryPrefillKonturDates(function () {
+              trySelectKonturRoomCategory();
+            });
           },
           onBooking: function (v) {
             try {
