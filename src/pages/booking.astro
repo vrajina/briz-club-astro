@@ -15,8 +15,8 @@ const adults = url.searchParams.get("adults") || "2";
 const paymentId = url.searchParams.get("paymentId") || "";
 
 const selectedHouse = houses.find((h) => h.kontur_room_type_id === roomType);
-const widgetScriptUrl = process.env.PUBLIC_KONTUR_WIDGET_SCRIPT || "";
-const konturToken = settings.kontur_widget_token || "";
+const bookonlineHotelId = process.env.PUBLIC_KONTUR_BOOKONLINE_ID || "5d5510f5-d1cc-4ac8-bb20-cb3d457d330a";
+const ymId = Number(settings.yandex_metrika_id || "93154641");
 
 const breadcrumbs = [
   { name: "Главная", url: "/" },
@@ -26,7 +26,7 @@ const breadcrumbs = [
 
 <BaseLayout
   title="Онлайн-бронирование коттеджей — База отдыха «Бриз»"
-  description="Официальный модуль онлайн-бронирования базы отдыха «Бриз» (Контур.Отель): актуальная занятость Барн-Хаус 70 и Барн-хаус 130, точные цены и мгновенное подтверждение."
+  description="Официальный модуль онлайн-бронирования базы отдыха «Бриз»: актуальная занятость Барн-Хаус 70 и Барн-хаус 130, точные цены и мгновенное подтверждение."
   canonicalPath="/booking"
   schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs)]}
 >
@@ -43,58 +43,89 @@ const breadcrumbs = [
       <div class="booking-page-card">
         {paymentId && (
           <div style="margin-bottom:20px;padding:16px 20px;border-radius:10px;background:#eef5f0;border:1px solid #385740;color:#1b2c22;">
-            <strong>Статус оплаты получен</strong> (идентификатор платежа: <code>{paymentId}</code>). Подтверждение бронирования и&nbsp;чек по&nbsp;54-ФЗ придут на&nbsp;указанную вами почту. При вопросах звоните администратору: <a href={`tel:${settings.phone_raw}`}>{settings.phone}</a>.
+            <strong>Оплата получена</strong> (номер платежа: <code>{paymentId}</code>). Подтверждение бронирования и&nbsp;чек придут на&nbsp;указанную вами почту. При вопросах звоните администратору: <a href={`tel:${settings.phone_raw}`}>{settings.phone}</a>.
           </div>
         )}
 
-        <div class="booking-params-bar">
-          {selectedHouse && (
-            <span class="booking-param-pill"><strong>Коттедж:</strong> {selectedHouse.name}</span>
-          )}
-          {arrival && (
-            <span class="booking-param-pill"><strong>Заезд:</strong> {arrival}</span>
-          )}
-          {departure && (
-            <span class="booking-param-pill"><strong>Выезд:</strong> {departure}</span>
-          )}
-          {nights && (
-            <span class="booking-param-pill"><strong>Ночей:</strong> {nights}</span>
-          )}
-          <span class="booking-param-pill"><strong>Гостей:</strong> {adults}</span>
+        {(selectedHouse || arrival || departure) && (
+          <div class="booking-params-bar">
+            {selectedHouse && (
+              <span class="booking-param-pill"><strong>Коттедж:</strong> {selectedHouse.name}</span>
+            )}
+            {arrival && (
+              <span class="booking-param-pill"><strong>Заезд:</strong> {arrival}</span>
+            )}
+            {departure && (
+              <span class="booking-param-pill"><strong>Выезд:</strong> {departure}</span>
+            )}
+            {nights && (
+              <span class="booking-param-pill"><strong>Ночей:</strong> {nights}</span>
+            )}
+            <span class="booking-param-pill"><strong>Гостей:</strong> {adults}</span>
+          </div>
+        )}
+
+        <!-- Официальный модуль онлайн-бронирования -->
+        <div id="hotel-widget-container" class="kontur-widget-frame">
+          <p style="margin:0;font-size:16px;color:var(--text-muted);" id="bookingWidgetLoader">
+            Загружаем свободные даты и&nbsp;актуальные тарифы…
+          </p>
         </div>
 
-        <!-- Контейнер для официального виджета Контур.Отеля (Frontdesk24 / Shelter Cloud) -->
-        <div
-          id="hotel-widget-container"
-          class="kontur-widget-frame"
-          data-hotel-id={settings.kontur_hotel_id}
-          data-token={konturToken}
-          data-room-type={roomType}
-          data-arrival={arrival}
-          data-departure={departure}
-          data-adults={adults}
-          data-payment-id={paymentId}
-        >
-          <p style="margin:0;font-size:18px;font-weight:500;color:var(--bg-dark);">
-            Модуль онлайн-бронирования Контур.Отель (ID&nbsp;{settings.kontur_hotel_id})
+        <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(56,87,64,0.14);">
+          <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.5;max-width:620px;">
+            Оформляя бронирование, вы&nbsp;подтверждаете согласие с&nbsp;<a href="/offer">публичной офертой</a>, <a href="/rules">правилами проживания</a> и&nbsp;<a href="/policy">политикой обработки персональных данных</a>.
           </p>
-          <p style="margin:0;max-width:620px;color:var(--text-muted);line-height:1.55;">
-            {widgetScriptUrl
-              ? "Загружаем актуальную шахматку свободных коттеджей и тарифов…"
-              : "Контейнер готов к подключению официального кода вставки виджета Контур.Отеля (задаётся через переменную окружения PUBLIC_KONTUR_WIDGET_SCRIPT или в админке Directus)."}
-          </p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
-            <a href={`tel:${settings.phone_raw}`} class="btn btn--primary">Забронировать по&nbsp;телефону {settings.phone}</a>
-            <a href={settings.telegram_url} target="_blank" rel="noopener" class="btn btn--outline">Написать в&nbsp;Telegram</a>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href={`tel:${settings.phone_raw}`} class="btn btn--outline btn--sm">{settings.phone}</a>
+            <a href={settings.telegram_url} target="_blank" rel="noopener" class="btn btn--outline btn--sm">Telegram</a>
           </div>
         </div>
-
-        <p style="margin:18px 0 0;font-size:13px;color:var(--text-muted);line-height:1.5;">
-          Оформляя бронирование, вы&nbsp;подтверждаете согласие с&nbsp;<a href="/offer">публичной офертой</a>, <a href="/rules">правилами проживания</a> и&nbsp;<a href="/policy">политикой обработки персональных данных</a>.
-        </p>
       </div>
     </div>
   </section>
 
-  {widgetScriptUrl && <script is:inline src={widgetScriptUrl} async></script>}
+  <script is:inline define:vars={{ bookonlineHotelId, ymId }}>
+    (function (k, o, t, e, l) {
+      l = document.createElement("script");
+      l.type = "text/javascript";
+      l.src = "https://bookonline24.ru/widget.js";
+      l.async = true;
+      l.onload = l.onreadystatechange = function () {
+        e = this.readyState;
+        if (!o && (!e || e === "complete")) {
+          o = 1;
+          k();
+        }
+      };
+      t = document.getElementsByTagName("script")[0];
+      t.parentNode.insertBefore(l, t);
+    })(function () {
+      if (typeof window.HotelWidget === "undefined") return;
+      var loader = document.getElementById("bookingWidgetLoader");
+      window.HotelWidget.init({
+        hotelId: bookonlineHotelId,
+        version: "2",
+        hooks: {
+          onInit: function () {
+            if (loader) loader.style.display = "none";
+          },
+          onBooking: function (v) {
+            try {
+              if (ymId && typeof window.ym === "function") {
+                window.ym(ymId, "reachGoal", "booking_success", v || {});
+              }
+            } catch (err) {}
+          }
+        }
+      });
+      window.HotelWidget.add({
+        type: "bookingForm",
+        inline: true,
+        appearance: {
+          container: "hotel-widget-container"
+        }
+      });
+    });
+  </script>
 </BaseLayout>
