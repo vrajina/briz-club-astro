@@ -159,8 +159,12 @@
             params.set("nights", String(nights));
           }
         }
+        var adultsNum = adultsSelect && adultsSelect.value ? Number(adultsSelect.value) || 2 : 2;
         if (adultsSelect && adultsSelect.value) params.set("adults", adultsSelect.value);
-        if (roomSelect && roomSelect.value) params.set("room-type", roomSelect.value);
+        var resolvedRoomType = roomSelect && roomSelect.value
+          ? roomSelect.value
+          : (adultsNum > 5 ? "254820" : "254819");
+        params.set("room-type", resolvedRoomType);
 
         reachGoal("dates_search");
         reachGoal("booking_open");

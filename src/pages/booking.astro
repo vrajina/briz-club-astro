@@ -11,6 +11,7 @@ const arrivalParam = url.searchParams.get("arrival") || "";
 const departureParam = url.searchParams.get("departure") || "";
 const dateParam = url.searchParams.get("date") || "";
 const nightsParam = url.searchParams.get("nights") || "";
+const adultsParam = url.searchParams.get("adults") || "";
 const roomTypeParam = url.searchParams.get("room-type") || "";
 const paymentId = url.searchParams.get("paymentId") || "";
 
@@ -58,8 +59,15 @@ const breadcrumbs = [
   { name: "Главная", url: "/" },
   { name: "Онлайн-бронирование", url: "/booking" }
 ];
+const adultsNum = parseInt(adultsParam || "2", 10) || 2;
 const targetHouseNeedle =
-  roomTypeParam === "254819" ? "70" : roomTypeParam === "254820" ? "130" : "";
+  roomTypeParam === "254819"
+    ? "70"
+    : roomTypeParam === "254820"
+      ? "130"
+      : adultsNum > 5
+        ? "130"
+        : "70";
 ---
 
 <BaseLayout
@@ -163,17 +171,26 @@ const targetHouseNeedle =
           var currentTxt = (trigger.textContent || "").trim();
           if (/барн/i.test(currentTxt) && currentTxt.indexOf(targetHouseNeedle) !== -1) return;
           trigger.click();
-          setTimeout(function () {
+          var menuAttempts = 0;
+          var menuTimer = setInterval(function () {
+            menuAttempts += 1;
             var menuItems = Array.prototype.slice.call(
-              document.querySelectorAll('[data-tid="MenuItem__root"], [data-tid="Select__menu"] [role="menuitem"], [role="option"]')
+              document.querySelectorAll('button, [data-tid="MenuItem__root"], [role="menuitem"], [role="option"]')
             );
             var match = menuItems.find(function (el) {
-              if (el.closest("header, nav, footer")) return false;
+              if (el === trigger || trigger.contains(el) || el.contains(trigger)) return false;
+              if (el.closest("header, nav, footer, .site-header, .site-footer, .mobile-drawer, #WidgetRoomsListId, #WidgetHorizontalBlockId")) return false;
+              if (el.offsetParent === null) return false;
               var txt = (el.textContent || "").trim();
-              return /барн/i.test(txt) && txt.indexOf(targetHouseNeedle) !== -1 && txt.length < 40 && el.offsetParent !== null;
+              return /барн/i.test(txt) && txt.indexOf(targetHouseNeedle) !== -1 && txt.length < 40;
             });
-            if (match) match.click();
-          }, 180);
+            if (match) {
+              clearInterval(menuTimer);
+              match.click();
+            } else if (menuAttempts >= 10) {
+              clearInterval(menuTimer);
+            }
+          }, 150);
         } else if (attempts >= 35) {
           clearInterval(timer);
         }
