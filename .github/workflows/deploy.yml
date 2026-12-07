@@ -20,6 +20,7 @@ jobs:
           script: |
             set -e
             export HOME=/tmp
+            git config --global --add safe.directory /home/sites/briz/data
             cd /home/sites/briz/data
             git fetch origin main
             git reset --hard origin/main
