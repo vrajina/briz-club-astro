@@ -1,6 +1,6 @@
 /**
- * Серверный клиент получения минимальных цен «от» из Контур.Отеля (Frontdesk24 / bookonline24)
- * с кэшированием на 15 минут и безопасным fallback на цены из Directus.
+ * Серверный клиент получения актуальных минимальных цен «от» из Контур.Отеля (bookonline24.ru v1 API)
+ * с кэшированием на 6 часов (автообновление 4 раза в сутки) и безопасным fallback на цены из Directus.
  */
 
 interface PriceCacheEntry {
@@ -8,8 +8,11 @@ interface PriceCacheEntry {
   prices: Record<string, number>;
 }
 
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 часов
+const DEFAULT_BOOKONLINE_HOTEL_ID = "5d5510f5-d1cc-4ac8-bb20-cb3d457d330a";
+
 let priceCache: PriceCacheEntry | null = null;
+let lastKnownGoodPrices: Record<string, number> = {};
 
 function formatDateISO(d: Date): string {
   const y = d.getFullYear();
@@ -18,97 +21,116 @@ function formatDateISO(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
-function getNextWeekdayPair(): { from: string; to: string } {
-  const now = new Date();
-  // Ищем ближайший вторник-среду (будний тариф = минимальная цена «от»)
-  const day = now.getDay();
-  const delta = ((2 - day + 7) % 7) || 7;
-  const from = new Date(now.getFullYear(), now.getMonth(), now.getDate() + delta);
-  const to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 1);
-  return { from: formatDateISO(from), to: formatDateISO(to) };
-}
-
-function extractPricesFromUnknown(payload: unknown): Record<string, number> {
-  const result: Record<string, number> = {};
-  if (!payload || typeof payload !== "object") return result;
-
-  const visit = (node: unknown) => {
-    if (!node || typeof node !== "object") return;
-    if (Array.isArray(node)) {
-      for (const item of node) visit(item);
-      return;
-    }
-    const obj = node as Record<string, unknown>;
-    const rawId = obj.roomTypeId ?? obj.roomCategoryId ?? obj.categoryId ?? obj.id;
-    const rawName = String(obj.name ?? obj.roomTypeName ?? obj.title ?? "").toLowerCase();
-    const rawPrice = Number(obj.minPrice ?? obj.price ?? obj.totalPrice ?? obj.cost ?? 0);
-
-    if (rawPrice >= 1000 && rawPrice < 500000) {
-      let mappedId = "";
-      if (String(rawId) === "254819" || String(rawId) === "51242" || rawName.includes("70")) {
-        mappedId = "254819";
-      } else if (String(rawId) === "254820" || String(rawId) === "51241" || rawName.includes("130")) {
-        mappedId = "254820";
-      }
-      if (mappedId && (!result[mappedId] || rawPrice < result[mappedId])) {
-        result[mappedId] = Math.round(rawPrice);
-      }
-    }
-
-    for (const val of Object.values(obj)) {
-      if (val && typeof val === "object") visit(val);
-    }
+function getSearchWindow(): { fromDate: string; toDate: string } {
+  const from = new Date();
+  const to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 60);
+  return {
+    fromDate: formatDateISO(from),
+    toDate: formatDateISO(to)
   };
-
-  visit(payload);
-  return result;
 }
 
-export async function getKonturMinPrices(token?: string): Promise<Record<string, number>> {
-  const effectiveToken = token || process.env.KONTUR_WIDGET_TOKEN || "";
-  if (!effectiveToken) return {};
+function mapEntityToRoomTypeId(name: string): string {
+  const lower = (name || "").toLowerCase();
+  if (lower.includes("70")) return "254819";
+  if (lower.includes("130")) return "254820";
+  return "";
+}
 
+async function fetchJsonWithTimeout<T>(url: string, init: RequestInit, timeoutMs = 4000): Promise<T | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...init, signal: controller.signal });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function getKonturMinPrices(_token?: string): Promise<Record<string, number>> {
   const now = Date.now();
   if (priceCache && priceCache.expiresAt > now) {
     return priceCache.prices;
   }
 
-  const { from, to } = getNextWeekdayPair();
+  const hotelId = process.env.PUBLIC_KONTUR_BOOKONLINE_ID || DEFAULT_BOOKONLINE_HOTEL_ID;
+  const origin = "https://briz.club";
+  const headers: Record<string, string> = {
+    Origin: origin,
+    Referer: `${origin}/`,
+    Accept: "application/json",
+    "Content-Type": "application/json"
+  };
+
   const prices: Record<string, number> = {};
 
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2500);
+    const entities = await fetchJsonWithTimeout<Array<{ id?: string; name?: string }>>(
+      `https://bookonline24.ru/widget/api/v1/daily/${hotelId}/entities`,
+      { method: "GET", headers },
+      4000
+    );
 
-    const res = await fetch("https://pms.frontdesk24.ru/api/online/getVariants", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json"
-      },
-      body: JSON.stringify({
-        token: effectiveToken,
-        language: "ru",
-        currency: "RUB",
-        dateFrom: from,
-        dateTo: to,
-        rooms: [{ adults: 2, kids: 0, kidsAges: [] }]
-      }),
-      signal: controller.signal
-    });
-    clearTimeout(timer);
+    if (Array.isArray(entities) && entities.length > 0) {
+      const { fromDate, toDate } = getSearchWindow();
 
-    if (res.ok) {
-      const json = await res.json();
-      Object.assign(prices, extractPricesFromUnknown(json));
+      await Promise.all(
+        entities.map(async (entity) => {
+          if (!entity?.id) return;
+          const mappedId = mapEntityToRoomTypeId(entity.name || "");
+          if (!mappedId) return;
+
+          const daily = await fetchJsonWithTimeout<Record<string, { price?: { roubles?: number } }>>(
+            `https://bookonline24.ru/widget/api/v1/availabilities/${hotelId}/daily`,
+            {
+              method: "POST",
+              headers,
+              body: JSON.stringify({
+                roomCategoryId: entity.id,
+                fromDate,
+                toDate,
+                adultsCount: 2,
+                children: []
+              })
+            },
+            4500
+          );
+
+          if (!daily || typeof daily !== "object") return;
+          let minPrice = Infinity;
+          for (const dayEntry of Object.values(daily)) {
+            const roubles = Number(dayEntry?.price?.roubles ?? 0);
+            if (roubles >= 1000 && roubles < minPrice) {
+              minPrice = roubles;
+            }
+          }
+          if (Number.isFinite(minPrice)) {
+            prices[mappedId] = Math.round(minPrice);
+          }
+        })
+      );
     }
   } catch {
-    // Тихий fallback на цены из Directus при таймауте/недоступности Контура
+    // Тихий fallback на последний удачный кэш или цены из Directus
   }
 
+  if (Object.keys(prices).length > 0) {
+    lastKnownGoodPrices = { ...prices };
+    priceCache = {
+      expiresAt: now + CACHE_TTL_MS,
+      prices: lastKnownGoodPrices
+    };
+    return lastKnownGoodPrices;
+  }
+
+  // Если Контур временно недоступен — повторяем через 5 минут, отдавая последний удачный кэш (если был)
   priceCache = {
-    expiresAt: now + CACHE_TTL_MS,
-    prices
+    expiresAt: now + 5 * 60 * 1000,
+    prices: lastKnownGoodPrices
   };
-  return prices;
+  return lastKnownGoodPrices;
 }
