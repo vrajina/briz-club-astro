@@ -191,7 +191,9 @@ const targetHouseNeedle =
           }
           busy = true;
           clickRetries += 1;
-          dispatchClickSequence(trigger);
+          if (trigger.getAttribute("aria-expanded") !== "true") {
+            dispatchClickSequence(trigger);
+          }
           var menuAttempts = 0;
           var menuTimer = setInterval(function () {
             menuAttempts += 1;
@@ -203,12 +205,12 @@ const targetHouseNeedle =
               if (el.closest("header, nav, footer, .site-header, .site-footer, .mobile-drawer, #WidgetRoomsListId, #WidgetHorizontalBlockId")) return false;
               var rect = el.getBoundingClientRect();
               if (rect.width === 0 || rect.height === 0) return false;
-              var txt = (el.textContent || "").trim();
-              return /барн/i.test(txt) && txt.indexOf(targetHouseNeedle) !== -1 && txt.length < 40;
+              var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+              return /барн/i.test(txt) && txt.indexOf(targetHouseNeedle) !== -1 && txt.length < 150;
             });
             if (match) {
               clearInterval(menuTimer);
-              dispatchClickSequence(match);
+              match.click();
               setTimeout(function () {
                 busy = false;
               }, 350);
