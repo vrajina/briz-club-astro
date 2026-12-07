@@ -1,3 +1,5 @@
+const targetHouseNeedle =
+  roomTypeParam === "254819" ? "70" : roomTypeParam === "254820" ? "130" : "";
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InnerPageHero from "../components/InnerPageHero.astro";
@@ -11,6 +13,7 @@ const arrivalParam = url.searchParams.get("arrival") || "";
 const departureParam = url.searchParams.get("departure") || "";
 const dateParam = url.searchParams.get("date") || "";
 const nightsParam = url.searchParams.get("nights") || "";
+const roomTypeParam = url.searchParams.get("room-type") || "";
 const paymentId = url.searchParams.get("paymentId") || "";
 
 // Если пришли со старыми параметрами arrival/departure — сразу перенаправляем на нативные date + nights для виджета Контура
@@ -57,6 +60,8 @@ const breadcrumbs = [
   { name: "Главная", url: "/" },
   { name: "Онлайн-бронирование", url: "/booking" }
 ];
+const targetHouseNeedle =
+  roomTypeParam === "254819" ? "70" : roomTypeParam === "254820" ? "130" : "";
 ---
 
 <BaseLayout
@@ -108,7 +113,7 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <script is:inline define:vars={{ bookonlineHotelId, ymId, prefillCheckinRu, prefillCheckoutRu }}>
+  <script is:inline define:vars={{ bookonlineHotelId, ymId, prefillCheckinRu, prefillCheckoutRu, targetHouseNeedle }}>
     function setReactInputValue(el, val) {
       if (!el || !val) return false;
       var proto = Object.getPrototypeOf(el);
@@ -123,6 +128,38 @@ const breadcrumbs = [
       el.dispatchEvent(new Event("change", { bubbles: true }));
       el.blur();
       return true;
+    }
+
+    function trySelectKonturRoomCategory() {
+      if (!targetHouseNeedle) return;
+      var calRoot = document.getElementById("WidgetHorizontalAvailabilityCalendarId");
+      if (!calRoot) return;
+
+      var attempts = 0;
+      var timer = setInterval(function () {
+        attempts += 1;
+        var trigger = Array.prototype.slice.call(calRoot.querySelectorAll("button, [role='button']")).find(function (el) {
+          var txt = (el.textContent || "").trim();
+          return /барн/i.test(txt) && txt.length < 40;
+        });
+
+        if (trigger) {
+          clearInterval(timer);
+          if ((trigger.textContent || "").indexOf(targetHouseNeedle) !== -1) return;
+          trigger.click();
+          setTimeout(function () {
+            var options = Array.prototype.slice.call(document.querySelectorAll("[role='menuitem'], [role='option'], button, div, span"));
+            var match = options.find(function (el) {
+              if (el === trigger || trigger.contains(el)) return false;
+              var txt = (el.textContent || "").trim();
+              return /барн/i.test(txt) && txt.indexOf(targetHouseNeedle) !== -1 && txt.length < 40 && el.offsetParent !== null;
+            });
+            if (match) match.click();
+          }, 160);
+        } else if (attempts >= 35) {
+          clearInterval(timer);
+        }
+      }, 250);
     }
 
     function tryPrefillKonturDates() {
@@ -180,6 +217,7 @@ const breadcrumbs = [
           onInit: function () {
             if (loader) loader.style.display = "none";
             tryPrefillKonturDates();
+            trySelectKonturRoomCategory();
           },
           onBooking: function (v) {
             try {
