@@ -12,6 +12,7 @@ import {
   type ServiceItem,
   type SiteSettings
 } from "../data/fallback";
+import { getKonturMinPrices } from "./kontur";
 
 const DIRECTUS_URL = (process.env.DIRECTUS_INTERNAL_URL || process.env.DIRECTUS_PUBLIC_URL || "").replace(/\/$/, "");
 const DIRECTUS_TOKEN = process.env.DIRECTUS_STATIC_TOKEN || "";
@@ -71,17 +72,83 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   return { ...FALLBACK_SETTINGS, ...cleaned };
 }
 
+function parseMultilineList(raw: unknown, fallback: string[]): string[] {
+  if (Array.isArray(raw) && raw.length > 0) {
+    return raw.map((x) => String(x).trim()).filter(Boolean);
+  }
+  if (typeof raw === "string" && raw.trim().length > 0) {
+    return raw
+      .split(/\r?\n/)
+      .map((line) => line.replace(/^[-•*]\s*/, "").trim())
+      .filter(Boolean);
+  }
+  return fallback;
+}
+
 export async function getHouses(): Promise<HouseItem[]> {
-  const remote = await fetchDirectus<Partial<HouseItem>[]>("/items/houses?sort=price_from");
-  if (!remote || remote.length === 0) return FALLBACK_HOUSES;
-  return remote.map((item) => {
+  const [remote, settings, gallery] = await Promise.all([
+    fetchDirectus<
+      Array<
+        Partial<HouseItem> & {
+          utp_bullets?: string | string[];
+          highlights?: string | string[];
+          amenities?: string | string[];
+          preview_photo_1?: string | null;
+          preview_photo_2?: string | null;
+        }
+      >
+    >("/items/houses?sort=price_from"),
+    getSiteSettings(),
+    getGallery()
+  ]);
+
+  const konturPrices = await getKonturMinPrices(settings.kontur_widget_token);
+  const sourceList = remote && remote.length > 0 ? remote : FALLBACK_HOUSES;
+
+  return sourceList.map((item) => {
     const base = FALLBACK_HOUSES.find((h) => h.slug === item.slug) || FALLBACK_HOUSES[0];
+    const roomTypeId = String(item.kontur_room_type_id || base.kontur_room_type_id);
+    const liveKonturPrice = konturPrices[roomTypeId];
+
+    // Собираем фотогалерею дома: сперва выделенные превью-фото (1 и 2), затем фото из Gallery по категории дома, затем fallback
+    const housePhotos: { src: string; alt: string }[] = [];
+    const seen = new Set<string>();
+    const addPhoto = (src: string, alt: string) => {
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      housePhotos.push({ src, alt });
+    };
+
+    if ("preview_photo_1" in item && item.preview_photo_1) {
+      addPhoto(resolveMediaUrl(item.preview_photo_1, null), `${item.name || base.name} — главное превью`);
+    }
+    if ("preview_photo_2" in item && item.preview_photo_2) {
+      addPhoto(resolveMediaUrl(item.preview_photo_2, null), `${item.name || base.name} — превью`);
+    }
+
+    // Подтягиваем фото дома из коллекции Gallery (по category === slug дома)
+    for (const g of gallery) {
+      if (g.category === base.slug) {
+        addPhoto(g.src, g.alt || g.title || base.name);
+      }
+    }
+
+    // Дополняем базовыми фото, чтобы в слайдере всегда было минимум 4-6 кадров
+    for (const bp of base.photos) {
+      addPhoto(bp.src, bp.alt);
+    }
+
     return {
       ...base,
       ...cleanPatch(item),
-      price_from: Number(item.price_from ?? base.price_from),
+      kontur_room_type_id: roomTypeId,
+      price_from: liveKonturPrice || Number(item.price_from ?? base.price_from),
       count: Number(item.count ?? base.count),
-      max_guests: Number(item.max_guests ?? base.max_guests)
+      max_guests: Number(item.max_guests ?? base.max_guests),
+      utp_bullets: parseMultilineList(item.utp_bullets, base.utp_bullets),
+      highlights: parseMultilineList(item.highlights, base.highlights),
+      amenities: parseMultilineList(item.amenities, base.amenities),
+      photos: housePhotos
     };
   });
 }

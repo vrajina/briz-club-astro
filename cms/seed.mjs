@@ -49,7 +49,10 @@ const SEED_HOUSES = [
     max_guests: 5,
     price_from: 8000,
     summary: "Уютный двухэтажный барнхаус для семьи или небольшой компании: спальня на 1 этаже, светлая мансарда на 2 этаже, панорамный вид на реку и личная мангальная зона.",
-    description: "Коттедж «Барн-Хаус», 70 спроектирован для спокойного камерного отдыха в сосновом лесу на первой линии Волги. В доме тепло круглый год, есть полноценная кухня, санузел со стиральной машиной и просторная терраса с видом на хвойный лес. Завтрак включён в проживание."
+    description: "Коттедж «Барн-Хаус», 70 спроектирован для спокойного камерного отдыха в сосновом лесу на первой линии Волги. В доме тепло круглый год, есть полноценная кухня, санузел со стиральной машиной и просторная терраса с видом на хвойный лес. Завтрак включён в проживание.",
+    utp_bullets: "Стиральная машина\nКухня с плитой и СВЧ\nТерраса и гриль",
+    highlights: "70 м² · 4 основных + 1 доп. место (до 5 гостей)\nЗавтрак включён в стоимость проживания\nСпальня на 1 этаже + мансарда на 2 этаже + кухня-гостиная\nТерраса и собственная мангальная зона у дома\nСанузел с душем, стиральная машина, фен, полотенца\nБесплатная парковка, Wi-Fi, кондиционер и тёплые полы",
+    amenities: "Панорамное остекление в сосновый лес\nДвуспальная кровать King-size + спальные места на мансарде\nКухня: варочная панель, холодильник, чайник, СВЧ, набор посуды\nSmart TV и стабильный Wi-Fi\nСтиральная машина, гладильные принадлежности, фен\nИндивидуальная мангальная зона и уличная мебель на террасе"
   },
   {
     slug: "barn-130",
@@ -60,7 +63,10 @@ const SEED_HOUSES = [
     max_guests: 8,
     price_from: 11500,
     summary: "Просторный дом с двусветной гостиной, живым дровяным камином, двумя санузлами и тремя отдельными спальнями для комфортного отдыха большой компании.",
-    description: "Флагманский формат базы отдыха «Бриз» — «Барн-хаус», 130 м² с высоким вторым светом и настоящим дровяным камином. Идеален для семейного отдыха, празднования дня рождения или зимних каникул в тишине на берегу Волги. В доме два санузла, две изолированные спальни на втором этаже и отдельная комната на первом."
+    description: "Флагманский формат базы отдыха «Бриз» — «Барн-хаус», 130 м² с высоким вторым светом и настоящим дровяным камином. Идеален для семейного отдыха, празднования дня рождения или зимних каникул в тишине на берегу Волги. В доме два санузла, две изолированные спальни на втором этаже и отдельная комната на первом.",
+    utp_bullets: "Дровяной камин\n2 санузла и халаты\nТерраса и пергола",
+    highlights: "130 м² · 6 основных + 2 доп. места (до 8 гостей)\nДвусветная гостиная с настоящим дровяным камином\n2 изолированные спальни на 2 этаже + комната на 1 этаже\n2 санузла, махровые халаты, посудомоечная и стиральная машины\nКрытая пергола с мангальной зоной и обеденным столом\nЗавтрак включён в стоимость проживания",
+    amenities: "Дровяной камин в двусветной гостиной\nДве изолированные спальни на втором этаже + комната на первом\nДва санузла (душ + отдельный санузел на 2 этаже)\nХалаты, тапочки, фен, косметические принадлежности\nПолноразмерная кухня с посудой на 8 персон\nКрытая пергола и мангальная зона у дома"
   }
 ];
 
@@ -348,16 +354,21 @@ async function main() {
     { field: "body_html", type: "text", meta: { interface: "input-rich-text-html" } }
   ]);
 
-  await ensureCollection(token, "houses", { icon: "cabin", note: "Коттеджи (Барн 70, Барн 130)" }, [
+  await ensureCollection(token, "houses", { icon: "cabin", note: "Коттеджи (Барн 70, Барн 130): УТП, превью-фото и резервная цена (живая цена тянется из Контур.Отеля)" }, [
     { field: "slug", type: "string", meta: { interface: "input", required: true } },
-    { field: "kontur_room_type_id", type: "string", meta: { interface: "input" } },
+    { field: "kontur_room_type_id", type: "string", meta: { interface: "input", note: "ID категории в Контур.Отеле (254819 / 254820)" } },
     { field: "name", type: "string", meta: { interface: "input" } },
     { field: "count", type: "integer", meta: { interface: "input" } },
     { field: "area_m2", type: "string", meta: { interface: "input" } },
     { field: "max_guests", type: "integer", meta: { interface: "input" } },
-    { field: "price_from", type: "integer", meta: { interface: "input" } },
+    { field: "price_from", type: "integer", meta: { interface: "input", note: "Резервная цена «от» (живая цена автоматически подтягивается из Контур.Отеля)" } },
     { field: "summary", type: "text", meta: { interface: "input-multiline" } },
-    { field: "description", type: "text", meta: { interface: "input-multiline" } }
+    { field: "description", type: "text", meta: { interface: "input-multiline" } },
+    { field: "utp_bullets", type: "text", meta: { interface: "input-multiline", note: "Короткие УТП-буллиты для карточки на главной (по одному на строку)" } },
+    { field: "highlights", type: "text", meta: { interface: "input-multiline", note: "Ключевые параметры на странице дома (по одному на строку)" } },
+    { field: "amenities", type: "text", meta: { interface: "input-multiline", note: "Оснащение и комфорт на странице дома (по одному на строку)" } },
+    { field: "preview_photo_1", type: "uuid", meta: { interface: "file-image", special: ["file"], note: "Выделенное превью-фото #1 (обложка страницы дома и 1-е фото в карточке на главной)" }, schema: { foreign_key_table: "directus_files", foreign_key_column: "id" } },
+    { field: "preview_photo_2", type: "uuid", meta: { interface: "file-image", special: ["file"], note: "Выделенное превью-фото #2 (2-е фото рядом в карточке на главной; остальные тянутся из Gallery по категории дома)" }, schema: { foreign_key_table: "directus_files", foreign_key_column: "id" } }
   ]);
 
   await ensureCollection(token, "services", { icon: "spa", note: "Баня, чан, прокат и услуги" }, [
@@ -400,6 +411,20 @@ async function main() {
   await ensurePublicReadPermissions(token);
   await seedSingletonIfEmpty(token, "site_settings", SEED_SITE_SETTINGS);
   await seedItemsIfEmpty(token, "houses", SEED_HOUSES);
+  // Дозаполняем новые поля УТП у уже существующих домов, если они пустые
+  const existingHousesRes = await req("/items/houses?limit=20", { method: "GET" }, token);
+  for (const row of existingHousesRes.json?.data || []) {
+    const template = SEED_HOUSES.find((h) => h.slug === row.slug);
+    if (!template) continue;
+    const patch = {};
+    if (!row.utp_bullets) patch.utp_bullets = template.utp_bullets;
+    if (!row.highlights) patch.highlights = template.highlights;
+    if (!row.amenities) patch.amenities = template.amenities;
+    if (Object.keys(patch).length > 0) {
+      await req(`/items/houses/${row.id}`, { method: "PATCH", body: JSON.stringify(patch) }, token);
+      console.log(`+ Patched UTP fields for house: ${row.slug}`);
+    }
+  }
   await seedItemsIfEmpty(token, "services", SEED_SERVICES);
   await seedItemsIfEmpty(token, "gallery", SEED_GALLERY);
   await seedItemsIfEmpty(token, "faq", SEED_FAQ);

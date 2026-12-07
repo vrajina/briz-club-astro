@@ -13,6 +13,18 @@ const [settings, houses, services, faq] = await Promise.all([
 ]);
 const barn70 = houses.find((h) => h.slug === "barn-70") || houses[0];
 const barn130 = houses.find((h) => h.slug === "barn-130") || houses[1];
+
+function chunkPairs<T>(arr: T[]): T[][] {
+  const res: T[][] = [];
+  const limit = arr.slice(0, 6);
+  for (let i = 0; i < limit.length; i += 2) {
+    res.push(limit.slice(i, i + 2));
+  }
+  return res;
+}
+
+const barn70Slides = chunkPairs(barn70.photos);
+const barn130Slides = chunkPairs(barn130.photos);
 const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
 ---
 
@@ -137,18 +149,19 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
         <article class="house-card" id="barn-70" data-house-card="barn70">
           <div class="house-slider" data-slider>
             <div class="house-slider__track">
-              <div class="house-slider__slide">
-                <img src="/assets/images/house-exterior-5.jpg" alt="Фасад коттеджа Барн среди сосен" data-lightbox-src="/assets/images/house-exterior-5.jpg" data-lightbox-caption="«Барн-Хаус», 70 — фасад среди сосен" loading="lazy" />
-                <img src="/assets/images/house-living-window.jpg" alt="Гостиная с панорамным остеклением и выходом на террасу" data-lightbox-src="/assets/images/house-living-window.jpg" data-lightbox-caption="«Барн-Хаус», 70 — гостиная с панорамным окном" loading="lazy" />
-              </div>
-              <div class="house-slider__slide">
-                <img src="/assets/images/house-bedroom-1.jpg" alt="Спальня с двуспальной кроватью на 1 этаже" data-lightbox-src="/assets/images/house-bedroom-1.jpg" data-lightbox-caption="«Барн-Хаус», 70 — спальня на 1 этаже" loading="lazy" />
-                <img src="/assets/images/house-mezzanine.jpg" alt="Спальный мансардный этаж с доп. местом" data-lightbox-src="/assets/images/house-mezzanine.jpg" data-lightbox-caption="«Барн-Хаус», 70 — мансарда 2 этажа" loading="lazy" />
-              </div>
-              <div class="house-slider__slide">
-                <img src="/assets/images/house-kitchen.jpg" alt="Кухня со всей бытовой техникой и посудой" data-lightbox-src="/assets/images/house-kitchen.jpg" data-lightbox-caption="«Барн-Хаус», 70 — кухня" loading="lazy" />
-                <img src="/assets/images/house-bathroom.jpg" alt="Санузел с душем и полотенцами" data-lightbox-src="/assets/images/house-bathroom.jpg" data-lightbox-caption="«Барн-Хаус», 70 — санузел" loading="lazy" />
-              </div>
+              {barn70Slides.map((pair) => (
+                <div class="house-slider__slide">
+                  {pair.map((photo) => (
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      data-lightbox-src={photo.src}
+                      data-lightbox-caption={`${barn70.name} — ${photo.alt}`}
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
             <button type="button" class="house-slider__nav house-slider__nav--prev" aria-label="Предыдущие фото">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -157,7 +170,7 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
             <div class="house-slider__dots"></div>
-            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;6</span>
+            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;{Math.min(6, barn70.photos.length)}</span>
           </div>
 
           <div class="house-card__body">
@@ -168,9 +181,7 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
             <p class="house-card__meta">{barn70.area_m2} · 2&nbsp;спальни и&nbsp;кухня-гостиная · {barn70.count}&nbsp;домов на&nbsp;базе</p>
             <p class="house-card__summary">{barn70.summary}</p>
             <ul class="house-specs-inline">
-              <li>Стиральная машина</li>
-              <li>Кухня с&nbsp;плитой и&nbsp;СВЧ</li>
-              <li>Терраса и&nbsp;гриль</li>
+              {barn70.utp_bullets.map((bullet) => <li>{bullet}</li>)}
             </ul>
 
             <div class="house-card__footer">
@@ -190,18 +201,19 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
         <article class="house-card" id="barn-130" data-house-card="barn130">
           <div class="house-slider" data-slider>
             <div class="house-slider__track">
-              <div class="house-slider__slide">
-                <img src="/assets/images/house-living-top.jpg" alt="Двусветная гостиная с панорамными окнами сверху" data-lightbox-src="/assets/images/house-living-top.jpg" data-lightbox-caption="«Барн-хаус», 130 — двусветная гостиная с камином" loading="lazy" />
-                <img src="/assets/images/real-terrace.jpg" alt="Терраса коттеджа с деревянным креслом среди сосен" data-lightbox-src="/assets/images/real-terrace.jpg" data-lightbox-caption="«Барн-хаус», 130 — терраса среди сосен" loading="lazy" />
-              </div>
-              <div class="house-slider__slide">
-                <img src="/assets/images/house-bedroom-loft.jpg" alt="Спальня второго этажа с гардеробом" data-lightbox-src="/assets/images/house-bedroom-loft.jpg" data-lightbox-caption="«Барн-хаус», 130 — спальня 2 этажа" loading="lazy" />
-                <img src="/assets/images/house-second-floor.jpg" alt="Галерея второго этажа с видом на треугольный витраж" data-lightbox-src="/assets/images/house-second-floor.jpg" data-lightbox-caption="«Барн-хаус», 130 — второй свет" loading="lazy" />
-              </div>
-              <div class="house-slider__slide">
-                <img src="/assets/images/house-pergola.jpg" alt="Крытая индивидуальная беседка-пергола с мангалом" data-lightbox-src="/assets/images/house-pergola.jpg" data-lightbox-caption="«Барн-хаус», 130 — крытая пергола с мангалом" loading="lazy" />
-                <img src="/assets/images/house-kitchen.jpg" alt="Кухня со всей техникой и посудой" data-lightbox-src="/assets/images/house-kitchen.jpg" data-lightbox-caption="«Барн-хаус», 130 — кухня" loading="lazy" />
-              </div>
+              {barn130Slides.map((pair) => (
+                <div class="house-slider__slide">
+                  {pair.map((photo) => (
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      data-lightbox-src={photo.src}
+                      data-lightbox-caption={`${barn130.name} — ${photo.alt}`}
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
             <button type="button" class="house-slider__nav house-slider__nav--prev" aria-label="Предыдущие фото">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -210,7 +222,7 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
             <div class="house-slider__dots"></div>
-            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;6</span>
+            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;{Math.min(6, barn130.photos.length)}</span>
           </div>
 
           <div class="house-card__body">
@@ -221,9 +233,7 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
             <p class="house-card__meta">{barn130.area_m2} · 3&nbsp;спальни и&nbsp;гостиная с&nbsp;камином · {barn130.count}&nbsp;домов на&nbsp;базе</p>
             <p class="house-card__summary">{barn130.summary}</p>
             <ul class="house-specs-inline">
-              <li>Дровяной камин</li>
-              <li>2&nbsp;санузла и&nbsp;халаты</li>
-              <li>Терраса и&nbsp;пергола</li>
+              {barn130.utp_bullets.map((bullet) => <li>{bullet}</li>)}
             </ul>
 
             <div class="house-card__footer">
