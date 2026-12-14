@@ -11,6 +11,8 @@ export const GET: APIRoute = async () => {
     "Allow: /",
     "Disallow: /admin/",
     "Disallow: /api/",
+    "Clean-param: date&nights&adults&room-type&arrival&departure&paymentId&utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid /booking",
+    "Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid /",
     "",
     `Host: ${host}`,
     `Sitemap: ${baseUrl}/sitemap.xml`,

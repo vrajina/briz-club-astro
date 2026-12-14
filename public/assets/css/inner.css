@@ -338,7 +338,7 @@
   background: #ffffff;
   border: 2px solid #8f9e95;
   border-radius: 14px;
-  padding: 28px;
+  padding: 36px 38px;
 }
 
 .info-card--sand {
@@ -414,7 +414,7 @@
   background: #ffffff;
   border: 2px solid #8f9e95;
   border-radius: 16px;
-  padding: 32px;
+  padding: 42px;
   box-shadow: 0 12px 32px rgba(27, 44, 34, 0.06);
 }
 
@@ -561,6 +561,6 @@
   .legal-article,
   .booking-page-card,
   .info-card {
-    padding: 22px 18px;
+    padding: 28px 24px;
   }
 }

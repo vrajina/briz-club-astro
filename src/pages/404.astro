@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "../components/InnerPageHero.astro";
+
+Astro.response.status = 404;
+
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: "Страница не найдена", url: "/404" }
+];
+---
+
+<BaseLayout
+  title="Страница не найдена (404) — База отдыха «Бриз»"
+  description="Запрошенная страница не найдена или была перенесена. Перейдите на главную, выберите коттедж или проверьте свободные даты."
+  canonicalPath="/404"
+  robots="noindex,nofollow"
+>
+  <InnerPageHero
+    title="Страница не&nbsp;найдена"
+    subtitle="Возможно, ссылка устарела или адрес набран с&nbsp;опечаткой. Мы&nbsp;подготовили быстрые переходы ниже."
+    imageSrc="/assets/images/hero-winter.jpg"
+    imageAlt="База отдыха Бриз на берегу Волги"
+    badge="Ошибка 404"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="page-section">
+    <div class="container">
+      <div class="info-card" style="max-width:760px;margin:0 auto;text-align:center;">
+        <h2 style="margin:0 0 14px;font-size:clamp(22px,2.6vw,30px);color:var(--brand-green);">
+          Куда перейти дальше?
+        </h2>
+        <p style="margin:0 auto 28px;max-width:540px;color:var(--text-muted);line-height:1.6;">
+          Выберите подходящий коттедж среди сосен на&nbsp;берегу Волги или сразу откройте календарь свободных дат.
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="/" class="btn btn--primary">На&nbsp;главную</a>
+          <a href="/booking" class="btn btn--wood">Проверить свободные даты</a>
+          <a href="/barn-70" class="btn btn--outline">Барн&nbsp;70</a>
+          <a href="/barn-130" class="btn btn--outline">Барн&nbsp;130</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

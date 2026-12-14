@@ -1024,7 +1024,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   box-shadow: 0 14px 36px rgba(42, 12, 17, 0.16);
   color: var(--text-light);
   border-radius: var(--radius-lg);
-  padding: 38px 40px;
+  padding: 50px 52px;
 }
 
 .ny-card__eyebrow {
@@ -1257,7 +1257,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 }
 
 .house-card__body {
-  padding: 26px 28px 28px;
+  padding: 34px 36px 36px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1770,11 +1770,11 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 .service-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 14px;
+  padding: 20px;
   transition: border-color var(--transition);
 }
 
@@ -1882,7 +1882,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 38px 40px;
+  padding: 50px 52px;
   box-shadow: var(--shadow-lg);
 }
 
@@ -1936,7 +1936,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   background: var(--bg-card);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
-  padding: 28px;
+  padding: 36px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2095,7 +2095,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 .contacts-panel {
   background: var(--brand-green);
   color: #ffffff;
-  padding: 42px 40px;
+  padding: 54px 52px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2656,7 +2656,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 22px;
+  padding: 28px 30px;
 }
 
 .program-card__date {
@@ -2685,7 +2685,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 42px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
