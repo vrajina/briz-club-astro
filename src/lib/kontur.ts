@@ -37,18 +37,20 @@ function mapEntityToRoomTypeId(name: string): string {
   return "";
 }
 
-async function fetchJsonWithTimeout<T>(url: string, init: RequestInit, timeoutMs = 4000): Promise<T | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, { ...init, signal: controller.signal });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
+async function fetchJsonWithTimeout<T>(url: string, init: RequestInit, timeoutMs = 8000): Promise<T | null> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { ...init, signal: controller.signal });
+      if (res.ok) return (await res.json()) as T;
+    } catch {
+      // retry once on transient timeout/network hiccup
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  return null;
 }
 
 export async function getKonturMinPrices(_token?: string): Promise<Record<string, number>> {
@@ -72,7 +74,7 @@ export async function getKonturMinPrices(_token?: string): Promise<Record<string
     const entities = await fetchJsonWithTimeout<Array<{ id?: string; name?: string }>>(
       `https://bookonline24.ru/widget/api/v1/daily/${hotelId}/entities`,
       { method: "GET", headers },
-      4000
+      8000
     );
 
     if (Array.isArray(entities) && entities.length > 0) {
@@ -97,7 +99,7 @@ export async function getKonturMinPrices(_token?: string): Promise<Record<string
                 children: []
               })
             },
-            4500
+            8000
           );
 
           if (!daily || typeof daily !== "object") return;
