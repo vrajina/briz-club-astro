@@ -41,13 +41,9 @@ const schemas = [
     imageSrc={house.photos[0]?.src || "/assets/images/hero-winter.jpg"}
     imageAlt={house.photos[0]?.alt || house.name}
     breadcrumbs={breadcrumbs}
-  />
-
-  <section class="inner-booking-wrap">
-    <div class="container">
-      <BookingStrip roomTypeId={house.kontur_room_type_id} buttonLabel={`Забронировать ${house.short_name}`} />
-    </div>
-  </section>
+  >
+    <BookingStrip roomTypeId={house.kontur_room_type_id} buttonLabel={`Забронировать ${house.short_name}`} />
+  </InnerPageHero>
 
   <section class="page-section">
     <div class="container">
