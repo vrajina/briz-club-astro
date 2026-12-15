@@ -358,7 +358,17 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
 
     <div class="territory-fullbleed">
       <div class="territory-canvas" id="territoryCanvas">
-        <img src="/assets/images/territory-map.jpg?v=2" alt="Иллюстрированная карта территории базы отдыха Бриз на берегу Волги" loading="lazy" />
+        <picture style="display:contents;">
+          <source srcset="/assets/images/territory-map.webp?v=3" type="image/webp" />
+          <img
+            src="/assets/images/territory-map.jpg?v=3"
+            alt="Иллюстрированная карта территории базы отдыха Бриз на берегу Волги"
+            width="1376"
+            height="768"
+            decoding="async"
+            fetchpriority="low"
+          />
+        </picture>
         <button type="button" class="map-pin" data-pin="1" style="left:27.6%;top:7.5%;" title="Въездная группа «Бриз»" aria-label="1 — Въездная группа «Бриз»">1</button>
         <button type="button" class="map-pin" data-pin="2" style="left:23.2%;top:15.2%;" title="Парковка" aria-label="2 — Парковка">2</button>
         <button type="button" class="map-pin" data-pin="3" style="left:32.4%;top:19.8%;" title="Ресепшн и кафе" aria-label="3 — Ресепшн и кафе">3</button>
