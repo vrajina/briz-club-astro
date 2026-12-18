@@ -31,6 +31,13 @@ npm install
   ```
   Сайт откроется на `http://localhost:4321`.
 
+- **Локальный запуск с живыми данными из боевой админки Directus (`https://briz.club`):**
+  ```powershell
+  $env:ASTRO_TELEMETRY_DISABLED="1"
+  $env:DIRECTUS_INTERNAL_URL="https://briz.club"
+  npm.cmd run dev
+  ```
+
 ### Проверка продакшен-сборки перед пушем
 
 ```powershell
@@ -57,7 +64,7 @@ npm.cmd run build
 | **Бронирование** | **Контур.Отель (`bookonline24.ru` v2)** | Встроенный виджет на `/booking` (`hotelId: 5d5510f5-d1cc-4ac8-bb20-cb3d457d330a`) + автоподстановка дат и выбор домика + растяжка календаря на 100% |
 | **Живые цены «от»** | [`src/lib/kontur.ts`](../src/lib/kontur.ts) | Серверная автосинхронизация минимальных цен с `bookonline24.ru/widget/api/v1` на 60 дней вперёд (кэш 6 часов, ретрай + таймаут 8с, fallback на Directus) |
 | **Аналитика и карты** | Яндекс.Метрика `93154641`, Яндекс Карты `227400604591` | Вебвизор, цели (`dates_search`, `booking_open`, `booking_success`, клики по телефону/мессенджерам), живой виджет отзывов и карта проезда |
-| **Шрифты и иконки** | Локальные (self-hosted) | Шрифт `Onest` (`400/500/600`) в `public/assets/css/fonts/`; квадратные `favicon.ico`, `favicon.svg`, `apple-touch-icon.png` |
+| **Шрифты, иконки и медиа** | Локальные (self-hosted), оптимизированы | Шрифт `Onest` (`400/500/600`) в `public/assets/css/fonts/`; квадратные `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`; зимняя карта территории в `WebP` (`250 КБ`) + `mozjpeg` с 17 пинами; крупные JPG сжаты `mozjpeg` |
 
 ---
 
@@ -134,9 +141,9 @@ docker compose -p briz up -d --force-recreate nginx
 ## 6. Открытый бэклог (следующие улучшения после запуска)
 
 1. **Вебмастер и индексация:** добавить коды верификации Яндекс.Вебмастера и Google Search Console в Directus (`Настройки сайта`), отправить `https://briz.club/sitemap.xml`, отключить/закрыть от индексации старое превью `briz-club.vercel.app`.
-2. **Оптимизация скорости (Core Web Vitals):**
+2. **Оптимизация Hero-видео (Core Web Vitals):**
    - пережать Hero-видео (`hero-desktop.mp4` 12,4 МБ и `hero-mobile.mp4` 11,8 МБ → цель 2–3,5 МБ через `ffmpeg`);
-   - перевести тяжёлые статичные JPG (`territory-map.jpg`, `house-exterior-5.jpg`) в WebP.
+   - *(статичные фото и карта территории уже оптимизированы в коммите `2958b57`: `territory-map.webp` 250 КБ + прогрессивные `mozjpeg`).*
 3. **Мелкая сверка контента:** проверить актуальность `ratingCount: "180"` в [`src/lib/seo.ts`](../src/lib/seo.ts) (по Яндекс Картам), проверить приём почты на `info@briz.club`, проверить цели Метрики `93154641` с `?_ym_debug=1`.
 4. **Дальнейшее развитие (Phase 3):** AI-консьерж по базе отдыха поверх `pgvector`, расширение раздела услуг/кафе через Directus, сезонные лендинги (весна/лето 2027).
 

@@ -38,7 +38,7 @@
 - **Локальная разработка:** `npm install` → `npm run dev` (на Windows при блокировке `npm.ps1` использовать `npm.cmd` и `$env:ASTRO_TELEMETRY_DISABLED="1"`). Перед пушем всегда проверять `npm.cmd run build`.
 - **Деплой:** автоматический через `.github/workflows/deploy.yml` при `git push` в `main` репозитория `vrajina/briz-club-astro`. На VM Docker-проект называется **`briz`**, а перед `docker`/`git` требуется `export HOME=/tmp`.
 - **Кэш-бастинг:** при правках `public/assets/css/styles.css`, `public/assets/css/inner.css` или `public/assets/js/site.js` поднимай `?v=N` в `src/layouts/BaseLayout.astro`.
-- **Локальные ресурсы:** шрифт `Onest` (`400/500/600`) хостится локально в `public/assets/css/fonts/` (без Google Fonts); квадратные фавиконки — `public/favicon.ico`, `public/favicon.svg`, `public/apple-touch-icon.png`.
+- **Локальные ресурсы:** шрифт `Onest` (`400/500/600`) хостится локально в `public/assets/css/fonts/` (без Google Fonts); квадратные фавиконки — `public/favicon.ico`, `public/favicon.svg`, `public/apple-touch-icon.png`; зимняя иллюстрированная карта территории (17 интерактивных пинов) подключена через `<picture>` (`public/assets/images/territory-map.webp?v=3` + `territory-map.jpg?v=3`, без `loading="lazy"`, с `fetchpriority="low"`).
 
 ## 3. Карта маршрутов и ключевых файлов
 

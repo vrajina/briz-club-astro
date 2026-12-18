@@ -78,3 +78,30 @@
    - Обязательное требование Контура: перед вызовом `createOrder` сервер/бэкенд обязан повторно вызывать `getFreeRooms` для проверки актуальной доступности и цены.
 3. **Разделение попапов на отдельные SEO-страницы (при сохранении быстрых модалок на главной):**
    - `/`, `/booking`, `/barn-70`, `/barn-130`, `/banya-i-chan`, `/new-year`, `/cafebriz`, а также прямые URL для юрдокументов `/policy`, `/offer`, `/rules` (важно для поискового трафика и банковского эквайринга).
+
+
+---
+
+## Этап 2 (декабрь 2026): миграция на Astro 5 + Directus 11, Контур.Отель v2 и запуск на `https://briz.club`
+
+1. **Переход на продакшен-стек (`vrajina/briz-club-astro`):**
+   - Утверждён стек **Astro 5 (SSR, `@astrojs/node`) + Directus 11 + PostgreSQL 16 (`pgvector`) + Nginx 1.31 + Docker Compose** на VM компании (`178.176.141.237`, проект Docker `briz`).
+   - Настроен автодеплой через GitHub Actions (`.github/workflows/deploy.yml`) при каждом `git push` в `main`.
+   - В Directus созданы 7 коллекций (`site_settings`, `pages`, `houses`, `services`, `gallery`, `faq`, `legal_docs`), выданы публичные права на чтение и загружен контент с текстами Маргариты (бэкап прежних текстов сохранён в `docs/TEXTS_BACKUP_BEFORE_MARGARITA.md`).
+   - Выделены самостоятельные SEO-страницы: `/barn-70`, `/barn-130`, `/new-year`, `/booking`, `/banya-i-chan`, `/services`, `/cafebriz`, `/photogallery`, `/contacts`, `/policy`, `/offer`, `/rules`, `/consent`, `/404`, а также `/sitemap.xml`, `/robots.txt`, `/llms.txt` и JSON-LD (`src/lib/seo.ts`).
+
+2. **Боевая интеграция Контур.Отеля (`bookonline24.ru` v2) и живые цены:**
+   - Модалка-симулятор бронирования удалена — все переходы ведут на `/booking` со встроенным официальным виджетом `bookonline24.ru` (`hotelId: 5d5510f5-d1cc-4ac8-bb20-cb3d457d330a`, `bookingForm` + `availabilityCalendar` + `roomsList`).
+   - Настроена автоподстановка дат в `DateRangePicker__start/end`, автовыбор дома в календаре (`<= 5` гостей → Барн 70, `> 5` → Барн 130) и растяжка календаря на 100% ширины контейнера.
+   - В `src/lib/kontur.ts` подключена серверная автосинхронизация минимальных цен «от» напрямую с `bookonline24.ru/widget/api/v1` на 60 дней вперёд (кэш 6 часов, ретрай + таймаут 8с, fallback на Directus). Актуализированы цены «Барн-хауса» 130 (`от 12 000 ₽`) и новогодних каникул (`38 500 / 55 000 ₽` на 31 дек — 1 янв; `27 000 / 35 000 ₽` на 2–9 янв).
+
+3. **Дизайн-полировка, SEO-подготовка и карта территории:**
+   - Обновлён `/new-year` (полноэкранное видео `ny-hero.mp4` за плашкой бронирования, винно-бордовая секция `#packages` с золотым паттерном).
+   - На всех внутренних страницах с формой бронирования (`/barn-70`, `/barn-130`, `/banya-i-chan`, `/services`, `/new-year`) `<BookingStrip />` перенесён внутрь `<InnerPageHero>` — убрана серая полоса между баннером и контентом.
+   - Увеличены внутренние отступы карточек и блоков на ~30% (`styles.css`, `inner.css`).
+   - Добавлена новая зимняя иллюстрированная карта территории с 17 интерактивными пинами (`1c47d9d`), оптимизирована в `WebP` (`250 КБ` вместо `696 КБ`, −64%) + `mozjpeg` без задержки `loading="lazy"`, сжаты остальные крупные JPG (`2958b57`).
+   - Добавлена страница `404.astro`, сгенерированы квадратные фавиконки (`/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`), шрифт `Onest` перенесён локально (self-hosted в `public/assets/css/fonts/`), добавлен `Clean-param` в `robots.txt.ts` и размеры `og:image`.
+
+4. **Переключение на боевой домен `https://briz.club` (14.12.2026):**
+   - Выпущен SSL-сертификат Let's Encrypt для `briz.club` и `www.briz.club`, настроено автопродление в `cron` (`/home/sites/briz/docker/certbot-renew.sh`), включены `HTTP/2` и `HSTS`.
+   - Все редиректы (`http://`, `www.briz.club`, `briz.ourgold.ru` и старые URL из Метрики) переведены на `https://briz.club`, открыт боевой `/robots.txt`.
