@@ -38,11 +38,11 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
   <!-- 2. ГЛАВНЫЙ БАННЕР — 1-в-1 с утверждённым index.html (видео + центральный герб + плашка бронирования) -->
   <section class="hero" id="heroSection">
     <div class="hero__bg">
-      <img src="/assets/images/hero-winter.jpg" alt="Зимние барнхаусы базы отдыха Бриз на берегу Волги" fetchpriority="high" />
+      <img src="/assets/images/hero-winter.jpg?v=2" alt="Зимние барнхаусы базы отдыха Бриз на берегу Волги" fetchpriority="high" />
       <video
         class="hero__video"
         id="heroVideo"
-        poster="/assets/images/hero-winter.jpg"
+        poster="/assets/images/hero-winter.jpg?v=2"
         autoplay
         muted
         loop
@@ -295,8 +295,8 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
           </div>
         </div>
 
-        <div class="bento-item" data-lightbox-src="/assets/images/banya-chan.jpg" data-lightbox-caption="Баня и сибирский чан на дровах">
-          <img src="/assets/images/banya-chan.jpg" alt="Баня и сибирский банный чан на дровах на берегу Волги" loading="lazy" />
+        <div class="bento-item" data-lightbox-src="/assets/images/banya-chan.jpg?v=2" data-lightbox-caption="Баня и сибирский чан на дровах">
+          <img src="/assets/images/banya-chan.jpg?v=2" alt="Баня и сибирский банный чан на дровах на берегу Волги" loading="lazy" />
           <span class="bento-item__caption">Баня и&nbsp;сибирский чан</span>
           <div class="shop-tag" style="left:68%;top:60%;">
             <button type="button" class="shop-tag__dot" aria-label="Подробнее про банный чан">+</button>
@@ -326,8 +326,8 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
           <span class="bento-item__caption">Индивидуальная пергола</span>
         </div>
 
-        <div class="bento-item" data-lightbox-src="/assets/images/winter-active.jpg" data-lightbox-caption="Зимняя аллея базы отдыха в огнях">
-          <img src="/assets/images/winter-active.jpg" alt="Вечерняя зимняя аллея и барнхаусы базы отдыха Бриз" loading="lazy" />
+        <div class="bento-item" data-lightbox-src="/assets/images/winter-active.jpg?v=2" data-lightbox-caption="Зимняя аллея базы отдыха в огнях">
+          <img src="/assets/images/winter-active.jpg?v=2" alt="Вечерняя зимняя аллея и барнхаусы базы отдыха Бриз" loading="lazy" />
           <span class="bento-item__caption">Зимняя аллея в&nbsp;огнях</span>
         </div>
       </div>
@@ -428,7 +428,6 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
           <button type="button" class="filter-tab is-active" data-filter="all">Все услуги</button>
           <button type="button" class="filter-tab" data-filter="spa">Баня и&nbsp;чан</button>
           <button type="button" class="filter-tab" data-filter="winter">Зимний прокат</button>
-          <button type="button" class="filter-tab" data-filter="summer">Вода и&nbsp;лето</button>
         </div>
       </div>
 

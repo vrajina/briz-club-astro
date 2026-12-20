@@ -206,8 +206,9 @@ export async function getGallery(): Promise<GalleryItem[]> {
         category_label: CATEGORY_LABELS[cat] || "Территория"
       };
     });
-  const seen = new Set(fromDirectus.map((i) => i.src));
-  const extras = FALLBACK_GALLERY.filter((i) => !seen.has(i.src));
+  const stripQuery = (u: string) => u.split("?")[0];
+  const seen = new Set(fromDirectus.map((i) => stripQuery(i.src)));
+  const extras = FALLBACK_GALLERY.filter((i) => !seen.has(stripQuery(i.src)));
   return [...fromDirectus, ...extras];
 }
 

@@ -244,7 +244,7 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     category_label: "Баня и SPA",
     price_label: "5 000 ₽ / 3 часа",
     description: "Парение под открытым небом среди сосен с хвойным или цитрусовым запариванием. Вода прогревается до комфортных 38–42 °C на берёзовых дровах.",
-    image: "/assets/images/banya-chan.jpg",
+    image: "/assets/images/banya-chan.jpg?v=2",
     alt: "Сибирский банный чан на дровах в сосновом лесу",
     featured_on_home: true
   },
@@ -255,7 +255,7 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     category_label: "Баня и SPA",
     price_label: "от 3 000 ₽ / 2 часа",
     description: "Уютная баня на берёзовых дровах с мягким паром, ароматными вениками и чаепитием в комнате отдыха — идеально в паре с горячим сибирским чаном.",
-    image: "/assets/images/service-banya.jpg",
+    image: "/assets/images/banya-chan.jpg?v=2",
     alt: "Русская баня на дровах на базе отдыха Бриз",
     featured_on_home: true
   },
@@ -266,7 +266,7 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     category_label: "Баня и SPA",
     price_label: "4 500 ₽ / сеанс",
     description: "Тёплая купель на свежем воздухе для вечернего расслабления после прогулок по Волге или контрастных процедур после парной.",
-    image: "/assets/images/service-kupel.jpg",
+    image: "/assets/images/service-kupel.jpg?v=2",
     alt: "Подогреваемая купель у террасы коттеджа",
     featured_on_home: true
   },
@@ -277,7 +277,7 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     category_label: "Зима",
     price_label: "от 300 ₽ / час",
     description: "Каток на территории, тюбинги для детей и взрослых, зимние прогулки по снежному сосновому лесу и тихому берегу волжской протоки.",
-    image: "/assets/images/winter-active.jpg",
+    image: "/assets/images/winter-active.jpg?v=2",
     alt: "Зимний отдых, каток и прокат коньков и тюбингов на базе отдыха Бриз",
     featured_on_home: true
   },
@@ -290,17 +290,6 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     description: "У каждого барнхауса — своя мангальная зона. Берёзовые дрова для камина, уголь, решётки, шампуры и розжиг всегда есть у администратора.",
     image: "/assets/images/service-bbq.jpg",
     alt: "Мангальная зона с дровами и углём у коттеджа",
-    featured_on_home: true
-  },
-  {
-    slug: "summer-rental",
-    title: "SUP-борды, каяки, лодки и велосипеды",
-    category: "summer",
-    category_label: "Лето",
-    price_label: "от 500 ₽ / час",
-    description: "В тёплый сезон — выход на воду прямо с первой линии Волги: спокойная протока для SUP-прогулок, каякинга, рыбалки и веломаршрутов по лесу.",
-    image: "/assets/images/service-sup.jpg",
-    alt: "Прокат SUP-бордов и лодок на берегу Волги",
     featured_on_home: true
   }
 ];
