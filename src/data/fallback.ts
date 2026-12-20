@@ -281,7 +281,7 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
 
 export const FALLBACK_GALLERY: GalleryItem[] = [
   { src: "/assets/images/hero-winter.jpg", alt: "Вечерние барнхаусы базы отдыха Бриз зимой", title: "Зимние барнхаусы в сосновом лесу", category: "winter", category_label: "Зима" },
-  { src: "/assets/images/aerial-winter.jpg?v=2", alt: "Панорама базы отдыха Бриз с высоты птичьего полёта", title: "Первая линия Волги с высоты", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/aerial-winter.jpg?v=3", alt: "Панорама базы отдыха Бриз с высоты птичьего полёта", title: "Первая линия Волги с высоты", category: "territory", category_label: "Территория" },
   { src: "/assets/images/banya-chan.jpg?v=2", alt: "Русская баня и сибирский банный чан на берегу Волги", title: "Баня и сибирский чан", category: "banya", category_label: "Баня и чан" },
   { src: "/assets/images/service-kupel.jpg?v=2", alt: "Сибирский банный чан на дровах в вечерних гирляндах", title: "Сибирский чан в вечерних огнях", category: "banya", category_label: "Баня и чан" },
   { src: "/assets/images/house-exterior-5.jpg", alt: "Коттедж Барн-Хаус 70 снаружи", title: "Барн-Хаус 70 — фасад", category: "barn-70", category_label: "Барн 70" },
