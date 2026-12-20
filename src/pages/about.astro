@@ -1,0 +1,207 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import InnerPageHero from "../components/InnerPageHero.astro";
+import BookingStrip from "../components/BookingStrip.astro";
+import { getSiteSettings } from "../lib/directus";
+import { buildBreadcrumbSchema, buildResortSchema } from "../lib/seo";
+
+const settings = await getSiteSettings();
+const breadcrumbs = [
+  { name: "Главная", url: "/" },
+  { name: "О нас", url: "/about" }
+];
+---
+
+<BaseLayout
+  title="О нас — архитектура, натуральные материалы и философия базы отдыха «Бриз»"
+  description="Красота, созданная временем: европейская загородная архитектура, натуральное дерево без лишней химии и естественное патинирование коттеджей базы отдыха «Бриз» на берегу Волги под Самарой."
+  canonicalPath="/about"
+  ogImage="/assets/images/aerial-winter.jpg"
+  activeNav="about"
+  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs), buildResortSchema(settings)]}
+>
+  <InnerPageHero
+    title="О&nbsp;нас"
+    subtitle="Красота, созданная временем&nbsp;— европейская загородная архитектура, натуральное дерево и&nbsp;гармония с&nbsp;природой Волги"
+    imageSrc="/assets/images/aerial-winter.jpg"
+    imageAlt="База отдыха Бриз на первой линии Волги с высоты птичьего полёта"
+    breadcrumbs={breadcrumbs}
+  >
+    <BookingStrip buttonLabel="Проверить свободные дома" />
+  </InnerPageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-editorial">
+        <article class="about-editorial__body">
+          <span class="section-eyebrow">Философия и&nbsp;архитектура</span>
+          <h2 class="section-title" style="margin-bottom:24px;">Красота, созданная временем</h2>
+
+          <p>
+            Ещё на&nbsp;этапе проектирования «Бриза» мы&nbsp;вдохновлялись традициями современной европейской загородной архитектуры, в&nbsp;основе которой лежат естественность, лаконичность форм, использование природных материалов и&nbsp;гармоничное сочетание архитектуры с&nbsp;окружающим ландшафтом.
+          </p>
+          <p>
+            При&nbsp;строительстве мы&nbsp;стремились максимально использовать натуральные материалы, сводя к&nbsp;минимуму применение синтетических покрытий и&nbsp;составов. Это наш осознанный выбор в&nbsp;пользу здоровья человека и&nbsp;бережного отношения к&nbsp;окружающей среде.
+          </p>
+          <p>
+            Особое внимание мы&nbsp;уделили дереву, позволив ему сохранить свои природные свойства, естественную красоту и&nbsp;возможность меняться с&nbsp;течением времени. Отказ от&nbsp;излишней химической обработки позволяет сохранить естественный влагообмен древесины и&nbsp;сократить потенциальные выделения летучих веществ в&nbsp;окружающую среду.
+          </p>
+          <p>
+            Под&nbsp;воздействием солнца, дождя, ветра и&nbsp;снега древесина наших домов постепенно меняет оттенок, приобретая благородную серебристо-серую патину. Этот естественный процесс называется патинированием древесины.
+          </p>
+          <p>
+            Каждый сезон оставляет на&nbsp;ней свой неповторимый след, делая архитектуру всё более органичной частью окружающего пейзажа.
+          </p>
+          <p>
+            Для&nbsp;нас такой подход&nbsp;— не&nbsp;просто эстетическое решение, а&nbsp;выражение наших ценностей: уважения к&nbsp;природе, заботы о&nbsp;человеке и&nbsp;стремления к&nbsp;естественности.
+          </p>
+
+          <blockquote class="about-editorial__quote">
+            Мы&nbsp;верим, что настоящую красоту не&nbsp;всегда нужно создавать&nbsp;— иногда достаточно позволить природе сделать это самой.
+          </blockquote>
+
+          <div class="about-editorial__actions">
+            <a href="/booking" class="btn btn--primary">Выбрать даты отдыха</a>
+            <a href="/photogallery" class="btn btn--outline">Смотреть фотогалерею</a>
+          </div>
+        </article>
+
+        <aside class="about-editorial__media">
+          <figure class="about-editorial__photo">
+            <img
+              src="/assets/images/barn130-winter-day.jpg"
+              alt="Натуральная древесина фасадов коттеджей Барн-хаус 130 зимой"
+              data-lightbox-src="/assets/images/barn130-winter-day.jpg"
+              data-lightbox-caption="Натуральное дерево фасадов «Барн-хаус», 130"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="about-editorial__photo">
+            <img
+              src="/assets/images/barn70-winter-day.jpg"
+              alt="Коттедж Барн-Хаус 70 среди сосен зимой"
+              data-lightbox-src="/assets/images/barn70-winter-day.jpg"
+              data-lightbox-caption="«Барн-Хаус», 70 в окружении соснового леса"
+              loading="lazy"
+            />
+          </figure>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="about-facts">
+        <div class="about-fact">
+          <strong>30&nbsp;минут</strong>
+          <span>от&nbsp;Самары по&nbsp;ровной асфальтовой дороге до&nbsp;въезда на&nbsp;базу</span>
+        </div>
+        <div class="about-fact">
+          <strong>1-я линия</strong>
+          <span>берег волжской протоки в&nbsp;тихом сосновом лесу Курумоча</span>
+        </div>
+        <div class="about-fact">
+          <strong>13&nbsp;коттеджей</strong>
+          <span>камерная территория без&nbsp;суеты: 8&nbsp;Барн&nbsp;70 и&nbsp;5&nbsp;Барн&nbsp;130</span>
+        </div>
+        <div class="about-fact">
+          <strong>Эко-подход</strong>
+          <span>натуральное дерево без&nbsp;излишней химии и&nbsp;уважение к&nbsp;ландшафту</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .about-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .about-editorial__body p {
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: #2f3a33;
+      margin: 0 0 18px;
+    }
+    .about-editorial__quote {
+      margin: 28px 0 32px;
+      padding: 20px 24px;
+      border-left: 3px solid #2b4c3b;
+      background: #f6f3ec;
+      border-radius: 0 12px 12px 0;
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 500;
+      color: #1c241e;
+    }
+    .about-editorial__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .about-editorial__media {
+      display: grid;
+      gap: 20px;
+    }
+    .about-editorial__photo {
+      margin: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(28, 36, 30, 0.1);
+      aspect-ratio: 4 / 3;
+    }
+    .about-editorial__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .about-fact {
+      background: #fff;
+      border: 1px solid rgba(28, 36, 30, 0.1);
+      border-radius: 16px;
+      padding: 28px 26px;
+    }
+    .about-fact strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 600;
+      color: #1c241e;
+      margin-bottom: 8px;
+    }
+    .about-fact span {
+      display: block;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #4f5d54;
+    }
+    @media (max-width: 960px) {
+      .about-editorial {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .about-editorial__media {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .about-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .about-editorial__media,
+      .about-facts {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</BaseLayout>

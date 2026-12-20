@@ -39,6 +39,7 @@ export const GET: APIRoute = async () => {
     `- Услуги и прокат: ${baseUrl}/services`,
     `- Кафе «Бриз»: ${baseUrl}/cafebriz`,
     `- Фотогалерея: ${baseUrl}/photogallery`,
+    `- О нас (архитектура и философия): ${baseUrl}/about`,
     `- Контакты и проезд: ${baseUrl}/contacts`,
     "",
     "## Частые вопросы",
