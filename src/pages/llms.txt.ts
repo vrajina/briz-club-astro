@@ -35,7 +35,7 @@ export const GET: APIRoute = async () => {
     "",
     "## Ключевые страницы",
     `- Новый год 2027 и январские каникулы: ${baseUrl}/new-year`,
-    `- Баня, сибирский чан и купель: ${baseUrl}/banya-i-chan`,
+    `- Баня и сибирский чан: ${baseUrl}/banya-i-chan`,
     `- Услуги и прокат: ${baseUrl}/services`,
     `- Кафе «Бриз»: ${baseUrl}/cafebriz`,
     `- Фотогалерея: ${baseUrl}/photogallery`,

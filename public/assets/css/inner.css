@@ -88,6 +88,13 @@
   display: block;
 }
 
+.inner-hero__emblem img {
+  width: clamp(112px, 13vw, 156px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.35));
+}
+
 .inner-hero__badge {
   display: inline-flex;
   align-items: center;

@@ -14,20 +14,20 @@ const [settings, spaServices, faq] = await Promise.all([
 
 const breadcrumbs = [
   { name: "Главная", url: "/" },
-  { name: "Баня, чан и купель", url: "/banya-i-chan" }
+  { name: "Баня и сибирский чан", url: "/banya-i-chan" }
 ];
 ---
 
 <BaseLayout
   title="Русская баня и сибирский чан на дровах под Самарой — База отдыха «Бриз»"
-  description="Парение в сибирском банном чане на дровах, уютная русская баня на берёзовых дровах среди сосен и подогреваемая купель на берегу Волги в Курумоче."
+  description="Парение в сибирском банном чане на дровах и уютная русская баня на берёзовых дровах среди сосен на берегу Волги в Курумоче."
   canonicalPath="/banya-i-chan"
   ogImage="/assets/images/banya-chan.jpg?v=2"
   activeNav="banya-i-chan"
   schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs), buildFaqSchema(faq)]}
 >
   <InnerPageHero
-    title="Русская баня, сибирский чан и&nbsp;купель"
+    title="Русская баня и&nbsp;сибирский чан"
     subtitle="Тёплое парение на&nbsp;берёзовых дровах под открытым небом среди сосен на&nbsp;берегу Волги"
     imageSrc="/assets/images/banya-chan.jpg?v=2"
     imageAlt="Сибирский банный чан на дровах в сосновом лесу базы Бриз"

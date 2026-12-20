@@ -13,28 +13,64 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="О нас — архитектура, натуральные материалы и философия базы отдыха «Бриз»"
-  description="Красота, созданная временем: европейская загородная архитектура, натуральное дерево без лишней химии и естественное патинирование коттеджей базы отдыха «Бриз» на берегу Волги под Самарой."
+  title="О нас — философия, архитектура и натуральные материалы базы отдыха «Бриз»"
+  description="Философия «Бриза» и «Красота, созданная временем»: свобода отдыха, европейская загородная архитектура, натуральное дерево без лишней химии и естественное патинирование коттеджей на берегу Волги под Самарой."
   canonicalPath="/about"
-  ogImage="/assets/images/aerial-winter.jpg"
+  ogImage="/assets/images/barn130-pine-evening.jpg"
   activeNav="about"
   schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs), buildResortSchema(settings)]}
 >
   <InnerPageHero
     title="О&nbsp;нас"
-    subtitle="Красота, созданная временем&nbsp;— европейская загородная архитектура, натуральное дерево и&nbsp;гармония с&nbsp;природой Волги"
-    imageSrc="/assets/images/aerial-winter.jpg"
-    imageAlt="База отдыха Бриз на первой линии Волги с высоты птичьего полёта"
+    subtitle="Философия свободы отдыха и&nbsp;красота, созданная временем,&nbsp;— в&nbsp;тишине соснового леса на&nbsp;берегу Волги"
+    imageSrc="/assets/images/barn130-pine-evening.jpg"
+    imageAlt="Коттедж базы отдыха Бриз среди вечерних сосен в огнях"
     breadcrumbs={breadcrumbs}
   >
     <BookingStrip buttonLabel="Проверить свободные дома" />
   </InnerPageHero>
 
+  <!-- СЕКЦИЯ 1: ФИЛОСОФИЯ «БРИЗА» -->
   <section class="section">
     <div class="container">
       <div class="about-editorial">
         <article class="about-editorial__body">
-          <span class="section-eyebrow">Философия и&nbsp;архитектура</span>
+          <span class="section-eyebrow">О&nbsp;нас</span>
+          <h2 class="section-title" style="margin-bottom:24px;">Философия «Бриза»</h2>
+
+          <p>
+            В&nbsp;современном мире, где жизнь подчинена ритму обязательств, планов и&nbsp;ожиданий, особенно важно сохранять возможность слышать себя. Мы&nbsp;верим, что истинная ценность отдыха заключается в&nbsp;свободе распоряжаться своим временем, быть собой и&nbsp;проживать мгновения, которые делают нас счастливее.
+          </p>
+          <p>
+            Мы&nbsp;ценим природу, комфорт и&nbsp;свободу выбора. Здесь можно провести время наедине с&nbsp;собой, собраться большой компанией, отправиться на&nbsp;рыбалку с&nbsp;детьми или провести выходные в&nbsp;кругу близких.
+          </p>
+
+          <blockquote class="about-editorial__quote">
+            Мы&nbsp;не&nbsp;определяем, каким должен быть ваш отдых. Наша задача&nbsp;— создать место, где вы&nbsp;сможете провести время так, как хочется именно вам. И&nbsp;куда захочется вернуться…
+          </blockquote>
+        </article>
+
+        <aside class="about-editorial__media">
+          <figure class="about-editorial__photo about-editorial__photo--tall">
+            <img
+              src="/assets/images/territory-arch.jpg"
+              alt="Зимняя фотозона и уютная территория базы отдыха Бриз"
+              data-lightbox-src="/assets/images/territory-arch.jpg"
+              data-lightbox-caption="Уютная атмосфера базы отдыха «Бриз»"
+              loading="lazy"
+            />
+          </figure>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 2: АРХИТЕКТУРА И НАТУРАЛЬНЫЕ МАТЕРИАЛЫ -->
+  <section class="section section--sand">
+    <div class="container">
+      <div class="about-editorial">
+        <article class="about-editorial__body">
+          <span class="section-eyebrow">Архитектура и&nbsp;ценности</span>
           <h2 class="section-title" style="margin-bottom:24px;">Красота, созданная временем</h2>
 
           <p>
@@ -56,12 +92,12 @@ const breadcrumbs = [
             Для&nbsp;нас такой подход&nbsp;— не&nbsp;просто эстетическое решение, а&nbsp;выражение наших ценностей: уважения к&nbsp;природе, заботы о&nbsp;человеке и&nbsp;стремления к&nbsp;естественности.
           </p>
 
-          <blockquote class="about-editorial__quote">
+          <blockquote class="about-editorial__quote about-editorial__quote--white">
             Мы&nbsp;верим, что настоящую красоту не&nbsp;всегда нужно создавать&nbsp;— иногда достаточно позволить природе сделать это самой.
           </blockquote>
 
           <div class="about-editorial__actions">
-            <a href="/booking" class="btn btn--primary">Выбрать даты отдыха</a>
+            <a href="/booking" class="btn btn--primary">Выбрать даты</a>
             <a href="/photogallery" class="btn btn--outline">Смотреть фотогалерею</a>
           </div>
         </article>
@@ -90,7 +126,8 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <section class="section section--sand">
+  <!-- СЕКЦИЯ 3: КЛЮЧЕВЫЕ ФАКТЫ -->
+  <section class="section">
     <div class="container">
       <div class="about-facts">
         <div class="about-fact">
@@ -137,6 +174,9 @@ const breadcrumbs = [
       font-weight: 500;
       color: #1c241e;
     }
+    .about-editorial__quote--white {
+      background: #fff;
+    }
     .about-editorial__actions {
       display: flex;
       flex-wrap: wrap;
@@ -154,6 +194,9 @@ const breadcrumbs = [
       border: 1px solid rgba(28, 36, 30, 0.1);
       aspect-ratio: 4 / 3;
     }
+    .about-editorial__photo--tall {
+      aspect-ratio: 4 / 3.4;
+    }
     .about-editorial__photo img {
       width: 100%;
       height: 100%;
@@ -167,8 +210,8 @@ const breadcrumbs = [
       gap: 24px;
     }
     .about-fact {
-      background: #fff;
-      border: 1px solid rgba(28, 36, 30, 0.1);
+      background: #f6f3ec;
+      border: 1px solid rgba(28, 36, 30, 0.08);
       border-radius: 16px;
       padding: 28px 26px;
     }

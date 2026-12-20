@@ -198,14 +198,14 @@ export const FALLBACK_HOUSES: HouseItem[] = [
     utp_bullets: [
       "Дровяной камин",
       "2 санузла и халаты",
-      "Терраса и пергола"
+      "Терраса и мангальная зона"
     ],
     highlights: [
       "130 м² · 6 основных + 2 доп. места (до 8 гостей)",
       "Двусветная гостиная с настоящим дровяным камином",
       "2 изолированные спальни на 2 этаже + комната на 1 этаже",
       "2 санузла, махровые халаты, посудомоечная и стиральная машины",
-      "Крытая пергола с мангальной зоной и обеденным столом",
+      "Собственная уличная мангальная зона с шампурами и решёткой",
       "Завтрак включён в стоимость проживания"
     ],
     amenities: [
@@ -214,29 +214,36 @@ export const FALLBACK_HOUSES: HouseItem[] = [
       "Два санузла (душ + отдельный санузел на 2 этаже)",
       "Халаты, тапочки, фен, косметические принадлежности",
       "Полноразмерная кухня с посудой на 8 персон",
-      "Крытая пергола и мангальная зона у дома"
+      "Терраса и уличная мангальная зона у дома"
     ],
     photos: [
       { src: "/assets/images/barn130-winter-day.jpg", alt: "Коттеджи Барн-хаус 130 зимой днём с дымоходом камина и террасой" },
       { src: "/assets/images/barn130-winter-evening.jpg", alt: "Панорамный фасад коттеджа Барн-хаус 130 в вечерних огнях" },
-      { src: "/assets/images/house-living-top.jpg", alt: "Двусветная гостиная с камином в Барн-хаус 130" },
-      { src: "/assets/images/house-second-floor.jpg", alt: "Второй этаж и спальни Барн-хаус 130" },
-      { src: "/assets/images/house-bedroom-loft.jpg", alt: "Изолированная спальня в Барн-хаус 130" },
-      { src: "/assets/images/house-pergola.jpg", alt: "Барн-хаус 130 с крытой перголой и мангалом" },
       { src: "/assets/images/barn130-lights.jpg", alt: "Вечерний вид на Барн-хаус 130 и праздничную ель" },
-      { src: "/assets/images/house-kitchen.jpg", alt: "Кухонная зона Барн-хаус 130" },
-      { src: "/assets/images/house-bathroom.jpg", alt: "Санузел в Барн-хаус 130" }
+      { src: "/assets/images/barn130-pine-evening.jpg", alt: "Коттедж Барн-хаус 130 среди светящихся сосен" },
+      { src: "/assets/images/barn130-kitchen-partial.jpg", alt: "Новогодний интерьер и часть кухни в Барн-хаус 130" }
     ],
     seo: {
       title: "Барн-хаус 130 с камином (до 8 гостей) — снять коттедж под Самарой | База отдыха «Бриз»",
-      description: "Просторный двухэтажный коттедж Барн-хаус 130 м² на берегу Волги в Курумоче: до 8 гостей, дровяной камин, 2 санузла, крытая пергола с мангалом, завтрак включён, от 12 000 ₽/сутки.",
+      description: "Просторный двухэтажный коттедж Барн-хаус 130 м² на берегу Волги в Курумоче: до 8 гостей, дровяной камин, 2 санузла, мангальная зона, завтрак включён, от 12 000 ₽/сутки.",
       h1: "Коттедж «Барн-хаус», 130",
-      hero_subtitle: "130 м² · до 8 гостей · дровяной камин · 2 санузла · крытая пергола с мангалом"
+      hero_subtitle: "130 м² · до 8 гостей · дровяной камин · 2 санузла · мангальная зона у дома"
     }
   }
 ];
 
 export const FALLBACK_SERVICES: ServiceItem[] = [
+  {
+    slug: "russkaya-banya",
+    title: "Русская баня и сибирский банный чан",
+    category: "spa",
+    category_label: "Баня и SPA",
+    price_label: "от 3 000 ₽ / 2 часа",
+    description: "Уютная баня на берёзовых дровах с мягким паром, ароматными вениками и чаепитием в комнате отдыха — идеально в паре с горячим сибирским чаном.",
+    image: "/assets/images/banya-chan.jpg?v=2",
+    alt: "Русская баня и сибирский банный чан на деревянном настиле у Волги",
+    featured_on_home: true
+  },
   {
     slug: "sibirskiy-chan",
     title: "Сибирский банный чан на дровах",
@@ -244,30 +251,8 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     category_label: "Баня и SPA",
     price_label: "5 000 ₽ / 3 часа",
     description: "Парение под открытым небом среди сосен с хвойным или цитрусовым запариванием. Вода прогревается до комфортных 38–42 °C на берёзовых дровах.",
-    image: "/assets/images/banya-chan.jpg?v=2",
-    alt: "Сибирский банный чан на дровах в сосновом лесу",
-    featured_on_home: true
-  },
-  {
-    slug: "russkaya-banya",
-    title: "Русская баня на дровах",
-    category: "spa",
-    category_label: "Баня и SPA",
-    price_label: "от 3 000 ₽ / 2 часа",
-    description: "Уютная баня на берёзовых дровах с мягким паром, ароматными вениками и чаепитием в комнате отдыха — идеально в паре с горячим сибирским чаном.",
-    image: "/assets/images/banya-chan.jpg?v=2",
-    alt: "Русская баня на дровах на базе отдыха Бриз",
-    featured_on_home: true
-  },
-  {
-    slug: "kupel-u-terrasy",
-    title: "Подогреваемая купель у террасы",
-    category: "spa",
-    category_label: "Баня и SPA",
-    price_label: "4 500 ₽ / сеанс",
-    description: "Тёплая купель на свежем воздухе для вечернего расслабления после прогулок по Волге или контрастных процедур после парной.",
     image: "/assets/images/service-kupel.jpg?v=2",
-    alt: "Подогреваемая купель у террасы коттеджа",
+    alt: "Сибирский банный чан на дровах в вечерних гирляндах среди сосен",
     featured_on_home: true
   },
   {
@@ -298,17 +283,17 @@ export const FALLBACK_GALLERY: GalleryItem[] = [
   { src: "/assets/images/hero-winter.jpg", alt: "Вечерние барнхаусы базы отдыха Бриз зимой", title: "Зимние барнхаусы в сосновом лесу", category: "winter", category_label: "Зима" },
   { src: "/assets/images/aerial-winter.jpg", alt: "Панорама базы отдыха Бриз с высоты птичьего полёта", title: "Первая линия Волги с высоты", category: "territory", category_label: "Территория" },
   { src: "/assets/images/philosophy-volga-wide.jpg", alt: "Вид на сосновый лес и берег Волги", title: "Тишина волжского берега", category: "territory", category_label: "Территория" },
-  { src: "/assets/images/banya-chan.jpg", alt: "Сибирский банный чан на дровах среди сосен", title: "Сибирский чан на дровах", category: "banya", category_label: "Баня и чан" },
-  { src: "/assets/images/service-banya.jpg", alt: "Русская баня на дровах на базе отдыха Бриз", title: "Русская баня на дровах", category: "banya", category_label: "Баня и чан" },
-  { src: "/assets/images/service-kupel.jpg", alt: "Подогреваемая купель у террасы", title: "Подогреваемая купель", category: "banya", category_label: "Баня и чан" },
+  { src: "/assets/images/banya-chan.jpg?v=2", alt: "Русская баня и сибирский банный чан на берегу Волги", title: "Баня и сибирский чан", category: "banya", category_label: "Баня и чан" },
+  { src: "/assets/images/service-kupel.jpg?v=2", alt: "Сибирский банный чан на дровах в вечерних гирляндах", title: "Сибирский чан в вечерних огнях", category: "banya", category_label: "Баня и чан" },
   { src: "/assets/images/house-exterior-5.jpg", alt: "Коттедж Барн-Хаус 70 снаружи", title: "Барн-Хаус 70 — фасад", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/house-living-window.jpg", alt: "Гостиная с панорамным окном Барн-Хаус 70", title: "Панорамная гостиная Барн 70", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/house-bedroom-1.jpg", alt: "Спальня первого этажа Барн-Хаус 70", title: "Спальня в Барн 70", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/house-mezzanine.jpg", alt: "Мансарда Барн-Хаус 70", title: "Уютная мансарда Барн 70", category: "barn-70", category_label: "Барн 70" },
-  { src: "/assets/images/house-pergola.jpg", alt: "Барн-хаус 130 с крытой перголой", title: "Барн-хаус 130 и пергола", category: "barn-130", category_label: "Барн 130" },
-  { src: "/assets/images/house-living-top.jpg", alt: "Двусветная гостиная с камином Барн-хаус 130", title: "Гостиная с камином Барн 130", category: "barn-130", category_label: "Барн 130" },
-  { src: "/assets/images/house-second-floor.jpg", alt: "Второй этаж Барн-хаус 130", title: "Второй этаж Барн 130", category: "barn-130", category_label: "Барн 130" },
-  { src: "/assets/images/house-bedroom-loft.jpg", alt: "Изолированная спальня Барн-хаус 130", title: "Спальня Барн 130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/house-pergola.jpg", alt: "Крытая пергола у коттеджа Барн-Хаус 70", title: "Пергола Барн 70", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/house-living-top.jpg", alt: "Гостиная Барн-Хаус 70 вид сверху", title: "Гостиная Барн 70", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/house-second-floor.jpg", alt: "Второй этаж и мансарда Барн-Хаус 70", title: "Второй этаж Барн 70", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/house-bedroom-loft.jpg", alt: "Спальня Барн-Хаус 70", title: "Спальня Барн 70", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn130-kitchen-partial.jpg", alt: "Новогодний интерьер и часть кухни в Барн-хаус 130", title: "Кухня Барн-хаус 130", category: "barn-130", category_label: "Барн 130" },
   { src: "/assets/images/real-terrace.jpg", alt: "Терраса с видом на сосновый лес", title: "Утренний кофе на террасе", category: "territory", category_label: "Территория" },
   { src: "/assets/images/service-sup.jpg", alt: "Прогулки на SUP-бордах по Волге", title: "Летние прогулки на SUP-бордах", category: "summer", category_label: "Лето" },
   { src: "/assets/images/winter-active.jpg", alt: "Вечерняя зимняя аллея базы отдыха Бриз в огнях", title: "Вечерняя аллея в огнях", category: "winter", category_label: "Зима" },
