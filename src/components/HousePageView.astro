@@ -31,15 +31,15 @@ const schemas = [
   title={house.seo.title}
   description={house.seo.description}
   canonicalPath={`/${house.slug}`}
-  ogImage={house.photos[0]?.src}
+  ogImage={house.photos[1]?.src || house.photos[0]?.src}
   activeNav={house.slug}
   schemas={schemas}
 >
   <InnerPageHero
     title={house.seo.h1}
     subtitle={house.seo.hero_subtitle}
-    imageSrc={house.photos[0]?.src || "/assets/images/hero-winter.jpg"}
-    imageAlt={house.photos[0]?.alt || house.name}
+    imageSrc={house.photos[1]?.src || house.photos[0]?.src || "/assets/images/hero-winter.jpg"}
+    imageAlt={house.photos[1]?.alt || house.photos[0]?.alt || house.name}
     breadcrumbs={breadcrumbs}
   >
     <BookingStrip roomTypeId={house.kontur_room_type_id} buttonLabel={`Забронировать ${house.short_name}`} />

@@ -118,7 +118,7 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
             <div class="ny-date-row">
               <div class="ny-date-row__period">
                 <strong>Рождественские каникулы · 3–8&nbsp;янв</strong>
-                <span>Сибирский чан, баня, лыжня прямо от&nbsp;базы</span>
+                <span>Каток, прогулки по&nbsp;лесу, баня и&nbsp;чан по&nbsp;записи</span>
               </div>
               <div class="ny-date-row__price">
                 <strong>от&nbsp;27&nbsp;000&nbsp;₽</strong>
@@ -269,23 +269,15 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
 
     <div class="gallery-fullbleed">
       <div class="bento-gallery">
-        <div class="bento-item bento-item--tall" data-lightbox-src="/assets/images/hero-winter.jpg" data-lightbox-caption="Территория и барнхаусы в сумерках">
-          <img src="/assets/images/hero-winter.jpg" alt="Вечерние барнхаусы Бриза в огнях" loading="lazy" />
-          <span class="bento-item__caption">Территория и&nbsp;барнхаусы в&nbsp;сумерках</span>
-          <div class="shop-tag shop-tag--left" style="left:18%;top:56%;">
+        <div class="bento-item bento-item--tall" data-lightbox-src="/assets/images/barn130-winter-evening.jpg" data-lightbox-caption="«Барн-хаус», 130 в вечерних огнях">
+          <img src="/assets/images/barn130-winter-evening.jpg" alt="Вечерний фасад коттеджа Барн-хаус 130 в огнях" loading="lazy" />
+          <span class="bento-item__caption">«Барн-хаус», 130 в&nbsp;сумерках</span>
+          <div class="shop-tag shop-tag--left" style="left:36%;top:52%;">
             <button type="button" class="shop-tag__dot" aria-label="Подробнее про Барн 130">+</button>
             <div class="shop-tag__popover">
               <span class="shop-tag__title">«Барн-хаус», 130</span>
-              <span class="shop-tag__meta">Камин, 3&nbsp;спальни, 6+2&nbsp;гостей · от&nbsp;11&nbsp;500&nbsp;₽</span>
+              <span class="shop-tag__meta">Камин, 3&nbsp;спальни, 6+2&nbsp;гостей · от&nbsp;{barn130.price_from.toLocaleString("ru-RU")}&nbsp;₽</span>
               <a href="/barn-130" class="shop-tag__cta">К&nbsp;дому →</a>
-            </div>
-          </div>
-          <div class="shop-tag" style="left:51%;top:80%;">
-            <button type="button" class="shop-tag__dot" aria-label="Подробнее про беседку и мангал">+</button>
-            <div class="shop-tag__popover">
-              <span class="shop-tag__title">Гриль-пергола у&nbsp;дома</span>
-              <span class="shop-tag__meta">Шампуры и&nbsp;решётка у&nbsp;каждого коттеджа</span>
-              <a href="/services" class="shop-tag__cta">К&nbsp;услугам →</a>
             </div>
           </div>
         </div>
@@ -303,10 +295,10 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
           </div>
         </div>
 
-        <div class="bento-item" data-lightbox-src="/assets/images/banya-chan.jpg" data-lightbox-caption="Сибирский чан на дровах">
-          <img src="/assets/images/banya-chan.jpg" alt="Сибирский банный чан на дровах" loading="lazy" />
-          <span class="bento-item__caption">Сибирский чан на&nbsp;дровах</span>
-          <div class="shop-tag" style="left:48%;top:54%;">
+        <div class="bento-item" data-lightbox-src="/assets/images/banya-chan.jpg" data-lightbox-caption="Баня и сибирский чан на дровах">
+          <img src="/assets/images/banya-chan.jpg" alt="Баня и сибирский банный чан на дровах на берегу Волги" loading="lazy" />
+          <span class="bento-item__caption">Баня и&nbsp;сибирский чан</span>
+          <div class="shop-tag" style="left:68%;top:60%;">
             <button type="button" class="shop-tag__dot" aria-label="Подробнее про банный чан">+</button>
             <div class="shop-tag__popover">
               <span class="shop-tag__title">Сибирский банный чан</span>
@@ -316,14 +308,14 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
           </div>
         </div>
 
-        <div class="bento-item bento-item--tall" data-lightbox-src="/assets/images/house-exterior-5.jpg" data-lightbox-caption="Коттедж среди сосен">
-          <img src="/assets/images/house-exterior-5.jpg" alt="Реальный фасад коттеджа среди сосен" loading="lazy" />
-          <span class="bento-item__caption">Коттедж среди сосен</span>
+        <div class="bento-item bento-item--tall" data-lightbox-src="/assets/images/house-exterior-5.jpg" data-lightbox-caption="«Барн-Хаус», 70 среди сосен">
+          <img src="/assets/images/house-exterior-5.jpg" alt="Реальный фасад коттеджа Барн-Хаус 70 среди сосен" loading="lazy" />
+          <span class="bento-item__caption">«Барн-Хаус», 70 среди сосен</span>
           <div class="shop-tag shop-tag__popover--down" style="left:50%;top:48%;">
             <button type="button" class="shop-tag__dot" aria-label="Подробнее про Барн 70">+</button>
             <div class="shop-tag__popover">
               <span class="shop-tag__title">«Барн-Хаус», 70</span>
-              <span class="shop-tag__meta">4+1&nbsp;места, 2&nbsp;спальни · от&nbsp;8&nbsp;000&nbsp;₽ / ночь</span>
+              <span class="shop-tag__meta">4+1&nbsp;места, 2&nbsp;спальни · от&nbsp;{barn70.price_from.toLocaleString("ru-RU")}&nbsp;₽ / ночь</span>
               <a href="/barn-70" class="shop-tag__cta">К&nbsp;Барн&nbsp;70 →</a>
             </div>
           </div>
@@ -334,9 +326,9 @@ const schemas = [buildResortSchema(settings), buildFaqSchema(faq)];
           <span class="bento-item__caption">Индивидуальная пергола</span>
         </div>
 
-        <div class="bento-item" data-lightbox-src="/assets/images/winter-active.jpg" data-lightbox-caption="Баня и зимний прокат">
-          <img src="/assets/images/winter-active.jpg" alt="Русская баня и прокат лыж и коньков" loading="lazy" />
-          <span class="bento-item__caption">Баня и&nbsp;зимний прокат</span>
+        <div class="bento-item" data-lightbox-src="/assets/images/winter-active.jpg" data-lightbox-caption="Зимняя аллея базы отдыха в огнях">
+          <img src="/assets/images/winter-active.jpg" alt="Вечерняя зимняя аллея и барнхаусы базы отдыха Бриз" loading="lazy" />
+          <span class="bento-item__caption">Зимняя аллея в&nbsp;огнях</span>
         </div>
       </div>
     </div>

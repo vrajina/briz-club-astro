@@ -164,11 +164,13 @@ export const FALLBACK_HOUSES: HouseItem[] = [
       "Индивидуальная мангальная зона и уличная мебель на террасе"
     ],
     photos: [
-      { src: "/assets/images/house-exterior-5.jpg", alt: "Фасад коттеджа Барн-Хаус 70 в сосновом лесу базы отдыха Бриз" },
+      { src: "/assets/images/barn70-winter-day.jpg", alt: "Фасад коттеджа Барн-Хаус 70 днём зимой" },
+      { src: "/assets/images/barn70-winter-evening.jpg", alt: "Коттедж Барн-Хаус 70 зимой в вечерней подсветке среди сосен" },
       { src: "/assets/images/house-living-window.jpg", alt: "Панорамная гостиная в Барн-Хаус 70" },
       { src: "/assets/images/house-kitchen.jpg", alt: "Кухня-гостиная с полным оснащением в Барн-Хаус 70" },
       { src: "/assets/images/house-bedroom-1.jpg", alt: "Спальня на первом этаже Барн-Хаус 70" },
       { src: "/assets/images/house-mezzanine.jpg", alt: "Уютная мансарда второго этажа Барн-Хаус 70" },
+      { src: "/assets/images/house-exterior-5.jpg", alt: "Фасад коттеджа Барн-Хаус 70 в сосновом лесу базы отдыха Бриз" },
       { src: "/assets/images/house-bathroom.jpg", alt: "Санузел с душем и стиральной машиной в Барн-Хаус 70" },
       { src: "/assets/images/real-terrace.jpg", alt: "Терраса и зона отдыха у дома Барн-Хаус 70" }
     ],
@@ -215,13 +217,15 @@ export const FALLBACK_HOUSES: HouseItem[] = [
       "Крытая пергола и мангальная зона у дома"
     ],
     photos: [
-      { src: "/assets/images/house-pergola.jpg", alt: "Барн-хаус 130 с крытой перголой и мангалом" },
+      { src: "/assets/images/barn130-winter-day.jpg", alt: "Коттеджи Барн-хаус 130 зимой днём с дымоходом камина и террасой" },
+      { src: "/assets/images/barn130-winter-evening.jpg", alt: "Панорамный фасад коттеджа Барн-хаус 130 в вечерних огнях" },
       { src: "/assets/images/house-living-top.jpg", alt: "Двусветная гостиная с камином в Барн-хаус 130" },
       { src: "/assets/images/house-second-floor.jpg", alt: "Второй этаж и спальни Барн-хаус 130" },
       { src: "/assets/images/house-bedroom-loft.jpg", alt: "Изолированная спальня в Барн-хаус 130" },
+      { src: "/assets/images/house-pergola.jpg", alt: "Барн-хаус 130 с крытой перголой и мангалом" },
+      { src: "/assets/images/barn130-lights.jpg", alt: "Вечерний вид на Барн-хаус 130 и праздничную ель" },
       { src: "/assets/images/house-kitchen.jpg", alt: "Кухонная зона Барн-хаус 130" },
-      { src: "/assets/images/house-bathroom.jpg", alt: "Санузел в Барн-хаус 130" },
-      { src: "/assets/images/hero-winter.jpg", alt: "Зимний вид на коттеджи Барн-хаус 130" }
+      { src: "/assets/images/house-bathroom.jpg", alt: "Санузел в Барн-хаус 130" }
     ],
     seo: {
       title: "Барн-хаус 130 с камином (до 8 гостей) — снять коттедж под Самарой | База отдыха «Бриз»",
@@ -246,13 +250,13 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
   },
   {
     slug: "russkaya-banya",
-    title: "Русская баня с панорамным окном",
+    title: "Русская баня на дровах",
     category: "spa",
     category_label: "Баня и SPA",
     price_label: "от 3 000 ₽ / 2 часа",
-    description: "Парная на берёзовых дровах с мягким паром, панорамным видом на хвойный лес, комнатой отдыха, душем и ароматными вениками.",
+    description: "Уютная баня на берёзовых дровах с мягким паром, ароматными вениками и чаепитием в комнате отдыха — идеально в паре с горячим сибирским чаном.",
     image: "/assets/images/service-banya.jpg",
-    alt: "Русская баня на дровах с панорамным окном",
+    alt: "Русская баня на дровах на базе отдыха Бриз",
     featured_on_home: true
   },
   {
@@ -268,13 +272,13 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
   },
   {
     slug: "winter-rental",
-    title: "Прокат лыж, коньков и тюбингов",
+    title: "Каток, прокат коньков и тюбингов",
     category: "winter",
     category_label: "Зима",
     price_label: "от 300 ₽ / час",
-    description: "Проложенная лыжня по сосновому лесу, тюбинги для детей и взрослых, зимние прогулки по тихому берегу волжской протоки.",
+    description: "Каток на территории, тюбинги для детей и взрослых, зимние прогулки по снежному сосновому лесу и тихому берегу волжской протоки.",
     image: "/assets/images/winter-active.jpg",
-    alt: "Зимний прокат лыж и тюбингов на базе отдыха Бриз",
+    alt: "Зимний отдых, каток и прокат коньков и тюбингов на базе отдыха Бриз",
     featured_on_home: true
   },
   {
@@ -306,7 +310,7 @@ export const FALLBACK_GALLERY: GalleryItem[] = [
   { src: "/assets/images/aerial-winter.jpg", alt: "Панорама базы отдыха Бриз с высоты птичьего полёта", title: "Первая линия Волги с высоты", category: "territory", category_label: "Территория" },
   { src: "/assets/images/philosophy-volga-wide.jpg", alt: "Вид на сосновый лес и берег Волги", title: "Тишина волжского берега", category: "territory", category_label: "Территория" },
   { src: "/assets/images/banya-chan.jpg", alt: "Сибирский банный чан на дровах среди сосен", title: "Сибирский чан на дровах", category: "banya", category_label: "Баня и чан" },
-  { src: "/assets/images/service-banya.jpg", alt: "Русская баня с панорамным окном", title: "Русская баня на дровах", category: "banya", category_label: "Баня и чан" },
+  { src: "/assets/images/service-banya.jpg", alt: "Русская баня на дровах на базе отдыха Бриз", title: "Русская баня на дровах", category: "banya", category_label: "Баня и чан" },
   { src: "/assets/images/service-kupel.jpg", alt: "Подогреваемая купель у террасы", title: "Подогреваемая купель", category: "banya", category_label: "Баня и чан" },
   { src: "/assets/images/house-exterior-5.jpg", alt: "Коттедж Барн-Хаус 70 снаружи", title: "Барн-Хаус 70 — фасад", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/house-living-window.jpg", alt: "Гостиная с панорамным окном Барн-Хаус 70", title: "Панорамная гостиная Барн 70", category: "barn-70", category_label: "Барн 70" },
@@ -318,7 +322,23 @@ export const FALLBACK_GALLERY: GalleryItem[] = [
   { src: "/assets/images/house-bedroom-loft.jpg", alt: "Изолированная спальня Барн-хаус 130", title: "Спальня Барн 130", category: "barn-130", category_label: "Барн 130" },
   { src: "/assets/images/real-terrace.jpg", alt: "Терраса с видом на сосновый лес", title: "Утренний кофе на террасе", category: "territory", category_label: "Территория" },
   { src: "/assets/images/service-sup.jpg", alt: "Прогулки на SUP-бордах по Волге", title: "Летние прогулки на SUP-бордах", category: "summer", category_label: "Лето" },
-  { src: "/assets/images/winter-active.jpg", alt: "Зимний отдых и лыжи в сосновом лесу", title: "Зимние прогулки и лыжи", category: "winter", category_label: "Зима" }
+  { src: "/assets/images/winter-active.jpg", alt: "Вечерняя зимняя аллея базы отдыха Бриз в огнях", title: "Вечерняя аллея в огнях", category: "winter", category_label: "Зима" },
+  { src: "/assets/images/barn70-winter-evening.jpg", alt: "Барн-Хаус 70 зимой в вечерней подсветке с ёлкой", title: "Барн-Хаус 70 — зимний вечер", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-winter-day.jpg", alt: "Фасад коттеджа Барн-Хаус 70 днём среди заснеженных сосен", title: "Барн-Хаус 70 — зимний день", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-lights.jpg", alt: "Вечерние коттеджи Барн-Хаус 70 с тёплым светом", title: "Огни Барн-Хаусов 70", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-tree-evening.jpg", alt: "Наряженная ель у крыльца Барн-Хаус 70", title: "Ель у Барн-Хаус 70", category: "winter", category_label: "Зима" },
+  { src: "/assets/images/barn130-winter-evening.jpg", alt: "Вечерний панорамный фасад коттеджа Барн-хаус 130", title: "Барн-хаус 130 — зимний вечер", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-winter-day.jpg", alt: "Большие коттеджи Барн-хаус 130 с трубой камина зимой", title: "Барн-хаус 130 — зимний день", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-lights.jpg", alt: "Барн-хаус 130 в вечерней иллюминации", title: "Подсветка Барн-хауса 130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-pine-evening.jpg", alt: "Коттедж Барн-хаус 130 среди светящихся сосен", title: "Барн-хаус 130 среди сосен", category: "winter", category_label: "Зима" },
+  { src: "/assets/images/banya-venik.jpg", alt: "Дубовый веник и банные принадлежности в бане Бриз", title: "Веники и пар в бане", category: "banya", category_label: "Баня и чан" },
+  { src: "/assets/images/banya-tea.jpg", alt: "Чаепитие в комнате отдыха после бани", title: "Травяной чай после бани", category: "banya", category_label: "Баня и чан" },
+  { src: "/assets/images/territory-arch.jpg", alt: "Праздничная фотозона-арка с логотипом Бриз и креслами", title: "Зимняя фотозона «Бриз»", category: "winter", category_label: "Зима" },
+  { src: "/assets/images/territory-alley.jpg", alt: "Заснеженная аллея базы отдыха Бриз с вечерними огнями", title: "Вечерняя прогулка по базе", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-admin.jpg", alt: "Здание администрации и навигационная стела базы Бриз", title: "Администрация и навигация", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-reception.jpg", alt: "Уютный ресепшен базы отдыха Бриз", title: "Ресепшен базы «Бриз»", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-neon.jpg", alt: "Светящаяся вывеска Бриз и новогодняя ель", title: "Вывеска «Бриз» зимой", category: "winter", category_label: "Зима" },
+  { src: "/assets/images/service-games.jpg", alt: "Коллекция настольных игр на ресепшене базы Бриз", title: "Настольные игры для гостей", category: "territory", category_label: "Территория" }
 ];
 
 export const FALLBACK_FAQ: FaqItem[] = [
@@ -355,6 +375,11 @@ export const FALLBACK_FAQ: FaqItem[] = [
   {
     question: "Какие даты доступны на Новый год 2027 и январские каникулы?",
     answer: "Основной праздничный заезд — с 31 декабря по 3 января, рождественские каникулы — с 3 по 8 января. Актуальную занятость и стоимость по каждому барнхаусу можно посмотреть в режиме реального времени на странице /booking.",
+    page_slug: "new-year"
+  },
+  {
+    question: "Включены ли баня и сибирский чан в новогоднее проживание?",
+    answer: "Баня и сибирский чан оплачиваются отдельно и требуют предварительного бронирования у администратора: на всю территорию базы они в единственном экземпляре, поэтому на праздничные даты рекомендуем закрепить удобное время сразу при бронировании коттеджа.",
     page_slug: "new-year"
   }
 ];

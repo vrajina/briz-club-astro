@@ -19,6 +19,16 @@ const STATIC_ROUTES = [
 ];
 
 export const GET: APIRoute = async () => {
+  if (process.env.IS_STAGING === "true") {
+    return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n', {
+      headers: {
+        "Content-Type": "application/xml; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    });
+  }
+
   const settings = await getSiteSettings();
   const baseUrl = settings.site_url.replace(/\/$/, "");
   const lastmod = new Date().toISOString().slice(0, 10);

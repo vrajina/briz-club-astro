@@ -46,10 +46,12 @@ export const GET: APIRoute = async () => {
     ""
   ];
 
+  const isStaging = process.env.IS_STAGING === "true";
   return new Response(lines.join("\n"), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600"
+      "Cache-Control": isStaging ? "no-store" : "public, max-age=3600",
+      ...(isStaging ? { "X-Robots-Tag": "noindex, nofollow" } : {})
     }
   });
 };

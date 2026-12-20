@@ -23,12 +23,18 @@ const {
   schemas = []
 } = Astro.props;
 
+const isStaging = process.env.IS_STAGING === "true";
+if (isStaging) {
+  Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+}
+
 const settings = await getSiteSettings();
-const baseUrl = settings.site_url.replace(/\/$/, "");
+const baseUrl = (isStaging && process.env.PUBLIC_SITE_URL ? process.env.PUBLIC_SITE_URL : settings.site_url).replace(/\/$/, "");
 const cleanPath = canonicalPath === "/" ? "/" : canonicalPath.replace(/\/+$/, "");
 const canonicalUrl = `${baseUrl}${cleanPath}`;
 const fullOgImage = ogImage.startsWith("http") ? ogImage : `${baseUrl}${ogImage}`;
-const ymId = settings.yandex_metrika_id || "93154641";
+const effectiveRobots = isStaging ? "noindex,nofollow" : robots;
+const ymId = isStaging ? "" : (settings.yandex_metrika_id || "93154641");
 ---
 
 <!DOCTYPE html>
@@ -38,7 +44,7 @@ const ymId = settings.yandex_metrika_id || "93154641";
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content={robots} />
+  <meta name="robots" content={effectiveRobots} />
   <link rel="canonical" href={canonicalUrl} />
 
   <meta property="og:type" content="website" />
@@ -52,10 +58,10 @@ const ymId = settings.yandex_metrika_id || "93154641";
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  {settings.yandex_webmaster_code && (
+  {!isStaging && settings.yandex_webmaster_code && (
     <meta name="yandex-verification" content={settings.yandex_webmaster_code} />
   )}
-  {settings.google_verification_code && (
+  {!isStaging && settings.google_verification_code && (
     <meta name="google-site-verification" content={settings.google_verification_code} />
   )}
 

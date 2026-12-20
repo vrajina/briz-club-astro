@@ -119,6 +119,7 @@ export async function getHouses(): Promise<HouseItem[]> {
       housePhotos.push({ src, alt });
     };
 
+    // 1. Сначала явные превью-фото из Directus (если заданы в админке), затем базовые фото дома (1-е — зимний день, 2-е — зимний вечер), затем доп. фото из Gallery
     if ("preview_photo_1" in item && item.preview_photo_1) {
       addPhoto(resolveMediaUrl(item.preview_photo_1, null), `${item.name || base.name} — главное превью`);
     }
@@ -126,16 +127,14 @@ export async function getHouses(): Promise<HouseItem[]> {
       addPhoto(resolveMediaUrl(item.preview_photo_2, null), `${item.name || base.name} — превью`);
     }
 
-    // Подтягиваем фото дома из коллекции Gallery (по category === slug дома)
+    for (const bp of base.photos) {
+      addPhoto(bp.src, bp.alt);
+    }
+
     for (const g of gallery) {
       if (g.category === base.slug) {
         addPhoto(g.src, g.alt || g.title || base.name);
       }
-    }
-
-    // Дополняем базовыми фото, чтобы в слайдере всегда было минимум 4-6 кадров
-    for (const bp of base.photos) {
-      addPhoto(bp.src, bp.alt);
     }
 
     return {
@@ -195,7 +194,7 @@ export async function getServices(category?: ServiceItem["category"]): Promise<S
 export async function getGallery(): Promise<GalleryItem[]> {
   const remote = await fetchDirectus<Array<{ title?: string; alt?: string; category?: string; photo?: string; image?: string }>>("/items/gallery?sort=sort");
   if (!remote || remote.length === 0) return FALLBACK_GALLERY;
-  return remote
+  const fromDirectus = remote
     .filter((item) => item.photo || item.image)
     .map((item) => {
       const cat = (item.category || "territory") as GalleryItem["category"];
@@ -207,6 +206,9 @@ export async function getGallery(): Promise<GalleryItem[]> {
         category_label: CATEGORY_LABELS[cat] || "Территория"
       };
     });
+  const seen = new Set(fromDirectus.map((i) => i.src));
+  const extras = FALLBACK_GALLERY.filter((i) => !seen.has(i.src));
+  return [...fromDirectus, ...extras];
 }
 
 export async function getFaq(pageSlug?: string): Promise<FaqItem[]> {
