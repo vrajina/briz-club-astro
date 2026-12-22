@@ -309,7 +309,6 @@ export const FALLBACK_GALLERY: GalleryItem[] = [
   { src: "/assets/images/territory-arch.jpg", alt: "Праздничная фотозона-арка с логотипом Бриз и креслами", title: "Зимняя фотозона «Бриз»", category: "winter", category_label: "Зима" },
   { src: "/assets/images/territory-alley.jpg", alt: "Заснеженная аллея базы отдыха Бриз с вечерними огнями", title: "Вечерняя прогулка по базе", category: "territory", category_label: "Территория" },
   { src: "/assets/images/territory-admin.jpg", alt: "Здание администрации и навигационная стела базы Бриз", title: "Администрация и навигация", category: "territory", category_label: "Территория" },
-  { src: "/assets/images/territory-reception.jpg", alt: "Уютный ресепшен базы отдыха Бриз", title: "Ресепшен базы «Бриз»", category: "territory", category_label: "Территория" },
   { src: "/assets/images/territory-neon.jpg", alt: "Светящаяся вывеска Бриз и новогодняя ель", title: "Вывеска «Бриз» зимой", category: "winter", category_label: "Зима" },
   { src: "/assets/images/service-games.jpg", alt: "Коллекция настольных игр на ресепшене базы Бриз", title: "Настольные игры для гостей", category: "territory", category_label: "Территория" }
 ];
