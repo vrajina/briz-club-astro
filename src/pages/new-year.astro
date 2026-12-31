@@ -3,10 +3,24 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import InnerPageHero from "../components/InnerPageHero.astro";
 import BookingStrip from "../components/BookingStrip.astro";
 import FaqBlock from "../components/FaqBlock.astro";
-import { getFaq, getSiteSettings } from "../lib/directus";
+import { getFaq, getHouses, getSiteSettings } from "../lib/directus";
 import { buildBreadcrumbSchema, buildFaqSchema, buildNewYearEventSchema } from "../lib/seo";
 
-const [settings, faq] = await Promise.all([getSiteSettings(), getFaq("new-year")]);
+const [settings, houses, faq] = await Promise.all([getSiteSettings(), getHouses(), getFaq("new-year")]);
+const barn70 = houses.find((h) => h.slug === "barn-70") || houses[0];
+const barn130 = houses.find((h) => h.slug === "barn-130") || houses[1] || houses[0];
+
+const chunkPairs = <T,>(arr: T[], maxItems = 6): T[][] => {
+  const sliced = arr.slice(0, maxItems);
+  const out: T[][] = [];
+  for (let i = 0; i < sliced.length; i += 2) {
+    out.push(sliced.slice(i, i + 2));
+  }
+  return out;
+};
+
+const barn70Slides = chunkPairs(barn70.photos, 6);
+const barn130Slides = chunkPairs(barn130.photos, 6);
 
 const breadcrumbs = [
   { name: "Главная", url: "/" },
@@ -103,14 +117,19 @@ const schemas = [
         <article class="house-card">
           <div class="house-slider" data-slider>
             <div class="house-slider__track">
-              <div class="house-slider__slide">
-                <img src="/assets/images/barn70-winter-day.jpg" alt="Барн-Хаус 70 днём среди сосен" loading="lazy" />
-                <img src="/assets/images/barn70-winter-evening.jpg" alt="Барн-Хаус 70 зимой в вечерних огнях" loading="lazy" />
-              </div>
-              <div class="house-slider__slide">
-                <img src="/assets/images/house-bedroom-1.jpg" alt="Спальня на первом этаже Барн-Хаус 70" loading="lazy" />
-                <img src="/assets/images/house-mezzanine.jpg" alt="Мансардный второй этаж Барн-Хаус 70" loading="lazy" />
-              </div>
+              {barn70Slides.map((pair) => (
+                <div class="house-slider__slide">
+                  {pair.map((photo) => (
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      data-lightbox-src={photo.src}
+                      data-lightbox-caption={`${barn70.name} — ${photo.alt}`}
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
             <button type="button" class="house-slider__nav house-slider__nav--prev" aria-label="Предыдущие фото">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -119,7 +138,7 @@ const schemas = [
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
             <div class="house-slider__dots"></div>
-            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;4</span>
+            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;{Math.min(6, barn70.photos.length)}</span>
           </div>
 
           <div class="house-card__body">
@@ -148,14 +167,19 @@ const schemas = [
         <article class="house-card">
           <div class="house-slider" data-slider>
             <div class="house-slider__track">
-              <div class="house-slider__slide">
-                <img src="/assets/images/barn130-winter-day.jpg" alt="Барн-хаус 130 днём с дымоходом камина" loading="lazy" />
-                <img src="/assets/images/barn130-winter-evening.jpg" alt="Барн-хаус 130 зимой в вечерней подсветке" loading="lazy" />
-              </div>
-              <div class="house-slider__slide">
-                <img src="/assets/images/barn130-lights.jpg" alt="Барн-хаус 130 в вечерней иллюминации" loading="lazy" />
-                <img src="/assets/images/barn130-kitchen-partial.jpg" alt="Новогодний интерьер кухни в Барн-хаус 130" loading="lazy" />
-              </div>
+              {barn130Slides.map((pair) => (
+                <div class="house-slider__slide">
+                  {pair.map((photo) => (
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      data-lightbox-src={photo.src}
+                      data-lightbox-caption={`${barn130.name} — ${photo.alt}`}
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
             <button type="button" class="house-slider__nav house-slider__nav--prev" aria-label="Предыдущие фото">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -164,7 +188,7 @@ const schemas = [
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
             <div class="house-slider__dots"></div>
-            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;4</span>
+            <span class="house-slider__counter" data-slider-counter>1&nbsp;/&nbsp;{Math.min(6, barn130.photos.length)}</span>
           </div>
 
           <div class="house-card__body">
