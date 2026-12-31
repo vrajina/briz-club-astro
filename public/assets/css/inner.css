@@ -531,6 +531,97 @@
   color: var(--brand-green);
 }
 
+@media (max-width: 1023px) {
+  /* На мобильных и планшетах форма бронирования уходит под шапку (в .mobile-booking-section), как на главной */
+  .inner-hero__slot {
+    display: none;
+  }
+
+  .inner-hero,
+  .inner-hero--with-slot {
+    height: clamp(390px, 56svh, 490px);
+    min-height: 390px;
+    padding-top: calc(var(--header-h) + 12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+  }
+
+  .inner-hero__overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(16, 26, 20, 0.50) 0%,
+      rgba(16, 26, 20, 0.22) 34%,
+      rgba(16, 26, 20, 0.26) 56%,
+      rgba(14, 22, 17, 0.76) 84%,
+      rgba(14, 22, 17, 0.88) 100%
+    );
+  }
+
+  .inner-hero--ny .inner-hero__overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(28, 14, 18, 0.54) 0%,
+      rgba(20, 16, 18, 0.22) 36%,
+      rgba(26, 13, 17, 0.34) 58%,
+      rgba(32, 12, 18, 0.80) 85%,
+      rgba(32, 12, 18, 0.90) 100%
+    );
+  }
+
+  /* Лого и заголовок раздела — по центру шапки */
+  .inner-hero__emblem,
+  .inner-hero--with-slot .inner-hero__emblem {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    z-index: 4;
+    margin-top: auto;
+    margin-bottom: 12px;
+    padding-inline: 16px;
+  }
+
+  .inner-hero__emblem img {
+    width: clamp(96px, 24vw, 124px);
+  }
+
+  .inner-hero__bottom,
+  .inner-hero--with-slot .inner-hero__bottom,
+  .inner-hero__bottom-inner {
+    display: contents;
+  }
+
+  .inner-hero__title {
+    position: relative;
+    z-index: 4;
+    margin: 0 auto auto;
+    padding-inline: 20px;
+    font-size: clamp(26px, 6.4vw, 38px);
+    max-width: 680px;
+  }
+
+  /* Подзаголовок и хлебные крошки — опущены к низу шапки поверх лёгкого затенения */
+  .inner-hero__subtitle {
+    position: relative;
+    z-index: 4;
+    margin: 0 auto 10px;
+    padding-inline: 20px;
+    font-size: clamp(13.5px, 3.5vw, 15.5px);
+    line-height: 1.48;
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 600px;
+  }
+
+  .inner-hero__crumbs {
+    position: relative;
+    z-index: 4;
+    padding: 0 20px 20px;
+  }
+}
+
 @media (max-width: 960px) {
   .split-2col {
     grid-template-columns: 1fr;
@@ -543,24 +634,6 @@
 }
 
 @media (max-width: 767px) {
-  .inner-hero {
-    height: clamp(320px, 45svh, 430px);
-    min-height: 320px;
-  }
-  .inner-hero--with-slot {
-    height: auto;
-    min-height: 500px;
-    padding-top: calc(var(--header-h) + 96px);
-  }
-  .inner-hero--with-slot .inner-hero__emblem {
-    top: 17%;
-  }
-  .inner-hero__emblem {
-    top: 41%;
-  }
-  .inner-hero__bottom {
-    padding: 0 0 22px;
-  }
   .photo-grid-3,
   .related-links-grid {
     grid-template-columns: 1fr;
