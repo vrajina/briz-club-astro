@@ -114,8 +114,9 @@ export async function getHouses(): Promise<HouseItem[]> {
     const housePhotos: { src: string; alt: string }[] = [];
     const seen = new Set<string>();
     const addPhoto = (src: string, alt: string) => {
-      if (!src || seen.has(src)) return;
-      seen.add(src);
+      const key = src ? src.split("?")[0] : "";
+      if (!key || seen.has(key)) return;
+      seen.add(key);
       housePhotos.push({ src, alt });
     };
 
@@ -171,31 +172,45 @@ function resolveMediaUrl(photoId?: string | null, fallbackPath?: string | null, 
 
 export async function getServices(category?: ServiceItem["category"]): Promise<ServiceItem[]> {
   const remote = await fetchDirectus<Array<Partial<ServiceItem> & { photo?: string }>>("/items/services?filter[is_active][_eq]=true&sort=sort");
-  const list: ServiceItem[] =
-    remote && remote.length > 0
-      ? remote.map((item) => {
-          const base = FALLBACK_SERVICES.find((s) => s.slug === item.slug);
-          const cat = (item.category || base?.category || "all") as ServiceItem["category"];
-          return {
-            slug: item.slug || base?.slug || "service",
-            title: item.title || base?.title || "",
-            category: cat,
-            category_label: CATEGORY_LABELS[cat] || base?.category_label || "Услуга",
-            price_label: item.price_label || base?.price_label || "",
-            description: item.description || base?.description || "",
-            image: resolveMediaUrl(item.photo, item.image || base?.image),
-            alt: item.alt || item.title || base?.alt || ""
-          };
-        })
-      : FALLBACK_SERVICES;
+  let list: ServiceItem[];
+  if (remote && remote.length > 0) {
+    const fromDirectus: ServiceItem[] = remote
+      // Старую заглушку winter-rental без загруженного photo в Directus заменяем новыми карточками (Каток, Тюбинг)
+      .filter((item) => !(item.slug === "winter-rental" && !item.photo))
+      .map((item) => {
+        const base = FALLBACK_SERVICES.find((s) => s.slug === item.slug);
+        const cat = (item.category || base?.category || "all") as ServiceItem["category"];
+        return {
+          slug: item.slug || base?.slug || "service",
+          title: item.title || base?.title || "",
+          category: cat,
+          category_label: CATEGORY_LABELS[cat] || base?.category_label || "Услуга",
+          price_label: item.price_label || base?.price_label || "",
+          description: item.description || base?.description || "",
+          image: resolveMediaUrl(item.photo, item.image || base?.image),
+          alt: item.alt || item.title || base?.alt || "",
+          gallery: base?.gallery
+        };
+      });
+    const existingSlugs = new Set(fromDirectus.map((s) => s.slug));
+    // Новые услуги с реальными фото (Каток, Тюбинг, Гриль-купол) ставим первыми
+    const freshServices = FALLBACK_SERVICES.filter((s) => !existingSlugs.has(s.slug));
+    list = [...freshServices, ...fromDirectus];
+  } else {
+    list = FALLBACK_SERVICES;
+  }
   return category ? list.filter((s) => s.category === category) : list;
 }
 
 export async function getGallery(): Promise<GalleryItem[]> {
   const remote = await fetchDirectus<Array<{ title?: string; alt?: string; category?: string; photo?: string; image?: string }>>("/items/gallery?sort=sort");
   if (!remote || remote.length === 0) return FALLBACK_GALLERY;
-  const fromDirectus = remote
-    .filter((item) => item.photo || item.image)
+
+  const stripQuery = (u: string) => u.split("?")[0];
+
+  // 1. Записи, в которые админ вручную загрузил файл в Directus (UUID photo), идут первыми
+  const uploadedInDirectus: GalleryItem[] = remote
+    .filter((item) => Boolean(item.photo))
     .map((item) => {
       const cat = (item.category || "territory") as GalleryItem["category"];
       return {
@@ -206,10 +221,37 @@ export async function getGallery(): Promise<GalleryItem[]> {
         category_label: CATEGORY_LABELS[cat] || "Территория"
       };
     });
-  const stripQuery = (u: string) => u.split("?")[0];
-  const seen = new Set(fromDirectus.map((i) => stripQuery(i.src)));
-  const extras = FALLBACK_GALLERY.filter((i) => !seen.has(stripQuery(i.src)));
-  return [...fromDirectus, ...extras];
+
+  // 2. Актуальный порядок из FALLBACK_GALLERY (новые фото всегда первыми)
+  const seen = new Set(uploadedInDirectus.map((i) => stripQuery(i.src)));
+  const orderedFallback: GalleryItem[] = [];
+  for (const item of FALLBACK_GALLERY) {
+    const key = stripQuery(item.src);
+    if (!seen.has(key)) {
+      seen.add(key);
+      orderedFallback.push(item);
+    }
+  }
+
+  // 3. Остальные статические записи из Directus, которых нет в FALLBACK_GALLERY
+  const remainingDirectus: GalleryItem[] = [];
+  for (const item of remote) {
+    if (item.photo || !item.image) continue;
+    const src = resolveMediaUrl(null, item.image);
+    const key = stripQuery(src);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const cat = (item.category || "territory") as GalleryItem["category"];
+    remainingDirectus.push({
+      src,
+      title: item.title || "",
+      alt: item.alt || item.title || "База отдыха Бриз",
+      category: cat,
+      category_label: CATEGORY_LABELS[cat] || "Территория"
+    });
+  }
+
+  return [...uploadedInDirectus, ...orderedFallback, ...remainingDirectus];
 }
 
 export async function getFaq(pageSlug?: string): Promise<FaqItem[]> {

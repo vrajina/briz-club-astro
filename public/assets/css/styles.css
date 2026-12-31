@@ -1799,6 +1799,48 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.service-row__thumb--zoom {
+  cursor: zoom-in;
+}
+
+.service-row__thumb--zoom:hover img {
+  transform: scale(1.04);
+}
+
+.service-row__gallery {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  flex-wrap: wrap;
+}
+
+.service-row__mini {
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  overflow: hidden;
+  width: 56px;
+  height: 38px;
+  background: #e1ded5;
+  cursor: zoom-in;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.service-row__mini:hover {
+  border-color: var(--accent-green, #385740);
+  transform: translateY(-1px);
+}
+
+.service-row__mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .service-row__body {

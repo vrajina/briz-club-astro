@@ -48,12 +48,31 @@ const breadcrumbs = [
       <div class="services-list">
         {services.map((service) => (
           <article class="service-row js-service-item" data-category={service.category}>
-            <div class="service-row__thumb">
+            <div
+              class="service-row__thumb service-row__thumb--zoom"
+              data-lightbox-src={service.image}
+              data-lightbox-caption={service.title}
+            >
               <img src={service.image} alt={service.alt} loading="lazy" />
             </div>
             <div class="service-row__body">
               <h3 class="service-row__title">{service.title}</h3>
               <p class="service-row__desc">{service.description}</p>
+              {service.gallery && service.gallery.length > 1 && (
+                <div class="service-row__gallery" aria-label={`Фотографии: ${service.title}`}>
+                  {service.gallery.map((pic) => (
+                    <button
+                      type="button"
+                      class="service-row__mini"
+                      data-lightbox-src={pic.src}
+                      data-lightbox-caption={`${service.title} — ${pic.alt}`}
+                      aria-label={pic.alt}
+                    >
+                      <img src={pic.src} alt={pic.alt} loading="lazy" width="64" height="44" />
+                    </button>
+                  ))}
+                </div>
+              )}
               <div class="service-row__bottom">
                 <span class="service-row__price">{service.price_label}</span>
                 <a href={`tel:${settings.phone_raw}`} class="btn btn--outline btn--sm">Уточнить</a>

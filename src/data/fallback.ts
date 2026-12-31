@@ -67,6 +67,7 @@ export interface ServiceItem {
   description: string;
   image: string;
   alt: string;
+  gallery?: { src: string; alt: string }[];
   featured_on_home?: boolean;
 }
 
@@ -164,11 +165,20 @@ export const FALLBACK_HOUSES: HouseItem[] = [
       "Индивидуальная мангальная зона и уличная мебель на террасе"
     ],
     photos: [
+      { src: "/assets/images/barn70-winter-day-1.jpg", alt: "Коттедж Барн-Хаус 70 днём зимой" },
+      { src: "/assets/images/barn70-winter-day-2.jpg", alt: "Барн-Хаус 70 в зимнем сосновом лесу" },
+      { src: "/assets/images/house-bedroom-1.jpg?v=2", alt: "Спальня на первом этаже Барн-Хаус 70" },
+      { src: "/assets/images/house-bedroom-loft.jpg?v=2", alt: "Спальня Барн-Хаус 70" },
+      { src: "/assets/images/barn70-bedroom-2f.jpg", alt: "Спальня второго этажа Барн-Хаус 70" },
+      { src: "/assets/images/barn70-pergola-1.jpg", alt: "Крытая пергола у коттеджа Барн-Хаус 70" },
+      { src: "/assets/images/barn70-mansard-new.jpg", alt: "Уютная мансарда Барн-Хаус 70" },
+      { src: "/assets/images/barn70-bathroom-1.jpg", alt: "Санузел с душем в Барн-Хаус 70" },
+      { src: "/assets/images/barn70-stairs.jpg", alt: "Лестница на второй этаж Барн-Хаус 70" },
+      { src: "/assets/images/barn70-window-view.jpg", alt: "Зимний вид из окна Барн-Хаус 70" },
       { src: "/assets/images/barn70-winter-day.jpg", alt: "Фасад коттеджа Барн-Хаус 70 днём зимой" },
       { src: "/assets/images/barn70-winter-evening.jpg", alt: "Коттедж Барн-Хаус 70 зимой в вечерней подсветке среди сосен" },
       { src: "/assets/images/house-living-window.jpg", alt: "Панорамная гостиная в Барн-Хаус 70" },
       { src: "/assets/images/house-kitchen.jpg", alt: "Кухня-гостиная с полным оснащением в Барн-Хаус 70" },
-      { src: "/assets/images/house-bedroom-1.jpg", alt: "Спальня на первом этаже Барн-Хаус 70" },
       { src: "/assets/images/house-mezzanine.jpg", alt: "Уютная мансарда второго этажа Барн-Хаус 70" },
       { src: "/assets/images/house-exterior-5.jpg", alt: "Фасад коттеджа Барн-Хаус 70 в сосновом лесу базы отдыха Бриз" },
       { src: "/assets/images/house-bathroom.jpg", alt: "Санузел с душем и стиральной машиной в Барн-Хаус 70" },
@@ -217,6 +227,12 @@ export const FALLBACK_HOUSES: HouseItem[] = [
       "Терраса и уличная мангальная зона у дома"
     ],
     photos: [
+      { src: "/assets/images/barn130-new-1.jpg", alt: "Коттеджи Барн-хаус 130 в зимнем солнце" },
+      { src: "/assets/images/barn130-new-2.jpg", alt: "Барн-хаус 130 и детская площадка рядом с домом" },
+      { src: "/assets/images/barn130-kitchen-1.jpg", alt: "Кухня-гостиная в Барн-хаус 130" },
+      { src: "/assets/images/barn130-bedroom-2f-1.jpg", alt: "Спальня на втором этаже Барн-хаус 130" },
+      { src: "/assets/images/barn130-sofa-room-1.jpg", alt: "Комната с раскладным диваном в Барн-хаус 130" },
+      { src: "/assets/images/barn130-shower-1.jpg", alt: "Душевая в Барн-хаус 130" },
       { src: "/assets/images/barn130-winter-day.jpg", alt: "Коттеджи Барн-хаус 130 зимой днём с дымоходом камина и террасой" },
       { src: "/assets/images/barn130-winter-evening.jpg", alt: "Панорамный фасад коттеджа Барн-хаус 130 в вечерних огнях" },
       { src: "/assets/images/barn130-lights.jpg", alt: "Вечерний вид на Барн-хаус 130 и праздничную ель" },
@@ -233,6 +249,48 @@ export const FALLBACK_HOUSES: HouseItem[] = [
 ];
 
 export const FALLBACK_SERVICES: ServiceItem[] = [
+  {
+    slug: "rink",
+    title: "Каток под открытым небом",
+    category: "winter",
+    category_label: "Зима",
+    price_label: "Прокат коньков от 300 ₽ / час",
+    description: "Расчищенный открытый каток на территории базы с тёплыми вечерними гирляндами и помощником фигуриста для детей.",
+    image: "/assets/images/service-rink-1.jpg",
+    alt: "Вечерний каток под открытым небом на базе отдыха Бриз",
+    gallery: [
+      { src: "/assets/images/service-rink-1.jpg", alt: "Каток с помощником фигуриста и вечерними гирляндами" },
+      { src: "/assets/images/service-rink-2.jpg", alt: "Вечерний каток на территории базы отдыха Бриз" },
+      { src: "/assets/images/service-rink-3.jpg", alt: "Ледовая площадка в огнях на базе отдыха Бриз" }
+    ],
+    featured_on_home: true
+  },
+  {
+    slug: "tubing",
+    title: "Прокат тюбингов",
+    category: "winter",
+    category_label: "Зима",
+    price_label: "от 300 ₽ / час",
+    description: "Зимние ватрушки для детей и взрослых — прокат доступен у администрации ежедневно.",
+    image: "/assets/images/service-tubing-1.jpg",
+    alt: "Прокат тюбингов на базе отдыха Бриз",
+    featured_on_home: true
+  },
+  {
+    slug: "grill-dome",
+    title: "Гриль-купол с барбекю",
+    category: "all",
+    category_label: "Круглый год",
+    price_label: "По записи у администратора",
+    description: "Панорамная прозрачная купольная беседка с очагом-барбекю, вытяжкой и гирляндами — уютные ужины у живого огня в любую погоду.",
+    image: "/assets/images/service-dome-2.jpg",
+    alt: "Панорамный гриль-купол с барбекю в вечерних огнях на базе отдыха Бриз",
+    gallery: [
+      { src: "/assets/images/service-dome-2.jpg", alt: "Гриль-купол с барбекю снаружи в вечерней подсветке" },
+      { src: "/assets/images/service-dome-1.jpg", alt: "Очаг-барбекю и уютная зона отдыха внутри гриль-купола" }
+    ],
+    featured_on_home: true
+  },
   {
     slug: "russkaya-banya",
     title: "Русская баня и сибирский банный чан",
@@ -256,17 +314,6 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
     featured_on_home: true
   },
   {
-    slug: "winter-rental",
-    title: "Каток, прокат коньков и тюбингов",
-    category: "winter",
-    category_label: "Зима",
-    price_label: "от 300 ₽ / час",
-    description: "Каток на территории, тюбинги для детей и взрослых, зимние прогулки по снежному сосновому лесу и тихому берегу волжской протоки.",
-    image: "/assets/images/winter-active.jpg?v=2",
-    alt: "Зимний отдых, каток и прокат коньков и тюбингов на базе отдыха Бриз",
-    featured_on_home: true
-  },
-  {
     slug: "bbq-set",
     title: "Дрова, уголь, решётки и розжиг",
     category: "all",
@@ -280,22 +327,81 @@ export const FALLBACK_SERVICES: ServiceItem[] = [
 ];
 
 export const FALLBACK_GALLERY: GalleryItem[] = [
-  { src: "/assets/images/hero-winter.jpg", alt: "Вечерние барнхаусы базы отдыха Бриз зимой", title: "Зимние барнхаусы в сосновом лесу", category: "winter", category_label: "Зима" },
+  // === НОВЫЕ ФОТО (поставлены первыми по всем категориям) ===
+  // Барн 70 — новые и обновлённые спальни
+  { src: "/assets/images/barn70-winter-day-1.jpg", alt: "Коттедж Барн-Хаус 70 днём зимой", title: "Барн-Хаус 70 — зимний день", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-winter-day-2.jpg", alt: "Барн-Хаус 70 среди заснеженных сосен днём", title: "Барн-Хаус 70 — зимний день", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-winter-day-3.jpg", alt: "Зимний фасад коттеджа Барн-Хаус 70", title: "Барн-Хаус 70 — зимний день", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-winter-day-4.jpg", alt: "Коттеджи Барн-Хаус 70 в ясный зимний день", title: "Барн-Хаус 70 — зимний день", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/house-bedroom-1.jpg?v=2", alt: "Спальня первого этажа Барн-Хаус 70", title: "Спальня в\u00A0Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/house-bedroom-loft.jpg?v=2", alt: "Спальня Барн-Хаус 70", title: "Спальня Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-bedroom-2f.jpg", alt: "Спальня на втором этаже Барн-Хаус 70", title: "Спальня 2\u00A0этаж Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-mansard-new.jpg", alt: "Уютная мансарда второго этажа Барн-Хаус 70", title: "Уютная мансарда Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-window-view.jpg", alt: "Зимний вид из панорамного окна Барн-Хаус 70", title: "Зимний вид из\u00A0окна Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-stairs.jpg", alt: "Деревянная лестница на второй этаж в Барн-Хаус 70", title: "Лестница Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-bathroom-1.jpg", alt: "Санузел с душевой в Барн-Хаус 70", title: "Уборная Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-bathroom-2.jpg", alt: "Интерьер санузла в Барн-Хаус 70", title: "Уборная Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-pergola-1.jpg", alt: "Крытая пергола у коттеджа Барн-Хаус 70 зимой", title: "Пергола Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-pergola-2.jpg", alt: "Зона отдыха под перголой у Барн-Хаус 70", title: "Пергола Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+  { src: "/assets/images/barn70-pergola-3.jpg", alt: "Пергола и мангальная зона у Барн-Хаус 70", title: "Пергола Барн\u00A070", category: "barn-70", category_label: "Барн 70" },
+
+  // Барн 130 — новые фото
+  { src: "/assets/images/barn130-new-1.jpg", alt: "Коттеджи Барн-хаус 130 в зимнем солнце", title: "Барн-хаус 130 — зимний день", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-new-2.jpg", alt: "Коттедж Барн-хаус 130 и детская площадка", title: "Барн-хаус 130 и\u00A0детская площадка", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-kitchen-1.jpg", alt: "Оборудованная кухня в коттедже Барн-хаус 130", title: "Кухня Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-kitchen-2.jpg", alt: "Кухонная зона и обеденный стол Барн-хаус 130", title: "Кухня Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-bedroom-2f-1.jpg", alt: "Спальня на втором этаже Барн-хаус 130", title: "Спальня 2\u00A0этаж Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-bedroom-2f-2.jpg", alt: "Интерьер спальни второго этажа Барн-хаус 130", title: "Спальня 2\u00A0этаж Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-bedroom-2f-3.jpg", alt: "Уютная спальня на втором этаже Барн-хаус 130", title: "Спальня 2\u00A0этаж Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-bedroom-2f-4.jpg", alt: "Спальная комната на 2 этаже в Барн-хаус 130", title: "Спальня 2\u00A0этаж Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-bedroom-2f-5.jpg", alt: "Вторая изолированная спальня Барн-хаус 130", title: "Спальня 2\u00A0этаж Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-bedroom-2f-6.jpg", alt: "Светлая спальня второго этажа Барн-хаус 130", title: "Спальня 2\u00A0этаж Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-bedroom-2f-7.jpg", alt: "Детали интерьера спальни Барн-хаус 130", title: "Спальня 2\u00A0этаж Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-sofa-room-1.jpg", alt: "Отдельная комната с раскладным диваном в Барн-хаус 130", title: "Комната с\u00A0раскладным диваном Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-sofa-room-2.jpg", alt: "Комната-кабинет с раскладным диваном на 1 этаже Барн-хаус 130", title: "Комната с\u00A0раскладным диваном Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-shower-1.jpg", alt: "Просторный санузел с душевой в Барн-хаус 130", title: "Душевая Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-shower-2.jpg", alt: "Душевая зона в коттедже Барн-хаус 130", title: "Душевая Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-shower-3.jpg", alt: "Ванная комната с душем Барн-хаус 130", title: "Душевая Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-shower-4.jpg", alt: "Оснащение душевой комнаты Барн-хаус 130", title: "Душевая Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-wc-2f-1.jpg", alt: "Отдельный санузел на втором этаже Барн-хаус 130", title: "Санузел 2\u00A0этаж Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-wc-2f-2.jpg", alt: "Санузел второго этажа коттеджа Барн-хаус 130", title: "Санузел 2\u00A0этаж Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-hallway.jpg", alt: "Прихожая коттеджа Барн-хаус 130", title: "Прихожая Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-pets-1.jpg", alt: "Лежанка и миски для домашних питомцев в Барн-хаус 130", title: "Для пушистых — Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+  { src: "/assets/images/barn130-pets-2.jpg", alt: "Уголок для питомцев в коттедже Барн-хаус 130", title: "Для пушистых — Барн\u00A0130", category: "barn-130", category_label: "Барн 130" },
+
+  // Баня и чан — новое фото
+  { src: "/assets/images/banya-chan-gazebo.jpg", alt: "Сибирский банный чан на дровах рядом с беседкой", title: "Сибирский чан с\u00A0беседкой", category: "banya", category_label: "Баня и чан" },
+
+  // Территория — новые фото
+  { src: "/assets/images/territory-admin-new.jpg", alt: "Здание администрации базы отдыха Бриз зимой", title: "Администрация базы «Бриз»", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-winter-1.jpg", alt: "Зимняя территория базы отдыха Бриз среди сосен", title: "Территория базы «Бриз»", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-winter-2.jpg", alt: "Заснеженные дорожки и коттеджи базы отдыха Бриз", title: "Территория базы «Бриз»", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-winter-3.jpg", alt: "Прогулочная зона базы отдыха Бриз зимой", title: "Территория базы «Бриз»", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-winter-4.jpg", alt: "Зимний пейзаж территории базы отдыха Бриз", title: "Территория базы «Бриз»", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-winter-5.jpg", alt: "Сосновый лес и территория базы отдыха Бриз", title: "Территория базы «Бриз»", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-evening-1.jpg", alt: "Вечерняя сказка на базе отдыха Бриз в огнях", title: "Вечерняя сказка", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-evening-2.jpg", alt: "Зимний вечер и огни на базе отдыха Бриз", title: "Вечерняя сказка", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/service-dome-2.jpg", alt: "Гриль-купол в вечерней подсветке на базе отдыха Бриз", title: "Вечерняя сказка — гриль-купол", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-evening-3.jpg", alt: "Вечерняя подсветка территории среди сосен", title: "Вечерняя сказка", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/service-rink-2.jpg", alt: "Вечерний каток в огнях на базе отдыха Бриз", title: "Вечерняя сказка — каток", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-evening-4.jpg", alt: "Вечерние огни базы отдыха Бриз зимой", title: "Вечерняя сказка", category: "territory", category_label: "Территория" },
+  { src: "/assets/images/territory-gates.jpg", alt: "Главные ворота базы отдыха Бриз", title: "Главные ворота «Бриза»", category: "territory", category_label: "Территория" },
+
+  // === ПРЕЖНИЕ ФОТО ===
+  { src: "/assets/images/hero-winter.jpg?v=2", alt: "Вечерние барнхаусы базы отдыха Бриз зимой", title: "Зимние барнхаусы в сосновом лесу", category: "winter", category_label: "Зима" },
   { src: "/assets/images/aerial-winter.jpg?v=3", alt: "Панорама базы отдыха Бриз с высоты птичьего полёта", title: "Первая линия Волги с высоты", category: "territory", category_label: "Территория" },
   { src: "/assets/images/banya-chan.jpg?v=2", alt: "Русская баня и сибирский банный чан на берегу Волги", title: "Баня и сибирский чан", category: "banya", category_label: "Баня и чан" },
   { src: "/assets/images/service-kupel.jpg?v=2", alt: "Сибирский банный чан на дровах в вечерних гирляндах", title: "Сибирский чан в вечерних огнях", category: "banya", category_label: "Баня и чан" },
   { src: "/assets/images/house-exterior-5.jpg", alt: "Коттедж Барн-Хаус 70 снаружи", title: "Барн-Хаус 70 — фасад", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/house-living-window.jpg", alt: "Гостиная с панорамным окном Барн-Хаус 70", title: "Панорамная гостиная Барн 70", category: "barn-70", category_label: "Барн 70" },
-  { src: "/assets/images/house-bedroom-1.jpg", alt: "Спальня первого этажа Барн-Хаус 70", title: "Спальня в Барн 70", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/house-mezzanine.jpg", alt: "Мансарда Барн-Хаус 70", title: "Уютная мансарда Барн 70", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/house-pergola.jpg", alt: "Крытая пергола у коттеджа Барн-Хаус 70", title: "Пергола Барн 70", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/house-living-top.jpg", alt: "Гостиная Барн-Хаус 70 вид сверху", title: "Гостиная Барн 70", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/house-second-floor.jpg", alt: "Второй этаж и мансарда Барн-Хаус 70", title: "Второй этаж Барн 70", category: "barn-70", category_label: "Барн 70" },
-  { src: "/assets/images/house-bedroom-loft.jpg", alt: "Спальня Барн-Хаус 70", title: "Спальня Барн 70", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/barn130-kitchen-partial.jpg", alt: "Новогодний интерьер и часть кухни в Барн-хаус 130", title: "Кухня Барн-хаус 130", category: "barn-130", category_label: "Барн 130" },
   { src: "/assets/images/real-terrace.jpg", alt: "Терраса с видом на сосновый лес", title: "Утренний кофе на террасе", category: "territory", category_label: "Территория" },
   { src: "/assets/images/service-sup.jpg", alt: "Прогулки на SUP-бордах по Волге", title: "Летние прогулки на SUP-бордах", category: "summer", category_label: "Лето" },
-  { src: "/assets/images/winter-active.jpg", alt: "Вечерняя зимняя аллея базы отдыха Бриз в огнях", title: "Вечерняя аллея в огнях", category: "winter", category_label: "Зима" },
+  { src: "/assets/images/winter-active.jpg?v=2", alt: "Вечерняя зимняя аллея базы отдыха Бриз в огнях", title: "Вечерняя аллея в огнях", category: "winter", category_label: "Зима" },
   { src: "/assets/images/barn70-winter-evening.jpg", alt: "Барн-Хаус 70 зимой в вечерней подсветке с ёлкой", title: "Барн-Хаус 70 — зимний вечер", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/barn70-winter-day.jpg", alt: "Фасад коттеджа Барн-Хаус 70 днём среди заснеженных сосен", title: "Барн-Хаус 70 — зимний день", category: "barn-70", category_label: "Барн 70" },
   { src: "/assets/images/barn70-lights.jpg", alt: "Вечерние коттеджи Барн-Хаус 70 с тёплым светом", title: "Огни Барн-Хаусов 70", category: "barn-70", category_label: "Барн 70" },
