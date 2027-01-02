@@ -2605,6 +2605,53 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   line-height: 1.5;
 }
 
+.section--tight {
+  padding-block: 56px;
+}
+
+.editorial-seo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 44px;
+  align-items: start;
+}
+
+.editorial-seo-col {
+  padding-top: 34px;
+}
+
+.editorial-seo-text {
+  margin: 0 0 14px;
+  font-size: 0.96875rem;
+  line-height: 1.66;
+  color: var(--text-muted);
+}
+
+.editorial-seo-text:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-seo-text a {
+  color: var(--brand-green);
+  text-decoration: underline;
+  text-decoration-color: rgba(56, 87, 64, 0.35);
+  text-underline-offset: 3px;
+}
+
+.editorial-seo-text a:hover {
+  text-decoration-color: var(--brand-green);
+}
+
+@media (max-width: 900px) {
+  .editorial-seo-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .editorial-seo-col {
+    padding-top: 0;
+  }
+}
+
 /* Лайтбокс галереи */
 .lightbox-dialog {
   max-width: 1040px;
