@@ -499,15 +499,117 @@
 
   function initLightbox() {
     var modal = document.getElementById("lightboxModal");
+    var stage = document.getElementById("lightboxStage");
     var imgEl = document.getElementById("lightboxImg");
     var capEl = document.getElementById("lightboxCaption");
+    var counterEl = document.getElementById("lightboxCounter");
+    var thumbsEl = document.getElementById("lightboxThumbs");
     var closeBtn = document.getElementById("lightboxClose");
+    var prevBtn = document.getElementById("lightboxPrev");
+    var nextBtn = document.getElementById("lightboxNext");
     if (!modal || !imgEl) return;
 
-    function open(src, caption) {
-      imgEl.src = src;
-      imgEl.alt = caption || "";
-      if (capEl) capEl.textContent = caption || "";
+    var currentItems = [];
+    var currentIndex = 0;
+
+    function isElementVisible(el) {
+      if (!el) return false;
+      var style = window.getComputedStyle(el);
+      return style.display !== "none" && style.visibility !== "hidden";
+    }
+
+    function collectGroup(triggerEl) {
+      var groupRoot =
+        triggerEl.closest(".photo-grid-3, .bento-gallery, .house-slider, .service-row") ||
+        document;
+      var nodes = Array.prototype.slice.call(groupRoot.querySelectorAll("[data-lightbox-src]"));
+      var items = [];
+      var seen = {};
+      var startIdx = 0;
+      var targetSrc = triggerEl.getAttribute("data-lightbox-src") || "";
+
+      nodes.forEach(function (node) {
+        if (!isElementVisible(node)) return;
+        var src = node.getAttribute("data-lightbox-src") || "";
+        if (!src || seen[src]) return;
+        seen[src] = true;
+        if (src === targetSrc) startIdx = items.length;
+        items.push({
+          src: src,
+          caption: node.getAttribute("data-lightbox-caption") || ""
+        });
+      });
+
+      if (!items.length && targetSrc) {
+        items.push({
+          src: targetSrc,
+          caption: triggerEl.getAttribute("data-lightbox-caption") || ""
+        });
+      }
+      return { items: items, index: startIdx };
+    }
+
+    function renderThumbs() {
+      if (!thumbsEl) return;
+      thumbsEl.innerHTML = "";
+      if (currentItems.length <= 1) {
+        thumbsEl.classList.add("is-hidden");
+        return;
+      }
+      thumbsEl.classList.remove("is-hidden");
+      currentItems.forEach(function (item, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lightbox__thumb" + (idx === currentIndex ? " is-active" : "");
+        btn.setAttribute("aria-label", "Фото " + (idx + 1));
+        var tImg = document.createElement("img");
+        tImg.src = item.src;
+        tImg.alt = item.caption || "";
+        tImg.loading = "lazy";
+        btn.appendChild(tImg);
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          showIndex(idx);
+        });
+        thumbsEl.appendChild(btn);
+      });
+    }
+
+    function showIndex(idx) {
+      if (!currentItems.length) return;
+      currentIndex = (idx + currentItems.length) % currentItems.length;
+      var item = currentItems[currentIndex];
+      imgEl.src = item.src;
+      imgEl.alt = item.caption || "";
+      if (capEl) capEl.textContent = item.caption || "";
+      if (counterEl) {
+        counterEl.textContent = currentItems.length > 1
+          ? (currentIndex + 1) + "\u00A0/\u00A0" + currentItems.length
+          : "";
+      }
+
+      var hasNav = currentItems.length > 1;
+      if (prevBtn) prevBtn.classList.toggle("is-hidden", !hasNav);
+      if (nextBtn) nextBtn.classList.toggle("is-hidden", !hasNav);
+
+      if (thumbsEl && hasNav) {
+        var thumbBtns = thumbsEl.querySelectorAll(".lightbox__thumb");
+        thumbBtns.forEach(function (b, i) {
+          var active = i === currentIndex;
+          b.classList.toggle("is-active", active);
+          if (active && typeof b.scrollIntoView === "function") {
+            try { b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
+          }
+        });
+      }
+    }
+
+    function openGroup(triggerEl) {
+      var group = collectGroup(triggerEl);
+      currentItems = group.items;
+      currentIndex = group.index;
+      renderThumbs();
+      showIndex(currentIndex);
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -522,13 +624,43 @@
     document.querySelectorAll("[data-lightbox-src]").forEach(function (el) {
       el.addEventListener("click", function (e) {
         if (e.target && e.target.closest && e.target.closest(".shop-tag")) return;
-        open(el.getAttribute("data-lightbox-src"), el.getAttribute("data-lightbox-caption") || "");
+        openGroup(el);
       });
     });
 
+    if (prevBtn) prevBtn.addEventListener("click", function (e) { e.stopPropagation(); showIndex(currentIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function (e) { e.stopPropagation(); showIndex(currentIndex + 1); });
     if (closeBtn) closeBtn.addEventListener("click", close);
-    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal || e.target === stage) close();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!modal.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") showIndex(currentIndex - 1);
+      else if (e.key === "ArrowRight") showIndex(currentIndex + 1);
+    });
+
+    // Свайп влево/вправо на мобильных
+    var touchStartX = 0;
+    var touchStartY = 0;
+    if (stage) {
+      stage.addEventListener("touchstart", function (e) {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener("touchend", function (e) {
+        if (!e.changedTouches || !e.changedTouches.length || currentItems.length <= 1) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          showIndex(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      }, { passive: true });
+    }
   }
 
   function initGoalsAndHelpers() {

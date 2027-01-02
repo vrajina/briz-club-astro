@@ -69,7 +69,7 @@ const ymId = isStaging ? "" : (settings.yandex_metrika_id || "93154641");
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/assets/css/fonts/onest.css?v=1" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=24" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=25" />
   <link rel="stylesheet" href="/assets/css/inner.css?v=25" />
 
   {schemas.map((schema) => (
@@ -226,18 +226,30 @@ const ymId = isStaging ? "" : (settings.yandex_metrika_id || "93154641");
     </div>
   </footer>
 
-  <!-- ЛАЙТБОКС ФОТОГАЛЕРЕИ (1-в-1 с классами styles.css) -->
-  <div class="modal lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+  <!-- ЛАЙТБОКС ФОТОГАЛЕРЕИ -->
+  <div class="modal lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Закрыть фото">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
     <div class="lightbox__inner">
-      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Закрыть фото">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <img id="lightboxImg" class="lightbox__img" src="" alt="" />
-      <div id="lightboxCaption" class="lightbox__caption"></div>
+      <div class="lightbox__stage" id="lightboxStage">
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Предыдущее фото">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <img id="lightboxImg" class="lightbox__img" src="" alt="" />
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Следующее фото">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="lightbox__meta">
+        <div id="lightboxCaption" class="lightbox__caption"></div>
+        <div id="lightboxCounter" class="lightbox__counter"></div>
+      </div>
+      <div id="lightboxThumbs" class="lightbox__thumbs" aria-label="Превью фотографий"></div>
     </div>
   </div>
 
-  <script src="/assets/js/site.js?v=26" defer></script>
+  <script src="/assets/js/site.js?v=27" defer></script>
   {settings.custom_body_html && <Fragment set:html={settings.custom_body_html} />}
 </body>
 </html>
