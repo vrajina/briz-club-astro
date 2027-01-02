@@ -2685,17 +2685,17 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   border-color: var(--brand-wood);
 }
 
-/* Полноэкранный лайтбокс со стрелками, крестиком и полоской превью */
+/* Полноэкранный лайтбокс со стрелками, крестиком и полоской превью на всю высоту экрана */
 #lightboxModal.lightbox {
-  background: rgba(12, 18, 14, 0.94);
+  background: rgba(12, 18, 14, 0.96);
   backdrop-filter: blur(8px);
-  padding: 20px;
+  padding: 12px 16px;
 }
 
 .lightbox__close {
   position: fixed;
-  top: 18px;
-  right: 18px;
+  top: 14px;
+  right: 16px;
   z-index: 30;
   width: 44px;
   height: 44px;
@@ -2719,32 +2719,36 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 
 .lightbox__inner {
   width: 100%;
-  max-width: 1120px;
-  max-height: 94svh;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 8px;
   position: relative;
 }
 
 .lightbox__stage {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 200px;
+  overflow: hidden;
 }
 
 .lightbox__img {
   display: block;
   max-width: 100%;
-  max-height: 70svh;
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: 0 20px 56px rgba(0, 0, 0, 0.55);
   user-select: none;
   -webkit-user-drag: none;
@@ -2755,8 +2759,8 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   top: 50%;
   transform: translateY(-50%);
   z-index: 15;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(20, 28, 23, 0.82);
@@ -2787,19 +2791,21 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 }
 
 .lightbox__meta {
+  flex: 0 0 auto;
   width: 100%;
+  max-width: 1280px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 6px;
+  padding: 2px 6px 0;
   color: rgba(255, 255, 255, 0.92);
   font-size: 0.9375rem;
 }
 
 .lightbox__caption {
   min-width: 0;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .lightbox__counter {
@@ -2810,13 +2816,14 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 }
 
 .lightbox__thumbs {
+  flex: 0 0 auto;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: safe center;
   gap: 8px;
   overflow-x: auto;
-  padding: 4px 2px 6px;
+  padding: 2px 2px 4px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
 }
@@ -2827,8 +2834,8 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 
 .lightbox__thumb {
   flex: 0 0 auto;
-  width: 72px;
-  height: 50px;
+  width: 84px;
+  height: 58px;
   padding: 0;
   border-radius: 6px;
   overflow: hidden;
@@ -2858,33 +2865,30 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 
 @media (max-width: 767px) {
   #lightboxModal.lightbox {
-    padding: 58px 10px 14px;
+    padding: 52px 8px calc(10px + env(safe-area-inset-bottom));
   }
   .lightbox__close {
-    top: 10px;
-    right: 10px;
+    top: 8px;
+    right: 8px;
     width: 40px;
     height: 40px;
-  }
-  .lightbox__img {
-    max-height: 62svh;
   }
   .lightbox__nav {
     width: 38px;
     height: 38px;
   }
   .lightbox__nav--prev {
-    left: 6px;
+    left: 4px;
   }
   .lightbox__nav--next {
-    right: 6px;
+    right: 4px;
   }
   .lightbox__meta {
     font-size: 0.85rem;
   }
   .lightbox__thumb {
-    width: 58px;
-    height: 42px;
+    width: 64px;
+    height: 46px;
   }
 }
 
