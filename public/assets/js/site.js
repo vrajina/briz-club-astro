@@ -258,8 +258,8 @@
       video.classList.remove("is-ready");
       var base = isMobile ? "/assets/videos/hero-mobile" : "/assets/videos/hero-desktop";
       video.innerHTML =
-        '<source src="' + base + '.webm?v=2" type="video/webm">' +
-        '<source src="' + base + '.mp4?v=2" type="video/mp4">';
+        '<source src="' + base + '.webm?v=3" type="video/webm">' +
+        '<source src="' + base + '.mp4?v=3" type="video/mp4">';
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;

@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InnerPageHero from "../components/InnerPageHero.astro";
 import { getGallery, getSiteSettings } from "../lib/directus";
-import { buildBreadcrumbSchema } from "../lib/seo";
+import { buildBreadcrumbSchema, buildGallerySchema } from "../lib/seo";
 
 const [settings, gallery] = await Promise.all([getSiteSettings(), getGallery()]);
 
@@ -18,7 +18,7 @@ const breadcrumbs = [
   canonicalPath="/photogallery"
   ogImage="/assets/images/aerial-winter.jpg?v=3"
   activeNav="photogallery"
-  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs)]}
+  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs), buildGallerySchema(settings, gallery)]}
 >
   <InnerPageHero
     title="Фотогалерея базы «Бриз»"

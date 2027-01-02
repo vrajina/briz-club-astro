@@ -1,4 +1,4 @@
-import type { FaqItem, HouseItem, SiteSettings } from "../data/fallback";
+import type { FaqItem, GalleryItem, HouseItem, ServiceItem, SiteSettings } from "../data/fallback";
 
 export interface BreadcrumbItem {
   name: string;
@@ -131,5 +131,46 @@ export function buildNewYearEventSchema(settings: SiteSettings) {
       name: settings.legal_entity,
       url: baseUrl
     }
+  };
+}
+
+export function buildServicesCatalogSchema(settings: SiteSettings, services: ServiceItem[]) {
+  const baseUrl = settings.site_url.replace(/\/$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: `Услуги и сезонный прокат — ${settings.brand_name}`,
+    url: `${baseUrl}/services`,
+    itemListElement: services.map((s, idx) => ({
+      "@type": "Offer",
+      position: idx + 1,
+      itemOffered: {
+        "@type": "Service",
+        name: s.title,
+        description: s.description,
+        image: s.image.startsWith("http") ? s.image : `${baseUrl}${s.image}`,
+        provider: {
+          "@type": "Resort",
+          "@id": `${baseUrl}/#resort`,
+          name: settings.brand_name
+        }
+      }
+    }))
+  };
+}
+
+export function buildGallerySchema(settings: SiteSettings, gallery: GalleryItem[]) {
+  const baseUrl = settings.site_url.replace(/\/$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    name: `Фотогалерея — ${settings.brand_name}`,
+    url: `${baseUrl}/photogallery`,
+    associatedMedia: gallery.slice(0, 24).map((item) => ({
+      "@type": "ImageObject",
+      contentUrl: item.src.startsWith("http") ? item.src : `${baseUrl}${item.src}`,
+      name: item.title,
+      description: item.alt
+    }))
   };
 }

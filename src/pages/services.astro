@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import InnerPageHero from "../components/InnerPageHero.astro";
 import BookingStrip from "../components/BookingStrip.astro";
 import { getServices, getSiteSettings } from "../lib/directus";
-import { buildBreadcrumbSchema } from "../lib/seo";
+import { buildBreadcrumbSchema, buildServicesCatalogSchema } from "../lib/seo";
 
 const [settings, services] = await Promise.all([getSiteSettings(), getServices()]);
 
@@ -19,7 +19,7 @@ const breadcrumbs = [
   canonicalPath="/services"
   ogImage="/assets/images/services-hero.jpg?v=2"
   activeNav="services"
-  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs)]}
+  schemas={[buildBreadcrumbSchema(settings.site_url, breadcrumbs), buildServicesCatalogSchema(settings, services)]}
 >
   <InnerPageHero
     title="Услуги и&nbsp;сезонный прокат"
