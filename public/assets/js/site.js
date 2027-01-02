@@ -157,10 +157,17 @@
 
   function getDefaultDates() {
     var now = new Date();
-    var day = now.getDay();
-    var daysUntilFri = (5 - day + 7) % 7;
-    if (daysUntilFri === 0) daysUntilFri = 7;
-    var checkin = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilFri);
+    var todayIso = formatDateISO(now);
+    var checkin;
+    // В период новогодних и рождественских каникул подставляем ближайшие даты (завтра + 2 ночи)
+    if (todayIso >= "2026-12-31" && todayIso <= "2027-01-06") {
+      checkin = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    } else {
+      var day = now.getDay();
+      var daysUntilFri = (5 - day + 7) % 7;
+      if (daysUntilFri === 0) daysUntilFri = 7;
+      checkin = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntilFri);
+    }
     var checkout = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate() + 2);
     return { arrival: formatDateISO(checkin), departure: formatDateISO(checkout) };
   }
