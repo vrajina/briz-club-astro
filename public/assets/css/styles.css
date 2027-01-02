@@ -2694,7 +2694,7 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 
 .lightbox__close {
   position: fixed;
-  top: 14px;
+  top: 16px;
   right: 16px;
   z-index: 30;
   width: 44px;
@@ -2759,8 +2759,8 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
   top: 50%;
   transform: translateY(-50%);
   z-index: 15;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(20, 28, 23, 0.82);
@@ -2779,11 +2779,11 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
 }
 
 .lightbox__nav--prev {
-  left: 12px;
+  left: 0;
 }
 
 .lightbox__nav--next {
-  right: 12px;
+  right: 0;
 }
 
 .lightbox__nav.is-hidden {
@@ -2874,14 +2874,14 @@ input[type="date"].booking-field__control::-webkit-calendar-picker-indicator {
     height: 40px;
   }
   .lightbox__nav {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
   .lightbox__nav--prev {
-    left: 4px;
+    left: 0;
   }
   .lightbox__nav--next {
-    right: 4px;
+    right: 0;
   }
   .lightbox__meta {
     font-size: 0.85rem;
