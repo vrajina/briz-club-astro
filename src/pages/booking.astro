@@ -42,9 +42,18 @@ function toRuDate(iso: string): string {
   return m ? `${m[3]}.${m[2]}.${m[1]}` : "";
 }
 
+function getTodaySamaraIso(): string {
+  const samaraNow = new Date(Date.now() + 4 * 60 * 60 * 1000);
+  const y = samaraNow.getUTCFullYear();
+  const m = String(samaraNow.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(samaraNow.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 let prefillCheckinRu = "";
 let prefillCheckoutRu = "";
-if (dateParam) {
+const todayIso = getTodaySamaraIso();
+if (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) && dateParam >= todayIso) {
   prefillCheckinRu = toRuDate(dateParam);
   const nightsNum = Math.max(1, parseInt(nightsParam || "2", 10) || 2);
   const d = new Date(`${dateParam}T12:00:00`);
@@ -132,34 +141,38 @@ const targetHouseNeedle =
   <script is:inline define:vars={{ bookonlineHotelId, ymId, prefillCheckinRu, prefillCheckoutRu, targetHouseNeedle }}>
     function fillRetailUiDate(el, ruDate) {
       if (!el || !ruDate) return false;
-      el.focus();
+      var target = el.querySelector('[data-tid="InputLikeText__input"]') || el.querySelector('[tabindex]') || el;
+      target.focus();
+
+      var pasteEvt = null;
       try {
         var dt = new DataTransfer();
         dt.setData("text/plain", ruDate);
-        var pasteEvt = new ClipboardEvent("paste", {
+        dt.setData("text", ruDate);
+        pasteEvt = new ClipboardEvent("paste", {
           bubbles: true,
           cancelable: true,
           clipboardData: dt
         });
-        el.dispatchEvent(pasteEvt);
       } catch (e) {}
 
-      // Резервный посимвольный ввод цифр DDMMYYYY, если paste не заполнил поле
+      if (!pasteEvt || !pasteEvt.clipboardData || !pasteEvt.clipboardData.getData("text")) {
+        pasteEvt = new Event("paste", { bubbles: true, cancelable: true });
+        try {
+          Object.defineProperty(pasteEvt, "clipboardData", {
+            value: {
+              getData: function () {
+                return ruDate;
+              }
+            }
+          });
+        } catch (e) {}
+      }
+
+      target.dispatchEvent(pasteEvt);
       setTimeout(function () {
-        var inner = el.querySelector('[data-tid="InputLikeText__input"]');
-        var currentText = (inner ? inner.textContent : el.textContent || "").replace(/\s+/g, "");
-        if (currentText.indexOf(ruDate.slice(0, 5)) === -1) {
-          var digits = ruDate.replace(/\D/g, "");
-          el.focus();
-          for (var i = 0; i < digits.length; i++) {
-            var ch = digits.charAt(i);
-            el.dispatchEvent(new KeyboardEvent("keydown", { key: ch, code: "Digit" + ch, bubbles: true, cancelable: true }));
-            el.dispatchEvent(new KeyboardEvent("keypress", { key: ch, code: "Digit" + ch, bubbles: true, cancelable: true }));
-            el.dispatchEvent(new KeyboardEvent("keyup", { key: ch, code: "Digit" + ch, bubbles: true, cancelable: true }));
-          }
-        }
-        el.blur();
-      }, 80);
+        target.blur();
+      }, 60);
       return true;
     }
 
